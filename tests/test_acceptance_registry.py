@@ -26,7 +26,7 @@ class RegistryAcceptanceCases(unittest.TestCase):
     def test_T02_duplicate_primary_id_fixture_is_rejected(self):
         header, rows = parse_csv_text("id,name\nA,first\nA,second\n")
         self.assertEqual(header, ["id", "name"])
-        with self.assertRaisesRegex(ValueError, "duplicate primary IDs"):
+        with self.assertRaisesRegex(ValueError, "A at rows 2, 3"):
             validate_unique_ids(rows)
 
     def test_T03_missing_required_column_is_named_in_error(self):
