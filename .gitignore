@@ -1,0 +1,17 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private/
+customer-data/
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+.pytest_cache/
+__pycache__/

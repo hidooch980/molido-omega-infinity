@@ -1,0 +1,9 @@
+memory_id,name,purpose,data_class,retention,access_policy,status
+MEM-001,Working Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED
+MEM-002,Episodic Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED
+MEM-003,Semantic Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED
+MEM-004,Procedural Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED
+MEM-005,Decision Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED
+MEM-006,Error and Lessons Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED
+MEM-007,Sources and Evidence Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED
+MEM-008,Forecast and Outcome Memory,"Purpose, retention and lifecycle rules require specification",CLASSIFY_BEFORE_USE,TBD,Least privilege; scoped access,DESIGNED

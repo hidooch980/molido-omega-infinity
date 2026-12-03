@@ -1,0 +1,33 @@
+layer_id,name,control_domain,policy_owner,status
+GOV-001,Executive,Detailed policy and control mapping pending,,DESIGNED
+GOV-002,Strategic,Detailed policy and control mapping pending,,DESIGNED
+GOV-003,Constitutional,Detailed policy and control mapping pending,,DESIGNED
+GOV-004,Portfolio,Detailed policy and control mapping pending,,DESIGNED
+GOV-005,Agent,Detailed policy and control mapping pending,,DESIGNED
+GOV-006,Multi-Agent,Detailed policy and control mapping pending,,DESIGNED
+GOV-007,Identity,Detailed policy and control mapping pending,,DESIGNED
+GOV-008,Access,Detailed policy and control mapping pending,,DESIGNED
+GOV-009,Delegation,Detailed policy and control mapping pending,,DESIGNED
+GOV-010,Approval,Detailed policy and control mapping pending,,DESIGNED
+GOV-011,Security,Detailed policy and control mapping pending,,DESIGNED
+GOV-012,AI Safety,Detailed policy and control mapping pending,,DESIGNED
+GOV-013,Privacy,Detailed policy and control mapping pending,,DESIGNED
+GOV-014,Data,Detailed policy and control mapping pending,,DESIGNED
+GOV-015,Knowledge,Detailed policy and control mapping pending,,DESIGNED
+GOV-016,Memory,Detailed policy and control mapping pending,,DESIGNED
+GOV-017,Research,Detailed policy and control mapping pending,,DESIGNED
+GOV-018,Scientific Integrity,Detailed policy and control mapping pending,,DESIGNED
+GOV-019,Engineering,Detailed policy and control mapping pending,,DESIGNED
+GOV-020,Change,Detailed policy and control mapping pending,,DESIGNED
+GOV-021,Model,Detailed policy and control mapping pending,,DESIGNED
+GOV-022,Quality,Detailed policy and control mapping pending,,DESIGNED
+GOV-023,Evaluation,Detailed policy and control mapping pending,,DESIGNED
+GOV-024,Financial,Detailed policy and control mapping pending,,DESIGNED
+GOV-025,Resource,Detailed policy and control mapping pending,,DESIGNED
+GOV-026,Legal,Detailed policy and control mapping pending,,DESIGNED
+GOV-027,Compliance,Detailed policy and control mapping pending,,DESIGNED
+GOV-028,Market,Detailed policy and control mapping pending,,DESIGNED
+GOV-029,Operational,Detailed policy and control mapping pending,,DESIGNED
+GOV-030,Crisis,Detailed policy and control mapping pending,,DESIGNED
+GOV-031,Audit,Detailed policy and control mapping pending,,DESIGNED
+GOV-032,Evolution,Detailed policy and control mapping pending,,DESIGNED

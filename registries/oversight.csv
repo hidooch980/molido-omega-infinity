@@ -1,0 +1,16 @@
+oversight_id,name,scope,reporting_line,stop_right,status
+OVS-001,Office of Inspector General,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-002,Security Audit Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-003,AI Safety Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-004,Quality Assurance Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-005,Financial Audit Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-006,Legal Compliance Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-007,Privacy Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-008,Anti-Fraud Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-009,Data Integrity Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-010,Market Validation Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-011,Research Independence Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-012,Technology Risk Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-013,Business Continuity Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-014,Conflict of Interest Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
+OVS-015,Evidence and Accountability Office,Independent assurance scope to be chartered,Human owner / chair,Scoped stop authority,DESIGNED_NOT_ACTIVE
