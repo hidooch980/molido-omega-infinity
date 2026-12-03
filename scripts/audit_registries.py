@@ -75,6 +75,7 @@ def build_report() -> dict:
 
     role_areas = Counter(row["command_area"] for row in roles)
     role_pending_titles = sum(row["title"].strip() == "PENDING_TITLE_MIGRATION" for row in roles)
+    role_proposed_titles = sum(row["status"] == "PROPOSED_DRAFT_UNAPPROVED" for row in roles)
     role_named_drafts = sum(row["status"] == "NAMED_DRAFT_ID_RECONCILIATION_PENDING" for row in roles)
     role_missing_owners = sum(not row["owner"].strip() for row in roles)
     motor_status = Counter(row["status"] for row in motors)
@@ -114,6 +115,7 @@ def build_report() -> dict:
             "command_areas": len(role_areas),
             "slots_per_area": dict(sorted(role_areas.items())),
             "pending_titles": role_pending_titles,
+            "proposed_titles_pending_approval": role_proposed_titles,
             "named_drafts_pending_reconciliation": role_named_drafts,
             "missing_owners": role_missing_owners,
         },
