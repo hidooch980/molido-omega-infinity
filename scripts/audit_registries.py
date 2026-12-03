@@ -23,6 +23,17 @@ EXPECTED = {
     "memory.csv": (7, 8),
     "tests.csv": (8, 35),
 }
+EXPECTED_HEADERS = {
+    "roles.csv": ("role_id", "command_area", "slot", "title", "status", "owner", "accountability", "dependencies", "authority", "kpi", "test_id"),
+    "councils.csv": ("council_id", "name", "mandate", "status", "owner", "dependencies", "kpi", "test_id"),
+    "motors.csv": ("motor_id", "family", "name", "mandate", "status", "owner", "inputs", "outputs", "permissions", "dependencies", "kpi", "test_id", "cost_model", "rollback"),
+    "labs.csv": ("lab_id", "name", "mission", "status", "owner", "independence", "dependencies", "kpi", "test_id"),
+    "oversight.csv": ("oversight_id", "name", "scope", "reporting_line", "stop_right", "status"),
+    "commands.csv": ("command_id", "name", "scope", "accountable_owner", "status"),
+    "governance.csv": ("layer_id", "name", "control_domain", "policy_owner", "status"),
+    "memory.csv": ("memory_id", "name", "purpose", "data_class", "retention", "access_policy", "status"),
+    "tests.csv": ("test_id", "category", "scenario", "expected_result", "severity", "owner", "status", "evidence_ref"),
+}
 
 
 def load_registry(filename: str) -> tuple[list[str], list[dict[str, str]]]:
@@ -35,6 +46,8 @@ def load_registry(filename: str) -> tuple[list[str], list[dict[str, str]]]:
     headers = parsed[0]
     if len(headers) != expected_columns or len(set(headers)) != len(headers):
         raise ValueError(f"{filename}: invalid or duplicate headers")
+    if tuple(headers) != EXPECTED_HEADERS[filename]:
+        raise ValueError(f"{filename}: header names or order do not match schema")
     if any(not header.strip() for header in headers):
         raise ValueError(f"{filename}: blank header")
     if any(len(row) != len(headers) for row in parsed[1:]):
