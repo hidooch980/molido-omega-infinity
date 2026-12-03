@@ -6,7 +6,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 
 | Gate | Exit condition | Current state |
 |---|---|---|
-| G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | PASS in CI on PR head 876f1fca433cc6335865c9483e9a8ef2a14611ed |
+| G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | PASS in CI on PR head fc206f87afa5c7208dd74c43a263fe0a14e5cf98 |
 | G1 — Design catalogue integrity | Every role, council, motor, lab and control has a non-placeholder title, mandate, owner, dependencies and measurable outcome where applicable | BLOCKED — see backlog |
 | G2 — Executable specifications | Every critical capability has input/output contracts, permissions, failure behavior, cost boundary and rollback | BLOCKED — 128 motor slots remain unspecified; 20 named motors have unapproved draft contracts |
 | G3 — Runtime implementation | Bounded implementation exists with least-privilege controls and auditable state transitions | NOT IMPLEMENTED |
