@@ -17,12 +17,12 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 
 - 500 role IDs across 20 command areas, 25 slots per area.
 - 493 role titles are fresh business-first proposals marked PROPOSED_DRAFT_UNAPPROVED; seven named role mappings are preserved but still require identity reconciliation. The original historical title list was not recoverable.
-- All 500 role records currently lack a named accountable owner.
+- All 500 role records currently lack a named accountable owner; the read-only audit counts 797 blank ownership fields across roles, councils, motors, labs, commands, governance and acceptance tests.
 - 47 council records remain in DRAFT_OVERLAP_REVIEW; their mandates and ownership are not finalized.
 - 27 lab/centre records include 25 draft entries and two reserved placeholders.
 - 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 SPECIFICATION_DRAFT_UNAPPROVED contracts. The 20 drafts are inactive and have no owner or linked acceptance test.
 - 35 acceptance-test definitions remain NOT_RUN.
-- Some catalogue records refer to X-02, while the acceptance test register uses T-01 through T-35; those references must be reconciled before they can be treated as valid links.
+- 74 catalogue records refer to X-02 (47 councils and 27 labs), while the acceptance test register uses T-01 through T-35; all 74 references are dangling and must be reconciled.
 - The 13 Python unit tests check repository structure and audit reporting. They do not execute the 35 product acceptance scenarios.
 
 ## Prioritized backlog
@@ -37,7 +37,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 ### P1 — Motor specifications
 For each of the 148 motor entries, define unique purpose and non-goals; trigger and input schema; output schema and evidence requirements; allowed tools, data classification and permission ceiling; dependencies and failure behavior; latency/resource/cost budget; test cases, owner and rollback behavior.
 
-The 128 unspecified slots should not be activated. The 20 concept-only entries should remain concepts until these contracts are reviewed.
+The 128 unspecified slots should not be activated. The 20 proposed contracts remain SPECIFICATION_DRAFT_UNAPPROVED and inactive until reviewed, assigned owners and linked to acceptance tests.
 
 ### P2 — Executable governance and security
 Implement only after a bounded runtime is selected and approved: approval binding to exact action parameters and expiry; self-approval denial; tool gateway and least-privilege capability checks; tenant/data isolation; immutable or tamper-evident audit records; secret isolation; kill switch and authorized recovery; resource ceilings and budget enforcement.
