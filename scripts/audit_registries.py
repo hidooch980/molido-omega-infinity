@@ -68,6 +68,11 @@ def build_report() -> dict:
     test_status = Counter(row["status"] for row in tests)
     test_ids = {row["test_id"] for row in tests}
 
+    ownership_backlog = {}
+    for filename, rows in registries.items():
+        if rows and "owner" in rows[0]:
+            ownership_backlog[filename] = sum(not row.get("owner", "").strip() for row in rows)
+
     unresolved_test_refs = []
     for filename, rows in registries.items():
         if "test_id" not in rows[0]:
@@ -90,6 +95,7 @@ def build_report() -> dict:
             "named_drafts_pending_reconciliation": role_named_drafts,
             "missing_owners": role_missing_owners,
         },
+        "ownership_backlog_by_registry": ownership_backlog,
         "motors": {"total": len(motors), "status_counts": dict(sorted(motor_status.items()))},
         "acceptance_tests": {
             "total": len(tests),
