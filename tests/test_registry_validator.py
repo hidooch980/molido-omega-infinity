@@ -22,6 +22,10 @@ EXPECTED = {
     "tests.csv": (8, 35),
 }
 ALLOWED_TEST_STATUSES = {"NOT_RUN", "BLOCKED", "PASS", "FAIL"}
+APPROVED_CORE_ROLE_IDS = {
+    "MOL-001", "MOL-053", "MOL-076", "MOL-101",
+    "MOL-176", "MOL-226", "MOL-426",
+}
 
 
 def parse_registry_text(content, expected_columns=None, expected_rows=None):
@@ -87,30 +91,37 @@ class RegistryValidatorUnitTests(unittest.TestCase):
                 content = (REGISTRY_DIR / filename).read_text(encoding="utf-8")
                 parse_registry_text(content, columns, count)
 
-    def test_acceptance_catalog_has_35_complete_records(self):
+    def test_acceptance_catalog_has_35_complete_unique_records(self):
         path = REGISTRY_DIR / "tests.csv"
         with path.open(newline="", encoding="utf-8") as handle:
             records = list(csv.DictReader(handle))
         self.assertEqual(len(records), 35)
-        required = {"test_id", "scenario", "expected_result", "status"}
+        required = {"test_id", "scenario", "expected_result", "status", "evidence_ref"}
+        self.assertTrue(all(required.issubset(record) for record in records))
+        ids = [record["test_id"].strip() for record in records]
+        self.assertTrue(all(ids))
+        self.assertEqual(len(ids), len(set(ids)), "acceptance test IDs must be unique")
         for record in records:
             with self.subTest(test_id=record.get("test_id")):
-                self.assertTrue(required.issubset(record))
-                self.assertTrue(record["test_id"].strip())
                 self.assertTrue(record["scenario"].strip())
                 self.assertTrue(record["expected_result"].strip())
                 self.assertIn(record["status"], ALLOWED_TEST_STATUSES)
+                if record["status"] == "PASS":
+                    self.assertTrue(
+                        record["evidence_ref"].strip(),
+                        "a PASS status requires an evidence reference",
+                    )
 
-    def test_roles_registry_reports_unfilled_slots_without_hiding_them(self):
+    def test_role_catalogue_reconciliation_baseline_is_explicit(self):
         with (REGISTRY_DIR / "roles.csv").open(newline="", encoding="utf-8") as handle:
             roles = list(csv.DictReader(handle))
-        pending = sum(
-            row.get("title", "").strip() == "PENDING_TITLE_MIGRATION"
-            for row in roles
-        )
-        self.assertGreaterEqual(pending, 0)
-        self.assertLessEqual(pending, len(roles))
-        print(f"Role title migration backlog: {pending}/{len(roles)}")
+        pending = [row for row in roles if row.get("title", "").strip() == "PENDING_TITLE_MIGRATION"]
+        named = [row for row in roles if row.get("title", "").strip() != "PENDING_TITLE_MIGRATION"]
+        named_ids = {row["role_id"].strip() for row in named}
+        self.assertEqual(len(roles), 500)
+        self.assertEqual(len(pending), 493)
+        self.assertEqual(named_ids, APPROVED_CORE_ROLE_IDS)
+        print(f"Role title migration backlog: {len(pending)}/{len(roles)}")
 
 
 if __name__ == "__main__":
