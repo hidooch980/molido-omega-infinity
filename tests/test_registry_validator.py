@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_registries import EXPECTED, REGISTRY_DIR, build_report, load_registry
+from audit_registries import EXPECTED, EXPECTED_HEADERS, REGISTRY_DIR, build_report, load_registry
 
 
 def parse_registry_text(content, expected_columns=None, expected_rows=None):
@@ -68,6 +68,12 @@ class RegistryValidatorUnitTests(unittest.TestCase):
                 self.assertEqual(len(header), columns)
                 self.assertEqual(len(rows), count)
 
+    def test_exact_header_names_and_order_match_each_registry_schema(self):
+        for filename, expected_headers in EXPECTED_HEADERS.items():
+            with self.subTest(registry=filename):
+                headers, _ = load_registry(filename)
+                self.assertEqual(tuple(headers), expected_headers)
+
     def test_role_catalogue_has_20_areas_and_25_slots_each(self):
         _, roles = load_registry("roles.csv")
         areas = Counter(row["command_area"] for row in roles)
@@ -103,6 +109,10 @@ class RegistryValidatorUnitTests(unittest.TestCase):
         self.assertEqual(report["acceptance_tests"]["total"], 35)
         self.assertTrue(report["acceptance_tests"]["all_not_run"])
         self.assertIsInstance(report["unresolved_test_references"], list)
+        self.assertTrue(
+            any(item["test_id"] == "X-02" for item in report["unresolved_test_references"]),
+            "Known X-02 references must remain visible until reconciled",
+        )
 
     def test_all_primary_ids_are_unique_and_nonempty(self):
         for filename in EXPECTED:
