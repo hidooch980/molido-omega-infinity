@@ -146,6 +146,9 @@ jobs:
       - name: Run detailed registry backlog audit
         run: python scripts/audit_registries.py
 
+      - name: Verify structured audit report
+        run: test -s molido-registry-audit.json
+
       - name: Run executable registry validator tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
@@ -154,6 +157,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: molido-github-audit-${{ github.run_number }}
-          path: molido-audit-report.md
+          path: |
+            molido-audit-report.md
+            molido-registry-audit.json
           if-no-files-found: warn
           retention-days: 14
