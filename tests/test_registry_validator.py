@@ -117,7 +117,7 @@ class RegistryValidatorUnitTests(unittest.TestCase):
         passed = {row["test_id"]: row for row in tests if row["status"] == "PASS"}
         self.assertEqual(set(passed), {"T-01", "T-02", "T-03", "T-04", "T-05"})
         for record in passed.values():
-            self.assertIn("actions/runs/47197365631", record["evidence_ref"])
+            self.assertIn("actions/runs/47197581832", record["evidence_ref"])
 
     def test_audit_report_preserves_unresolved_references(self):
         report = build_report()
