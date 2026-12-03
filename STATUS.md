@@ -4,7 +4,7 @@ Snapshot: 2026-12-03. Repository baseline is maintained on `develop`. No release
 
 | Area | Registry state | Operational state |
 |---|---|---|
-| 500 specialist role slots | 500 unique IDs; seven core names mapped; 493 titles and ownership/RACI fields pending source-catalogue reconciliation | Not 500 active agents |
+| 500 specialist role slots | 500 unique IDs; seven core names mapped; authoritative source for the other 493 titles is not recoverable from available history; reconciliation procedure documented | Not 500 active agents |
 | 47 councils | 47 distinct names; no exact duplicate council names found | Mandate overlap, boundaries and accountable owners still require review |
 | 148 motors | 128 family slots + 20 named concepts; 32 additional conceptual slots remain reserved outside this register | Design records only; technical specifications and implementations pending |
 | 27 labs/centres | 25 named draft entries + 2 reserved placeholders | De-duplication, charters, staffing and activation not complete |
@@ -19,7 +19,8 @@ Snapshot: 2026-12-03. Repository baseline is maintained on `develop`. No release
 
 ## Recent verification
 
-- CI run #20: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47152922277
+- CI run #21: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47153047421
+- Role catalogue recovery limitation: [docs/role-catalog-reconciliation.md](docs/role-catalog-reconciliation.md)
 - The workflow now rejects generic placeholder test descriptions and checks that all 35 test definitions contain explicit scenarios and expected outcomes.
 - The 35 acceptance cases are documented in [docs/acceptance-test-catalog.md](docs/acceptance-test-catalog.md).
 
