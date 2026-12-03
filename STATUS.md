@@ -40,20 +40,20 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 
 ## Latest verified CI
 
-Both workflows passed on PR head cfeb3f03cea751dfabab446e5241c3729e566e99:
+Both workflows passed on PR head 07e0ff1f4803c01d43061f0f59a43357eb490336:
 
-- Control-plane run #47: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198028670
-- Documentation/registry run #75: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198028163
+- Control-plane run #48: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198176993
+- Documentation/registry run #76: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198177118
 - The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 30 remain NOT_RUN.
-- Audit artifact ID 15770193580 contains the Markdown and structured JSON reports; it expires 2026-12-17.
+- Audit artifact ID 15770764835 contains the Markdown and structured JSON reports; it expires 2026-12-17.
 
-These workflows validate repository structure and execute registry-focused unit tests. They do not execute the 35 product acceptance scenarios or verify security, AI, scientific, business or production behavior.
+These workflows validate repository structure and execute registry-focused unit tests. They do not execute the remaining 30 acceptance scenarios or verify runtime security, AI, scientific, business or production behavior.
 
 ## Current pull request
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified head at this snapshot: cfeb3f03cea751dfabab446e5241c3729e566e99
+- Verified head at this snapshot: 07e0ff1f4803c01d43061f0f59a43357eb490336
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
@@ -80,7 +80,7 @@ These workflows validate repository structure and execute registry-focused unit 
 3. Review 47 council and 27 lab mandates; resolve 74 X-02 references.
 4. Review the 20 motor drafts and specify the remaining 128 slots only where justified.
 5. Implement governance/security controls in an approved bounded runtime.
-6. Build independent evidence for all 35 acceptance cases; registry status is not execution evidence.
+6. Build harnesses and evidence for the remaining 30 acceptance cases; obtain independent review for all critical cases.
 7. Verify branch protection and required reviews with owner-level access before production hardening.
 
 A registry row is a design record, not an active agent, employee or deployed service. A proposed title or motor contract is not an approved appointment or deployed engine. A test definition is not a test result. A successful CI workflow proves only the checks it actually executed.
