@@ -8,7 +8,7 @@ This repository is the controlled documentation and engineering home for the Mol
 - This repository is an architecture, governance, registry and GitHub-native validation baseline.
 - Counts in the design are capacity targets, not deployed agents or running services.
 - The 500 specialist positions are role definitions, not 500 independently operating AI agents; 493 titles are a new business-first proposal marked unapproved; seven previously named mappings are preserved. The historical full title list was not recoverable.
-- The reconciled motor catalogue is 148 design slots (128 across 16 families plus 20 additional concepts); ENG-149–ENG-180 are reserved, not implemented.
+- The reconciled motor catalogue is 148 design slots (128 unspecified slots plus 20 unapproved specification drafts); ENG-149–ENG-180 are reserved, not implemented.
 - The 47 councils and 27 labs/centres are draft catalogues pending mandate and overlap review.
 - Thirteen executable Python unit tests validate registry structure, role-slot allocation, proposed-title status and malformed synthetic CSV fixtures. They do not validate live agents, security controls or business workflows.
 - No production deployment, independent audit or passing functional/security/business acceptance test is claimed.
