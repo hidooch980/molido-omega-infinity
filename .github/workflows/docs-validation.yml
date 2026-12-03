@@ -70,6 +70,7 @@ jobs:
           test -s docs/acceptance-test-catalog.md
           test -s docs/implementation-completion-register.md
           test -s docs/role-title-proposal-v1.md
+          test -s docs/motor-specification-drafts-v1.md
           test -s scripts/audit_registries.py
           test -s registries/roles.csv
           echo "Required documents present."
