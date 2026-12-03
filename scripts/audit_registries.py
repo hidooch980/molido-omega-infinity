@@ -81,10 +81,19 @@ def build_report() -> dict:
     test_status = Counter(row["status"] for row in tests)
     test_ids = {row["test_id"] for row in tests}
 
-    ownership_backlog = {}
-    for filename, rows in registries.items():
-        if rows and "owner" in rows[0]:
-            ownership_backlog[filename] = sum(not row.get("owner", "").strip() for row in rows)
+    owner_fields = {
+        "roles.csv": "owner",
+        "councils.csv": "owner",
+        "motors.csv": "owner",
+        "labs.csv": "owner",
+        "commands.csv": "accountable_owner",
+        "governance.csv": "policy_owner",
+        "tests.csv": "owner",
+    }
+    ownership_backlog = {
+        filename: sum(not row.get(field, "").strip() for row in registries[filename])
+        for filename, field in owner_fields.items()
+    }
 
     unresolved_test_refs = []
     for filename, rows in registries.items():
