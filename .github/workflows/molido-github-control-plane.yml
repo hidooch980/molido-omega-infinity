@@ -1,16 +1,19 @@
 name: Molido GitHub-native control plane
 
 on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "registries/**"
+      - "docs/**"
+      - ".github/workflows/molido-github-control-plane.yml"
   workflow_dispatch:
     inputs:
       audit_scope:
         description: Registry and governance audit scope
         required: true
         type: choice
-        options:
-          - full
-          - registries
-          - tests
+        options: [full, registries, tests]
         default: full
   schedule:
     - cron: "17 5 * * 1"
@@ -19,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: molido-control-plane-${{ github.ref }}
+  group: molido-control-plane-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -37,8 +40,9 @@ jobs:
         run: |
           python - <<'PY'
           import csv, os
-          from pathlib import Path
+          from collections import Counter
           from datetime import datetime, timezone
+          from pathlib import Path
 
           scope = os.environ.get("AUDIT_SCOPE", "full")
           expected = {
@@ -48,47 +52,67 @@ jobs:
               "governance.csv": (5, 32), "memory.csv": (7, 8),
               "tests.csv": (8, 35),
           }
+          if scope not in {"full", "registries", "tests"}:
+              raise SystemExit(f"Unsupported audit scope: {scope}")
+
           selected = list(expected)
           if scope == "registries":
-              selected = [n for n in selected if n != "tests.csv"]
+              selected.remove("tests.csv")
           elif scope == "tests":
               selected = ["tests.csv"]
 
           results, failures = [], []
+          test_rows = None
           for name in selected:
               columns, count = expected[name]
               path = Path("registries") / name
               if not path.is_file():
                   failures.append(f"{name}: missing file")
                   continue
-              with path.open(newline="", encoding="utf-8") as f:
-                  rows = list(csv.reader(f))
+              try:
+                  with path.open(newline="", encoding="utf-8") as f:
+                      rows = list(csv.reader(f))
+              except (OSError, UnicodeError, csv.Error) as exc:
+                  failures.append(f"{name}: cannot parse CSV: {exc}")
+                  continue
               if not rows or len(rows[0]) != columns:
-                  failures.append(f"{name}: header width mismatch")
+                  failures.append(f"{name}: expected {columns} header columns")
                   continue
               data = rows[1:]
-              ids = [row[0] for row in data if row]
+              ids = [row[0].strip() for row in data if row]
               errors = []
-              if len(data) != count: errors.append(f"expected {count} rows, found {len(data)}")
-              if any(len(row) != columns for row in data): errors.append("invalid row width")
-              if len(ids) != len(set(ids)): errors.append("duplicate primary IDs")
-              if len(ids) != len(data) or any(not x for x in ids): errors.append("blank primary ID")
-              if errors: failures.append(f"{name}: " + "; ".join(errors))
-              else: results.append(f"- PASS — {name}: {count} rows, {columns} columns, unique IDs")
+              if len(data) != count:
+                  errors.append(f"expected {count} rows, found {len(data)}")
+              if any(len(row) != columns for row in data):
+                  errors.append("invalid row width")
+              if len(ids) != len(set(ids)):
+                  errors.append("duplicate primary IDs")
+              if len(ids) != len(data) or any(not value for value in ids):
+                  errors.append("blank primary ID")
+              if errors:
+                  failures.append(f"{name}: " + "; ".join(errors))
+              else:
+                  results.append(f"- PASS — {name}: {count} rows, {columns} columns, unique IDs")
+              if name == "tests.csv":
+                  test_rows = list(csv.DictReader(path.open(newline="", encoding="utf-8")))
 
-          test_state = "not evaluated"
-          if scope in ("full", "tests"):
-              with Path("registries/tests.csv").open(newline="", encoding="utf-8") as f:
-                  tests = list(csv.DictReader(f))
+          test_state = "Not evaluated for this audit scope."
+          if scope in ("full", "tests") and test_rows is not None:
               allowed = {"NOT_RUN", "BLOCKED", "PASS", "FAIL"}
-              for t in tests:
-                  if not t.get("scenario", "").strip() or not t.get("expected_result", "").strip():
-                      failures.append(f"{t.get('test_id', '?')}: missing scenario/expected result")
-                  if t.get("status") not in allowed:
-                      failures.append(f"{t.get('test_id', '?')}: invalid status")
-              if not failures:
-                  results.append(f"- PASS — {len(tests)} acceptance-test definitions have scenarios and expected results")
-                  test_state = f"{sum(t['status']=='NOT_RUN' for t in tests)} remain NOT_RUN; definitions are not execution results"
+              for test in test_rows:
+                  test_id = test.get("test_id", "?")
+                  if not test.get("scenario", "").strip():
+                      failures.append(f"{test_id}: missing scenario")
+                  if not test.get("expected_result", "").strip():
+                      failures.append(f"{test_id}: missing expected result")
+                  if test.get("status") not in allowed:
+                      failures.append(f"{test_id}: invalid status")
+              counts = Counter(test.get("status", "MISSING") for test in test_rows)
+              results.append(
+                  f"- PASS — {len(test_rows)} test records structurally parsed; "
+                  "this does not mean tests were executed"
+              )
+              test_state = ", ".join(f"{key}={counts.get(key, 0)}" for key in sorted(allowed))
 
           report = [
               "# Molido GitHub-native audit", "",
@@ -97,17 +121,22 @@ jobs:
               f"- Commit: {os.environ.get('GITHUB_SHA', 'unknown')}",
               f"- Scope: {scope}", "", "## Structural checks",
               *(results or ["- No checks completed"]), "",
-              "## Test execution status", test_state, "",
-              "## Failures", *([f"- FAIL — {x}" for x in failures] if failures else ["- None"]), "",
+              "## Recorded test statuses", test_state, "",
+              "## Failures",
+              *([f"- FAIL — {item}" for item in failures] if failures else ["- None"]), "",
               "## Limitations",
               "- Deterministic repository validation only.",
-              "- Does not execute AI agents, penetration tests, business workflows or production recovery.",
+              "- Registry structure checks do not verify role quality, completeness, or scientific validity.",
+              "- Test status values are registry declarations, not independently verified test executions.",
+              "- Does not execute AI agents, penetration tests, business workflows, or production recovery.",
               "- Does not start an always-on service or external hosting."
           ]
-          Path("molido-audit-report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write("\n".join(report) + "\n")
-          if failures: raise SystemExit(1)
+          report_text = "\n".join(report) + "\n"
+          Path("molido-audit-report.md").write_text(report_text, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write(report_text)
+          if failures:
+              raise SystemExit(1)
           PY
 
       - name: Preserve audit report
