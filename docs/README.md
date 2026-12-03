@@ -14,6 +14,9 @@
 - evidence.md — evidence record and status semantics.
 - roadmap.md — staged execution plan.
 - ../decisions — controlled decisions.
+- motor-specification-drafts-v1.md — 20 unapproved motor contracts.
+- role-title-proposal-v1.md — unapproved 500-role title proposal.
+- implementation-completion-register.md — completion gates and backlog.
 - ../registries — machine-readable inventories and reconciliation notes.
 
 Normative terms MUST and MUST NOT indicate requirements. The original 500-title historical source was not recoverable; docs/role-title-proposal-v1.md contains a fresh 493-title proposal clearly marked unapproved. Do not treat proposed titles as recovered decisions or claim role activation.
