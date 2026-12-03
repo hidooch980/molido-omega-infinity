@@ -15,7 +15,7 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 | 32 governance layers | 32 named rows | Detailed controls and policy owners pending |
 | 8 memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | 35 acceptance tests | 35 scenarios and expected outcomes; all remain NOT_RUN | No functional, security, scientific or business acceptance test passed |
-| Executable registry unit tests | 8 Python unittest cases, passing in CI | Structural checks, synthetic CSV rejection, role-catalogue baseline and evidence-reference guard only |
+| Executable registry unit tests | 13 Python unittest cases, passing in CI | Structural checks, synthetic CSV rejection, role-catalogue baseline and evidence-reference guard only |
 | GitHub-native control plane | Runs on relevant PR changes, manual dispatch and weekly schedule | Bounded deterministic audit; no always-on agents |
 | Contribution templates | Bug report, feature proposal and pull request templates | Intake and review metadata standardized |
 | Repository protection | GitHub reports `main` and `develop` as unprotected; no repository rulesets returned | Required reviews/status checks and merge restrictions are not enforced yet |
@@ -28,7 +28,7 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 - Documentation/registry run #35: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192887342 — PASS on the same commit.
 - Both workflows completed the executable registry unit-test step successfully. Third-party Actions are pinned to verified immutable commit SHAs; checkout credential persistence is disabled.
 - The control-plane report is retained as a GitHub Actions artifact for 14 days.
-- These workflows validate static repository structure and execute eight registry-focused unit tests. They do not execute the 35 acceptance scenarios or verify security, AI, scientific, business or production behavior.
+- These workflows validate static repository structure and execute thirteen registry-focused unit tests. They do not execute the 35 acceptance scenarios or verify security, AI, scientific, business or production behavior.
 
 ## Current pull request
 
