@@ -16,8 +16,8 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 | Command groups | 8 named rows | Accountable human owners not assigned |
 | Governance layers | 32 named rows | Detailed controls and policy owners pending |
 | Memory classes | 8 named rows | Storage, retention and access controls not implemented |
-| Acceptance tests | All 35 scenarios remain NOT_RUN | No functional, security, scientific or business acceptance test passed |
-| Executable registry unit tests | 13 Python unittest cases, passing in CI | Exact schemas, row counts, malformed fixtures, 20 x 25 role allocation, title uniqueness, motor draft contracts and backlog visibility |
+| Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-35 remain NOT_RUN | Five registry/governance harness cases passed; 30 scenarios remain untested; no product runtime acceptance is claimed |
+| Executable registry unit tests | 18 Python unittest cases, passing in CI | Includes five dedicated acceptance harnesses for T-01 through T-05 |
 | Accountability backlog | 797 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
 | Test-reference backlog | 74 dangling X-02 references: 47 councils + 27 labs | References must be reconciled to T-01 through T-35 or approved new tests |
 | GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
@@ -40,12 +40,12 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 
 ## Latest verified CI
 
-Both workflows passed on PR head bea3569d2a8aadc110f20489cbed9f2d05bf7e57:
+Both workflows passed on PR head b0a57c0a256a6ed8a9c9955a072f2a2cbc163214:
 
-- Control-plane run #38: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47196939450
-- Documentation/registry run #66: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47196934084
-- The control-plane job executed 13 Python unit tests: 13 passed, 0 failed.
-- Audit artifact ID 15769962804 contains the Markdown and structured JSON reports; it expires 2026-12-17.
+- Control-plane run #46: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47197835173
+- Documentation/registry run #74: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47197835326
+- The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 30 remain NOT_RUN.
+- Audit artifact ID 15769024388 contains the Markdown and structured JSON reports; it expires 2026-12-17.
 
 These workflows validate repository structure and execute registry-focused unit tests. They do not execute the 35 product acceptance scenarios or verify security, AI, scientific, business or production behavior.
 
@@ -53,7 +53,7 @@ These workflows validate repository structure and execute registry-focused unit 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified head at this snapshot: bea3569d2a8aadc110f20489cbed9f2d05bf7e57
+- Verified head at this snapshot: b0a57c0a256a6ed8a9c9955a072f2a2cbc163214
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
@@ -62,7 +62,7 @@ These workflows validate repository structure and execute registry-focused unit 
 - Issue #3 — review and approve the 500-role title proposal and ID mappings: https://github.com/hidooch980/molido-omega-infinity/issues/3
 - Issue #4 — reconcile council and laboratory mandates: https://github.com/hidooch980/molido-omega-infinity/issues/4
 - Issue #5 — review 20 motor specification drafts and define remaining 128 slots: https://github.com/hidooch980/molido-omega-infinity/issues/5
-- Issue #6 — build evidence-backed harnesses for 35 acceptance scenarios: https://github.com/hidooch980/molido-omega-infinity/issues/6
+- Issue #6 — build evidence-backed harnesses for the remaining 30 acceptance scenarios: https://github.com/hidooch980/molido-omega-infinity/issues/6
 - Issue #7 — assign accountable human owners across governance registries: https://github.com/hidooch980/molido-omega-infinity/issues/7
 - Issue #8 — resolve 74 dangling council and lab test references: https://github.com/hidooch980/molido-omega-infinity/issues/8
 
