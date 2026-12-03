@@ -23,9 +23,9 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 
 ## Latest verified CI
 
-- Control-plane run #5: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192535603 — PASS on `f3941091071d2e669932c28adc6110ceae9e0ce6`.
-- Documentation/registry run #33: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192535259 — PASS on the same commit.
-- Both workflows completed the executable registry unit-test step successfully.
+- Control-plane run #7: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192887152 — PASS on `d1ab0ca3a8fcdbd0ce339a31819914e982a4c5c7`.
+- Documentation/registry run #35: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192887342 — PASS on the same commit.
+- Both workflows completed the executable registry unit-test step successfully. Third-party Actions are pinned to verified immutable commit SHAs; checkout credential persistence is disabled.
 - The control-plane report is retained as a GitHub Actions artifact for 14 days.
 - These workflows validate static repository structure and execute eight registry-focused unit tests. They do not execute the 35 acceptance scenarios or verify security, AI, scientific, business or production behavior.
 
@@ -33,7 +33,7 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: `feat/github-native-control-plane-v1`
-- Latest CI-verified commit at this snapshot: `f3941091071d2e669932c28adc6110ceae9e0ce6`
+- Latest CI-verified commit at this snapshot: `d1ab0ca3a8fcdbd0ce339a31819914e982a4c5c7`
 - PR remains open, Draft and unmerged.
 - `main` remains unchanged by this work.
 
