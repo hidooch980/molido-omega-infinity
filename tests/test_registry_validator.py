@@ -131,7 +131,9 @@ class RegistryValidatorUnitTests(unittest.TestCase):
         self.assertEqual(report["unresolved_test_reference_counts"]["councils.csv"], 47)
         self.assertEqual(report["unresolved_test_reference_counts"]["labs.csv"], 27)
         self.assertEqual(report["acceptance_tests"]["total"], 35)
-        self.assertTrue(report["acceptance_tests"]["all_not_run"])
+        self.assertFalse(report["acceptance_tests"]["all_not_run"])
+        self.assertEqual(report["acceptance_tests"]["status_counts"]["PASS"], 5)
+        self.assertEqual(report["acceptance_tests"]["status_counts"]["NOT_RUN"], 30)
         self.assertIsInstance(report["unresolved_test_references"], list)
         self.assertTrue(
             any(item["test_id"] == "X-02" for item in report["unresolved_test_references"]),
