@@ -22,7 +22,7 @@ jobs:
           import csv
           from pathlib import Path
           expected = {
-              "roles.csv": (11, 500), "councils.csv": (7, 47),
+              "roles.csv": (11, 500), "councils.csv": (8, 47),
               "motors.csv": (14, 148), "labs.csv": (9, 27),
               "oversight.csv": (6, 15), "commands.csv": (5, 8),
               "governance.csv": (5, 32), "memory.csv": (7, 8),
@@ -37,10 +37,11 @@ jobs:
               assert rows and len(rows[0]) == columns, f"Bad header: {name}"
               data = rows[1:]
               assert len(data) == count, f"{name}: expected {count} rows, got {len(data)}"
+              assert all(len(row) == columns for row in data), f"Bad row width: {name}"
               ids = [row[0] for row in data]
               assert len(ids) == len(set(ids)), f"Duplicate IDs in {name}"
-              assert all(row and row[0] for row in data), f"Blank ID in {name}"
-          print("All registry row counts, headers and IDs validated.")
+              assert all(ids), f"Blank ID in {name}"
+          print("All registry row counts, headers, row widths and IDs validated.")
           PY
       - name: Check required documents
         run: |
