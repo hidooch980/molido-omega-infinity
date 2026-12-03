@@ -100,7 +100,13 @@ class RegistryValidatorUnitTests(unittest.TestCase):
         counts = Counter(row["status"] for row in motors)
         self.assertEqual(len(motors), 148)
         self.assertEqual(counts["SLOT_UNSPECIFIED"], 128)
-        self.assertEqual(counts["CONCEPT_ONLY"], 20)
+        self.assertEqual(counts["SPECIFICATION_DRAFT_UNAPPROVED"], 20)
+        draft_specs = [row for row in motors if row["status"] == "SPECIFICATION_DRAFT_UNAPPROVED"]
+        for row in draft_specs:
+            for field in ("mandate", "inputs", "outputs", "permissions", "dependencies", "kpi", "cost_model", "rollback"):
+                self.assertTrue(row[field].strip(), f"{row['motor_id']} missing {field}")
+            self.assertFalse(row["owner"].strip())
+            self.assertFalse(row["test_id"].strip())
 
     def test_all_35_acceptance_cases_remain_not_run(self):
         _, tests = load_registry("tests.csv")
