@@ -18,6 +18,7 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 | Executable registry unit tests | 8 Python unittest cases, passing in CI | Structural checks, synthetic CSV rejection, role-catalogue baseline and evidence-reference guard only |
 | GitHub-native control plane | Runs on relevant PR changes, manual dispatch and weekly schedule | Bounded deterministic audit; no always-on agents |
 | Contribution templates | Bug report, feature proposal and pull request templates | Intake and review metadata standardized |
+| Repository protection | GitHub reports `main` and `develop` as unprotected; no repository rulesets returned | Required reviews/status checks and merge restrictions are not enforced yet |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
 | Pilot / production | Not approved | Human authorization required |
 
@@ -44,6 +45,6 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 3. Specify motor contracts, inputs/outputs, dependencies, risk boundaries and executable acceptance criteria.
 4. Implement and test governance/security controls in an actual bounded application runtime.
 5. Build independent evidence for the 35 acceptance cases; registry status is not execution evidence.
-6. Verify repository rulesets/branch protection and pin third-party Actions to immutable commit SHAs before production hardening.
+6. Configure and verify repository rulesets/branch protection, required reviews and status checks before production hardening. This is a repository-level security setting and has not been changed without explicit approval.
 
 A registry row is a design record, not an active agent, employee or deployed service. A test definition is not a test result. A successful CI workflow proves only the checks it actually executed.
