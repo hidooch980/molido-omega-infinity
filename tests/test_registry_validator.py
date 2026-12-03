@@ -86,8 +86,10 @@ class RegistryValidatorUnitTests(unittest.TestCase):
     def test_role_backlog_is_visible_not_misreported_as_complete(self):
         _, roles = load_registry("roles.csv")
         pending = sum(row["title"] == "PENDING_TITLE_MIGRATION" for row in roles)
+        proposed = sum(row["status"] == "PROPOSED_DRAFT_UNAPPROVED" for row in roles)
         missing_owners = sum(not row["owner"].strip() for row in roles)
-        self.assertEqual(pending, 493)
+        self.assertEqual(pending, 0)
+        self.assertEqual(proposed, 493)
         self.assertEqual(missing_owners, 500)
 
     def test_motor_catalogue_distinguishes_slots_from_concepts(self):
@@ -105,7 +107,8 @@ class RegistryValidatorUnitTests(unittest.TestCase):
     def test_audit_report_preserves_unresolved_references(self):
         report = build_report()
         self.assertEqual(report["integrity"], "PASS")
-        self.assertEqual(report["roles"]["pending_titles"], 493)
+        self.assertEqual(report["roles"]["pending_titles"], 0)
+        self.assertEqual(report["roles"]["proposed_titles_pending_approval"], 493)
         self.assertEqual(report["ownership_backlog_by_registry"]["roles.csv"], 500)
         self.assertEqual(report["ownership_backlog_by_registry"]["commands.csv"], 8)
         self.assertEqual(report["ownership_backlog_by_registry"]["governance.csv"], 32)
