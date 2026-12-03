@@ -6,45 +6,64 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 
 | Area | Verified state | Operational meaning |
 |---|---|---|
-| 500 specialist role slots | 500 unique IDs; seven core names mapped; 493 titles remain pending authoritative reconciliation | Not 500 active agents |
-| 47 councils | 47 distinct draft records | Mandate overlap and accountable owners still require review |
-| 148 motors | 128 family slots + 20 named concepts; 32 additional conceptual slots reserved | Design records only; no motor runtime implemented |
-| 27 labs/centres | 25 named draft entries + 2 reserved placeholders | De-duplication, charters and activation incomplete |
+| 500 specialist role slots | 500 unique IDs; 20 command areas x 25 slots; 493 titles pending; seven named drafts require identity reconciliation | Not 500 active agents |
+| Role accountability | All 500 owner fields are blank | No accountable role ownership assigned |
+| 47 councils | 47 distinct draft records | Mandate overlap and ownership still require review |
+| 148 motors | 128 SLOT_UNSPECIFIED + 20 CONCEPT_ONLY | Design records only; no motor runtime implemented |
+| 27 labs/centres | 25 draft entries + 2 reserved placeholders | De-duplication, charters and activation incomplete |
 | 15 oversight offices | 15 named rows | Charters and independent operation not proven |
 | 8 command groups | 8 named rows | Accountable human owners not assigned |
 | 32 governance layers | 32 named rows | Detailed controls and policy owners pending |
 | 8 memory classes | 8 named rows | Storage, retention and access controls not implemented |
-| 35 acceptance tests | 35 scenarios and expected outcomes; all remain NOT_RUN | No functional, security, scientific or business acceptance test passed |
-| Executable registry unit tests | 13 Python unittest cases, passing in CI | Structural checks, synthetic CSV rejection, role-catalogue baseline and evidence-reference guard only |
-| GitHub-native control plane | Runs on relevant PR changes, manual dispatch and weekly schedule | Bounded deterministic audit; no always-on agents |
-| Contribution templates | Bug report, feature proposal and pull request templates | Intake and review metadata standardized |
-| Repository protection | GitHub reports `main` and `develop` as unprotected; no repository rulesets returned | Required reviews/status checks and merge restrictions are not enforced yet |
+| 35 acceptance tests | All 35 scenarios remain NOT_RUN | No functional, security, scientific or business acceptance test passed |
+| Executable registry unit tests | 13 Python unittest cases, passing in CI | Exact schema, counts, malformed CSV fixtures, role-slot baseline and unresolved-reference visibility |
+| Registry audit utility | Read-only JSON audit script added | Reports pending titles, ownership gaps, motor status and unresolved test references |
+| GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
+| Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
 | Pilot / production | Not approved | Human authorization required |
 
 ## Latest verified CI
 
-- Control-plane run #7: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192887152 — PASS on `d1ab0ca3a8fcdbd0ce339a31819914e982a4c5c7`.
-- Documentation/registry run #35: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192887342 — PASS on the same commit.
-- Both workflows completed the executable registry unit-test step successfully. Third-party Actions are pinned to verified immutable commit SHAs; checkout credential persistence is disabled.
-- The control-plane report is retained as a GitHub Actions artifact for 14 days.
-- These workflows validate static repository structure and execute thirteen registry-focused unit tests. They do not execute the 35 acceptance scenarios or verify security, AI, scientific, business or production behavior.
+Both workflows passed on commit 630114c96b33f6a98d84752021480099fc9a04ee:
+
+- Control-plane run #17: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47193736836
+- Documentation/registry run #45: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47193736644
+
+The control-plane job ran all 13 Python unit tests successfully (13 passed, 0 failed) and uploaded its audit report as artifact ID 15769680270, retained for 14 days.
+
+These workflows validate repository structure and execute registry-focused unit tests. They do not execute the 35 product acceptance scenarios or verify security, AI, scientific, business or production behavior.
 
 ## Current pull request
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
-- Branch: `feat/github-native-control-plane-v1`
-- Latest CI-verified commit at this snapshot: `d1ab0ca3a8fcdbd0ce339a31819914e982a4c5c7`
-- PR remains open, Draft and unmerged.
-- `main` remains unchanged by this work.
+- Branch: feat/github-native-control-plane-v1
+- Verified head at this snapshot: 630114c96b33f6a98d84752021480099fc9a04ee
+- PR remains open, Draft, mergeable and unmerged.
+- main remains unchanged by this work.
+
+## Tracked critical backlog
+
+- Issue #3 — recover and reconcile the 500-role catalogue: https://github.com/hidooch980/molido-omega-infinity/issues/3
+- Issue #4 — reconcile council and laboratory mandates: https://github.com/hidooch980/molido-omega-infinity/issues/4
+- Issue #5 — specify the 148 motor catalogue: https://github.com/hidooch980/molido-omega-infinity/issues/5
+- Issue #6 — build evidence-backed harnesses for 35 acceptance scenarios: https://github.com/hidooch980/molido-omega-infinity/issues/6
+
+## Repository security settings
+
+- No repository rulesets were returned by the accessible GitHub API.
+- The branch-protection endpoint returned 403 for the current integration. Therefore branch protection and required review settings could not be verified; do not assume they are enabled or disabled.
+- No repository security settings were changed.
+- GitHub Pages is disabled. No VPS, domain, hosted runtime, external provider or paid service was added.
 
 ## Remaining critical work
 
-1. Reconcile the 493 pending role titles and complete ownership, accountability, dependencies and KPIs.
-2. Review council/lab overlap and assign accountable human owners.
-3. Specify motor contracts, inputs/outputs, dependencies, risk boundaries and executable acceptance criteria.
-4. Implement and test governance/security controls in an actual bounded application runtime.
-5. Build independent evidence for the 35 acceptance cases; registry status is not execution evidence.
-6. Configure and verify repository rulesets/branch protection, required reviews and status checks before production hardening. This is a repository-level security setting and has not been changed without explicit approval.
+1. Recover authoritative source material for 493 role titles and reconcile seven named role IDs.
+2. Assign accountable human owners; all 500 role owner fields are currently blank.
+3. Review council/lab overlap and resolve X-02 references to the T-01 through T-35 acceptance catalogue.
+4. Specify motor contracts, inputs/outputs, dependencies, risk boundaries and executable acceptance criteria.
+5. Implement and test governance/security controls in an approved bounded runtime.
+6. Build independent evidence for all 35 acceptance cases; registry status is not execution evidence.
+7. Verify branch protection and required reviews with owner-level access before production hardening.
 
 A registry row is a design record, not an active agent, employee or deployed service. A test definition is not a test result. A successful CI workflow proves only the checks it actually executed.
