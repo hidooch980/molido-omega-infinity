@@ -18,7 +18,7 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 | 8 memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | 35 acceptance tests | All 35 scenarios remain NOT_RUN | No functional, security, scientific or business acceptance test passed |
 | Executable registry unit tests | 13 Python unittest cases, passing in CI | Exact schemas, row counts, malformed fixtures, 20 x 25 role allocation, title uniqueness, proposal statuses and unresolved-reference visibility |
-| Registry audit utility | Read-only JSON audit script added | Reports 493 unapproved titles, 500 role owner gaps, ownership gaps across registers, motor status and unresolved test references |
+| Registry audit utility | Read-only JSON audit script added | Reports proposed titles, owner gaps, motor status and unresolved test references |
 | GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
@@ -34,12 +34,12 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 
 ## Latest verified CI
 
-Both workflows passed on PR head 555ae5b4ab8706daae219b94625441c46cd54c40:
+Both workflows passed on PR head 93590bcef33283f63f9f5d2c4def7f08fa26ea51:
 
-- Control-plane run #24: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47195042752
-- Documentation/registry run #52: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47195042768
+- Control-plane run #25: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47195283818
+- Documentation/registry run #53: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47195283707
 - The control-plane job executed 13 Python unit tests: 13 passed, 0 failed.
-- Audit artifact ID 15768428135, retained for 14 days: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47195042752/artifacts/15768428135
+- The control-plane audit report is retained as a GitHub Actions artifact for 14 days.
 
 These workflows validate repository structure and execute registry-focused unit tests. They do not execute the 35 product acceptance scenarios or verify security, AI, scientific, business or production behavior.
 
@@ -47,7 +47,7 @@ These workflows validate repository structure and execute registry-focused unit 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified head at this snapshot: 555ae5b4ab8706daae219b94625441c46cd54c40
+- Verified head at this snapshot: 93590bcef33283f63f9f5d2c4def7f08fa26ea51
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
@@ -57,6 +57,8 @@ These workflows validate repository structure and execute registry-focused unit 
 - Issue #4 — reconcile council and laboratory mandates: https://github.com/hidooch980/molido-omega-infinity/issues/4
 - Issue #5 — specify the 148 motor catalogue: https://github.com/hidooch980/molido-omega-infinity/issues/5
 - Issue #6 — build evidence-backed harnesses for 35 acceptance scenarios: https://github.com/hidooch980/molido-omega-infinity/issues/6
+- Issue #7 — assign accountable human owners across governance registries: https://github.com/hidooch980/molido-omega-infinity/issues/7
+- Issue #8 — resolve unresolved council and lab test references: https://github.com/hidooch980/molido-omega-infinity/issues/8
 
 ## Repository security settings
 
