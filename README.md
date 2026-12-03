@@ -24,4 +24,4 @@ This repository is the controlled documentation and engineering home for the Mol
 - develop: integration and documentation work.
 - feat/*: bounded implementation work.
 
-See docs/README.md for the documentation map and STATUS.md for verified status.
+See docs/README.md for the documentation map, docs/github-only-operating-model.md for the no-host/no-domain operating model, and STATUS.md for verified status.
