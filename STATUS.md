@@ -19,7 +19,7 @@ Snapshot: 2026-12-03. Repository baseline is maintained on `develop`. No release
 
 ## Recent verification
 
-- CI run #21: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47153047421
+- CI run #25: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47153228482 (PASS on the role-catalogue reconciliation commit)
 - Role catalogue recovery limitation: [docs/role-catalog-reconciliation.md](docs/role-catalog-reconciliation.md)
 - The workflow now rejects generic placeholder test descriptions and checks that all 35 test definitions contain explicit scenarios and expected outcomes.
 - The 35 acceptance cases are documented in [docs/acceptance-test-catalog.md](docs/acceptance-test-catalog.md).
