@@ -8,7 +8,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 |---|---|---|
 | G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | PASS in CI on PR head 93590bcef33283f63f9f5d2c4def7f08fa26ea51 |
 | G1 — Design catalogue integrity | Every role, council, motor, lab and control has a non-placeholder title, mandate, owner, dependencies and measurable outcome where applicable | BLOCKED — see backlog |
-| G2 — Executable specifications | Every critical capability has input/output contracts, permissions, failure behavior, cost boundary and rollback | BLOCKED — motor catalogue is mostly unspecified |
+| G2 — Executable specifications | Every critical capability has input/output contracts, permissions, failure behavior, cost boundary and rollback | BLOCKED — 128 motor slots remain unspecified; 20 named motors have unapproved draft contracts |
 | G3 — Runtime implementation | Bounded implementation exists with least-privilege controls and auditable state transitions | NOT IMPLEMENTED |
 | G4 — Acceptance and independent assurance | Acceptance cases run against implementation, evidence retained, independent reviewer signs off | NOT RUN |
 | G5 — Pilot / production | Human authorization, operational readiness, recovery and release criteria satisfied | NOT APPROVED |
@@ -20,7 +20,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 - All 500 role records currently lack a named accountable owner.
 - 47 council records remain in DRAFT_OVERLAP_REVIEW; their mandates and ownership are not finalized.
 - 27 lab/centre records include 25 draft entries and two reserved placeholders.
-- 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 CONCEPT_ONLY concepts.
+- 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 SPECIFICATION_DRAFT_UNAPPROVED contracts. The 20 drafts are inactive and have no owner or linked acceptance test.
 - 35 acceptance-test definitions remain NOT_RUN.
 - Some catalogue records refer to X-02, while the acceptance test register uses T-01 through T-35; those references must be reconciled before they can be treated as valid links.
 - The 13 Python unit tests check repository structure and audit reporting. They do not execute the 35 product acceptance scenarios.
