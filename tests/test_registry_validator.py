@@ -89,7 +89,10 @@ class RegistryValidatorUnitTests(unittest.TestCase):
         proposed = sum(row["status"] == "PROPOSED_DRAFT_UNAPPROVED" for row in roles)
         missing_owners = sum(not row["owner"].strip() for row in roles)
         self.assertEqual(pending, 0)
+        named = sum(row["status"] == "NAMED_DRAFT_ID_RECONCILIATION_PENDING" for row in roles)
         self.assertEqual(proposed, 493)
+        self.assertEqual(named, 7)
+        self.assertEqual(len({row["title"] for row in roles}), 500)
         self.assertEqual(missing_owners, 500)
 
     def test_motor_catalogue_distinguishes_slots_from_concepts(self):
