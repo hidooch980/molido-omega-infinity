@@ -29,13 +29,17 @@ def load_registry(filename: str) -> tuple[list[str], list[dict[str, str]]]:
     expected_columns, expected_rows = EXPECTED[filename]
     path = REGISTRY_DIR / filename
     with path.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle)
-        headers = reader.fieldnames or []
-        if len(headers) != expected_columns or len(set(headers)) != len(headers):
-            raise ValueError(f"{filename}: invalid or duplicate headers")
-        if any(not header.strip() for header in headers):
-            raise ValueError(f"{filename}: blank header")
-        rows = list(reader)
+        parsed = list(csv.reader(handle))
+    if not parsed:
+        raise ValueError(f"{filename}: empty CSV")
+    headers = parsed[0]
+    if len(headers) != expected_columns or len(set(headers)) != len(headers):
+        raise ValueError(f"{filename}: invalid or duplicate headers")
+    if any(not header.strip() for header in headers):
+        raise ValueError(f"{filename}: blank header")
+    if any(len(row) != len(headers) for row in parsed[1:]):
+        raise ValueError(f"{filename}: malformed row width")
+    rows = [dict(zip(headers, values)) for values in parsed[1:]]
     if len(rows) != expected_rows:
         raise ValueError(
             f"{filename}: expected {expected_rows} rows, found {len(rows)}"
