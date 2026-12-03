@@ -71,5 +71,7 @@ jobs:
           test -s registries/roles.csv
           echo "Required documents present."
 
+      - name: Run detailed registry backlog audit
+        run: python scripts/audit_registries.py
       - name: Run executable registry validator tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
