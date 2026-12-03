@@ -30,9 +30,18 @@ def validate_unique_ids(rows: list[list[str]], id_column: int = 0) -> None:
     ids = [row[id_column].strip() for row in rows]
     if any(not value for value in ids):
         raise ValueError("blank primary ID")
-    duplicates = sorted({value for value in ids if ids.count(value) > 1})
+    positions = {}
+    for line_number, value in enumerate(ids, start=2):
+        positions.setdefault(value, []).append(line_number)
+    duplicates = {
+        value: lines for value, lines in positions.items() if len(lines) > 1
+    }
     if duplicates:
-        raise ValueError("duplicate primary IDs: " + ", ".join(duplicates))
+        details = [
+            f"{value} at rows {', '.join(str(line) for line in lines)}"
+            for value, lines in sorted(duplicates.items())
+        ]
+        raise ValueError("duplicate primary IDs: " + "; ".join(details))
 
 
 def validate_dependency_refs(
