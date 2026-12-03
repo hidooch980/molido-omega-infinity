@@ -16,7 +16,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 ## Verified repository baseline
 
 - 500 role IDs across 20 command areas, 25 slots per area.
-- 493 role titles are still PENDING_TITLE_MIGRATION; seven named draft records require identity reconciliation.
+- 493 role titles are fresh business-first proposals marked PROPOSED_DRAFT_UNAPPROVED; seven named role mappings are preserved but still require identity reconciliation. The original historical title list was not recoverable.
 - All 500 role records currently lack a named accountable owner.
 - 47 council records remain in DRAFT_OVERLAP_REVIEW; their mandates and ownership are not finalized.
 - 27 lab/centre records include 25 draft entries and two reserved placeholders.
@@ -28,7 +28,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 ## Prioritized backlog
 
 ### P0 — Evidence and catalogue integrity
-1. Recover the authoritative source for the 493 role titles. Do not generate substitute titles and present them as recovered decisions.
+1. Review and approve or revise the 493 newly proposed role titles. They are not represented as the historical source or as approved decisions.
 2. Reconcile the seven named role IDs against the canonical role-to-ID decision record; preserve the unresolved mapping for any role without an approved ID.
 3. Assign accountable human owners to roles, commands, oversight and test cases. Do not populate owner fields with AI role names as if they were human approvals.
 4. Replace or map unresolved test references such as X-02 to an existing acceptance case, or create a properly specified new case with approval.
