@@ -107,6 +107,7 @@ def build_report() -> dict:
                     {"registry": filename, "record_id": next(iter(row.values())), "test_id": reference}
                 )
 
+    unresolved_counts = dict(sorted(Counter(item["registry"] for item in unresolved_test_refs).items()))
     return {
         "integrity": "PASS",
         "registry_counts": {name: len(rows) for name, rows in registries.items()},
@@ -120,6 +121,7 @@ def build_report() -> dict:
             "missing_owners": role_missing_owners,
         },
         "ownership_backlog_by_registry": ownership_backlog,
+        "ownership_backlog_total": sum(ownership_backlog.values()),
         "motors": {"total": len(motors), "status_counts": dict(sorted(motor_status.items()))},
         "acceptance_tests": {
             "total": len(tests),
@@ -127,6 +129,7 @@ def build_report() -> dict:
             "all_not_run": all(row["status"] == "NOT_RUN" for row in tests),
         },
         "unresolved_test_references": unresolved_test_refs,
+        "unresolved_test_reference_counts": unresolved_counts,
         "limitations": [
             "Structural integrity does not prove semantic completeness or operational deployment.",
             "All 35 acceptance scenarios remain NOT_RUN unless individual evidence is recorded and independently verified.",
