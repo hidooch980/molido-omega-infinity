@@ -23,7 +23,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 - 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 CONCEPT_ONLY concepts.
 - 35 acceptance-test definitions remain NOT_RUN.
 - Some catalogue records refer to X-02, while the acceptance test register uses T-01 through T-35; those references must be reconciled before they can be treated as valid links.
-- The eight Python unit tests check repository structure and audit reporting. They do not execute the 35 product acceptance scenarios.
+- The 13 Python unit tests check repository structure and audit reporting. They do not execute the 35 product acceptance scenarios.
 
 ## Prioritized backlog
 
