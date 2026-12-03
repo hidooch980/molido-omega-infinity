@@ -139,4 +139,6 @@ def build_report() -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(build_report(), indent=2, ensure_ascii=False))
+    report_text = json.dumps(build_report(), indent=2, ensure_ascii=False) + "\\n"
+    Path("molido-registry-audit.json").write_text(report_text, encoding="utf-8")
+    print(report_text, end="")
