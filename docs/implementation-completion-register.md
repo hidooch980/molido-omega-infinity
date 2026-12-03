@@ -1,0 +1,69 @@
+# Implementation completion register
+
+Snapshot: 2026-12-03. This register distinguishes repository checks from product acceptance. A row is complete only when its exit evidence is linked and independently reviewable.
+
+## Completion gates
+
+| Gate | Exit condition | Current state |
+|---|---|---|
+| G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | Implemented in scripts; latest CI verification pending |
+| G1 — Design catalogue integrity | Every role, council, motor, lab and control has a non-placeholder title, mandate, owner, dependencies and measurable outcome where applicable | BLOCKED — see backlog |
+| G2 — Executable specifications | Every critical capability has input/output contracts, permissions, failure behavior, cost boundary and rollback | BLOCKED — motor catalogue is mostly unspecified |
+| G3 — Runtime implementation | Bounded implementation exists with least-privilege controls and auditable state transitions | NOT IMPLEMENTED |
+| G4 — Acceptance and independent assurance | Acceptance cases run against implementation, evidence retained, independent reviewer signs off | NOT RUN |
+| G5 — Pilot / production | Human authorization, operational readiness, recovery and release criteria satisfied | NOT APPROVED |
+
+## Verified repository baseline
+
+- 500 role IDs across 20 command areas, 25 slots per area.
+- 493 role titles are still PENDING_TITLE_MIGRATION; seven named draft records require identity reconciliation.
+- All 500 role records currently lack a named accountable owner.
+- 47 council records remain in DRAFT_OVERLAP_REVIEW; their mandates and ownership are not finalized.
+- 27 lab/centre records include 25 draft entries and two reserved placeholders.
+- 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 CONCEPT_ONLY concepts.
+- 35 acceptance-test definitions remain NOT_RUN.
+- Some catalogue records refer to X-02, while the acceptance test register uses T-01 through T-35; those references must be reconciled before they can be treated as valid links.
+- The eight Python unit tests check repository structure and audit reporting. They do not execute the 35 product acceptance scenarios.
+
+## Prioritized backlog
+
+### P0 — Evidence and catalogue integrity
+1. Recover the authoritative source for the 493 role titles. Do not generate substitute titles and present them as recovered decisions.
+2. Reconcile the seven named role IDs against the canonical role-to-ID decision record; preserve the unresolved mapping for any role without an approved ID.
+3. Assign accountable human owners to roles, commands, oversight and test cases. Do not populate owner fields with AI role names as if they were human approvals.
+4. Replace or map unresolved test references such as X-02 to an existing acceptance case, or create a properly specified new case with approval.
+5. Review the 47 council mandates and 27 lab/centre missions for duplication, scope conflict and missing boundaries.
+
+### P1 — Motor specifications
+For each of the 148 motor entries, define unique purpose and non-goals; trigger and input schema; output schema and evidence requirements; allowed tools, data classification and permission ceiling; dependencies and failure behavior; latency/resource/cost budget; test cases, owner and rollback behavior.
+
+The 128 unspecified slots should not be activated. The 20 concept-only entries should remain concepts until these contracts are reviewed.
+
+### P2 — Executable governance and security
+Implement only after a bounded runtime is selected and approved: approval binding to exact action parameters and expiry; self-approval denial; tool gateway and least-privilege capability checks; tenant/data isolation; immutable or tamper-evident audit records; secret isolation; kill switch and authorized recovery; resource ceilings and budget enforcement.
+
+The current GitHub-only repository has no always-on agent runtime or transactional application database. GitHub Actions jobs are ephemeral and are not a substitute for that runtime.
+
+### P3 — Acceptance and assurance
+1. Build fixtures and executable harnesses for each acceptance case.
+2. Record command, commit, environment, result, raw evidence and reviewer.
+3. Run security and failure-mode tests only in isolated, non-production conditions.
+4. Keep NOT_RUN until the exact scenario has passed with evidence.
+5. Require independent review for critical security, financial, privacy and production gates.
+
+### P4 — Governance hardening
+- Verify branch protection and required review settings using repository owner access.
+- Add named CODEOWNERS only after real reviewers are designated.
+- Pin every third-party workflow action to a verified immutable commit SHA.
+- Keep secrets out of public repository files, logs, artifacts and untrusted pull-request workflows.
+
+## Completion policy
+
+- PASS is evidence-backed, never inferred from a green documentation workflow.
+- DESIGNED means a written design exists; it does not mean implemented.
+- SOURCE_IMPLEMENTED means code exists; it does not mean CI built or tested it.
+- CI_TESTED means the exact workflow and commit passed the named checks.
+- INDEPENDENTLY_AUDITED requires a reviewer independent from the producer and traceable evidence.
+- PILOT_APPROVED and PRODUCTION_APPROVED require explicit human authorization.
+
+No merge to main, public release, hosting, domain, VPS, external provider, paid service or irreversible operation is authorized by this document.
