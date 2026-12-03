@@ -7,6 +7,7 @@ on:
       - "registries/**"
       - "docs/**"
       - "tests/**"
+      - "scripts/**"
       - ".github/workflows/molido-github-control-plane.yml"
   workflow_dispatch:
     inputs:
@@ -141,6 +142,9 @@ jobs:
           if failures:
               raise SystemExit(1)
           PY
+
+      - name: Run detailed registry backlog audit
+        run: python scripts/audit_registries.py
 
       - name: Run executable registry validator tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
