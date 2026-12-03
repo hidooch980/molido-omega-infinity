@@ -40,12 +40,12 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 
 ## Latest verified CI
 
-Both workflows passed on PR head fc206f87afa5c7208dd74c43a263fe0a14e5cf98:
+Both workflows passed on PR head 521a6c2491d1cdb3069b9609bc2b861f27389b28:
 
-- Control-plane run #36: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47196624692
-- Documentation/registry run #64: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47196624662
+- Control-plane run #37: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47196800575
+- Documentation/registry run #65: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47196800743
 - The control-plane job executed 13 Python unit tests: 13 passed, 0 failed.
-- Audit artifact ID 15769989337 contains the Markdown and structured JSON reports; it expires 2026-12-17.
+- Audit artifact ID 15769912738 contains the Markdown and structured JSON reports; it expires 2026-12-17.
 
 These workflows validate repository structure and execute registry-focused unit tests. They do not execute the 35 product acceptance scenarios or verify security, AI, scientific, business or production behavior.
 
@@ -53,7 +53,7 @@ These workflows validate repository structure and execute registry-focused unit 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified head at this snapshot: fc206f87afa5c7208dd74c43a263fe0a14e5cf98
+- Verified head at this snapshot: 521a6c2491d1cdb3069b9609bc2b861f27389b28
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
