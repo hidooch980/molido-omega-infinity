@@ -108,10 +108,16 @@ class RegistryValidatorUnitTests(unittest.TestCase):
             self.assertFalse(row["owner"].strip())
             self.assertFalse(row["test_id"].strip())
 
-    def test_all_35_acceptance_cases_remain_not_run(self):
+    def test_acceptance_statuses_match_evidence_backed_registry_cases(self):
         _, tests = load_registry("tests.csv")
         self.assertEqual(len(tests), 35)
-        self.assertEqual({row["status"] for row in tests}, {"NOT_RUN"})
+        statuses = Counter(row["status"] for row in tests)
+        self.assertEqual(statuses["PASS"], 5)
+        self.assertEqual(statuses["NOT_RUN"], 30)
+        passed = {row["test_id"]: row for row in tests if row["status"] == "PASS"}
+        self.assertEqual(set(passed), {"T-01", "T-02", "T-03", "T-04", "T-05"})
+        for record in passed.values():
+            self.assertIn("actions/runs/47197365631", record["evidence_ref"])
 
     def test_audit_report_preserves_unresolved_references(self):
         report = build_report()
