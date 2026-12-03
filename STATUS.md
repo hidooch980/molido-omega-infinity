@@ -10,7 +10,7 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 | Role-title approval | 493 titles marked PROPOSED_DRAFT_UNAPPROVED; seven previously named mappings preserved | All 493 need human review; seven mappings need identity reconciliation |
 | Role accountability | All 500 owner fields blank | No accountable role owners assigned |
 | 47 councils | 47 distinct draft records | Mandates, overlap and ownership require review |
-| 148 motors | 128 SLOT_UNSPECIFIED + 20 CONCEPT_ONLY | Design records only; no motor runtime implemented |
+| 148 motors | 128 SLOT_UNSPECIFIED + 20 SPECIFICATION_DRAFT_UNAPPROVED | 20 draft contracts only; no motor runtime implemented |
 | 27 labs/centres | 25 draft entries + 2 reserved placeholders | De-duplication, charters and activation incomplete |
 | 15 oversight offices | 15 named rows | Charters and independent operation not proven |
 | 8 command groups | 8 named rows | Accountable human owners not assigned |
@@ -18,7 +18,7 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 | 8 memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | 35 acceptance tests | All 35 scenarios remain NOT_RUN | No functional, security, scientific or business acceptance test passed |
 | Executable registry unit tests | 13 Python unittest cases, passing in CI | Exact schemas, row counts, malformed fixtures, 20 x 25 role allocation, title uniqueness, proposal statuses and unresolved-reference visibility |
-| Registry audit utility | Read-only JSON audit script added | Reports proposed titles, owner gaps, motor status and unresolved test references |
+| Registry audit utility | Read-only JSON audit script added | Reports proposed titles, owner gaps, motor draft status and unresolved test references |
 | GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
