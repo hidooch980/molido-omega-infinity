@@ -63,3 +63,6 @@ jobs:
           test -s docs/acceptance-test-catalog.md
           test -s registries/roles.csv
           echo "Required documents present."
+
+      - name: Run executable registry validator tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
