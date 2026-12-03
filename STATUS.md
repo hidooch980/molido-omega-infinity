@@ -15,26 +15,27 @@ Snapshot: 2026-12-03. Current implementation work is isolated in Draft PR #2. No
 | 32 governance layers | 32 named rows | Detailed controls and policy owners pending |
 | 8 memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | 35 acceptance tests | 35 scenarios and expected outcomes; all remain NOT_RUN | No functional, security, scientific or business acceptance test passed |
-| Executable registry unit tests | 8 Python unittest cases | Structural checks and synthetic CSV rejection cases only |
-| GitHub-native control plane | Workflow executes on relevant PR changes, manual dispatch and weekly schedule | Bounded deterministic audit; no always-on agents |
+| Executable registry unit tests | 8 Python unittest cases, passing in CI | Structural checks, synthetic CSV rejection, role-catalogue baseline and evidence-reference guard only |
+| GitHub-native control plane | Runs on relevant PR changes, manual dispatch and weekly schedule | Bounded deterministic audit; no always-on agents |
 | Contribution templates | Bug report, feature proposal and pull request templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
 | Pilot / production | Not approved | Human authorization required |
 
 ## Latest verified CI
 
-- Control-plane run #4: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192255867 — PASS on cd62e955377ea4911ceb34fe5b1a5ded35987855.
-- Documentation/registry run #32: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192255926 — PASS on the same commit.
+- Control-plane run #5: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192535603 — PASS on `f3941091071d2e669932c28adc6110ceae9e0ce6`.
+- Documentation/registry run #33: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47192535259 — PASS on the same commit.
+- Both workflows completed the executable registry unit-test step successfully.
 - The control-plane report is retained as a GitHub Actions artifact for 14 days.
 - These workflows validate static repository structure and execute eight registry-focused unit tests. They do not execute the 35 acceptance scenarios or verify security, AI, scientific, business or production behavior.
 
 ## Current pull request
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
-- Branch: feat/github-native-control-plane-v1
-- Latest verified commit at this snapshot: cd62e955377ea4911ceb34fe5b1a5ded35987855
+- Branch: `feat/github-native-control-plane-v1`
+- Latest CI-verified commit at this snapshot: `f3941091071d2e669932c28adc6110ceae9e0ce6`
 - PR remains open, Draft and unmerged.
-- main remains unchanged by this work.
+- `main` remains unchanged by this work.
 
 ## Remaining critical work
 
