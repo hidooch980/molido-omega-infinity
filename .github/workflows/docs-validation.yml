@@ -1,0 +1,46 @@
+name: Documentation and registry validation
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate registry headers
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          expected = {
+              "roles.csv": 11, "councils.csv": 7, "motors.csv": 14,
+              "labs.csv": 7, "oversight.csv": 6, "commands.csv": 4,
+              "governance.csv": 4, "memory.csv": 7, "tests.csv": 8,
+          }
+          root = Path("registries")
+          for name, columns in expected.items():
+              path = root / name
+              assert path.exists(), f"Missing {path}"
+              with path.open(newline="", encoding="utf-8") as f:
+                  rows = list(csv.reader(f))
+              assert rows and len(rows[0]) == columns, f"Bad header: {name}"
+              assert len(rows) == 1, f"Unexpected data rows: {name}"
+          print("Registry headers validated.")
+          PY
+      - name: Check required documents
+        run: |
+          test -s README.md
+          test -s STATUS.md
+          test -s docs/constitution.md
+          test -s docs/security-baseline.md
+          test -s docs/testing.md
+          echo "Required documents present."
