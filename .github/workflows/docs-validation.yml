@@ -41,7 +41,17 @@ jobs:
               ids = [row[0] for row in data]
               assert len(ids) == len(set(ids)), f"Duplicate IDs in {name}"
               assert all(ids), f"Blank ID in {name}"
-          print("All registry row counts, headers, row widths and IDs validated.")
+
+          with (root / "tests.csv").open(newline="", encoding="utf-8") as f:
+              tests = list(csv.DictReader(f))
+          allowed_status = {"NOT_RUN", "BLOCKED", "PASS", "FAIL"}
+          for test in tests:
+              assert test["scenario"].strip(), f"Empty scenario: {test['test_id']}"
+              assert test["expected_result"].strip(), f"Empty expected result: {test['test_id']}"
+              assert "detailed fixture and execution plan required" not in test["scenario"].lower(), test["test_id"]
+              assert "documented in test plan" not in test["expected_result"].lower(), test["test_id"]
+              assert test["status"] in allowed_status, f"Invalid status: {test['test_id']}"
+          print("Registry structure and 35 explicit test definitions validated.")
           PY
       - name: Check required documents
         run: |
@@ -50,5 +60,6 @@ jobs:
           test -s docs/constitution.md
           test -s docs/security-baseline.md
           test -s docs/testing.md
+          test -s docs/acceptance-test-catalog.md
           test -s registries/roles.csv
           echo "Required documents present."
