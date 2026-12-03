@@ -68,6 +68,8 @@ jobs:
           test -s docs/security-baseline.md
           test -s docs/testing.md
           test -s docs/acceptance-test-catalog.md
+          test -s docs/implementation-completion-register.md
+          test -s scripts/audit_registries.py
           test -s registries/roles.csv
           echo "Required documents present."
 
