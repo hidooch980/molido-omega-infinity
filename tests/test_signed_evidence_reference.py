@@ -70,5 +70,14 @@ class SignedEvidenceTests(unittest.TestCase):
     def test_signature_not_identity_claim(self):
         self.assertIn("HMAC proves possession", " ".join(verify_signed_evidence(self.signed(), KEY)["limitations"]))
 
+    def test_non_string_timestamp_fails_closed(self):
+        self.assertFalse(verify_signed_evidence(self.signed(captured_at=123), KEY)["valid"])
+
+    def test_unhashable_batch_identifiers_fail_closed_without_crash(self):
+        malformed = self.signed()
+        malformed["evidence_id"] = ["not", "hashable"]
+        malformed["nonce"] = {"not": "hashable"}
+        self.assertFalse(verify_evidence_batch([malformed], KEY)["valid"])
+
 if __name__ == "__main__":
     unittest.main()
