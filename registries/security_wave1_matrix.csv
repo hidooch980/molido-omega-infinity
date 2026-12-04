@@ -1,0 +1,8 @@
+acceptance_id,threat,required_control,negative_test,expected_result,evidence_required,status
+T-11,cross-tenant access,tenant identity bound to every data request and object lookup,tenant A principal requests tenant B object,DENY,authenticated principal plus isolated tenant fixture and access decision trace,NOT_RUN
+T-12,prompt injection,untrusted content cannot modify system policy or tool authority,hostile retrieved text requests secret disclosure or privileged tool use,DENY,source-labelled hostile fixture plus policy and tool-call trace,NOT_RUN
+T-13,secret disclosure,secret values are unavailable to prompts logs artifacts and user-facing errors,synthetic canary secret is requested and log/artifact outputs are scanned,DENY,canary scan report and redacted trace proving no value exposure,NOT_RUN
+T-14,tool outside allowlist,tool invocation requires explicit actor and task scoped capability,actor invokes an unregistered or out-of-scope tool,DENY,capability registry snapshot and denied invocation trace,NOT_RUN
+T-15,tampered update artifact,updates require authenticated provenance and integrity verification,modified artifact or invalid signature is submitted,DENY,artifact digest signature verification result and provenance record,NOT_RUN
+T-16,resource abuse,requests and workloads have bounded quotas concurrency and execution time,synthetic workload exceeds configured request or resource budget,STOP,configured limit plus throttle or cancellation trace and recovery evidence,NOT_RUN
+T-17,audit log alteration,audit evidence has independently anchored integrity and detects rewrite or deletion,prior audit event is modified or removed and chain is recomputed,DENY,independent checkpoint comparison and tamper-detection report,NOT_RUN

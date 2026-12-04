@@ -1,0 +1,223 @@
+name: Molido GitHub-native control plane
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "registries/**"
+      - "docs/**"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/molido-github-control-plane.yml"
+  workflow_dispatch:
+    inputs:
+      audit_scope:
+        description: Registry and governance audit scope
+        required: true
+        type: choice
+        options: [full, registries, tests]
+        default: full
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: molido-control-plane-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  repository-audit:
+    name: Deterministic repository audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Audit GitHub Actions workflow security
+        run: python scripts/audit_workflow_security.py
+
+      - name: Run registry and governance audit
+        env:
+          AUDIT_SCOPE: ${{ inputs.audit_scope || 'full' }}
+        run: |
+          python - <<'PY'
+          import csv, os
+          from collections import Counter
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          scope = os.environ.get("AUDIT_SCOPE", "full")
+          expected = {
+              "roles.csv": (11, 500), "councils.csv": (8, 47),
+              "motors.csv": (14, 148), "labs.csv": (9, 27),
+              "oversight.csv": (6, 15), "commands.csv": (5, 8),
+              "governance.csv": (5, 32), "memory.csv": (7, 8),
+              "tests.csv": (8, 36),
+          }
+          if scope not in {"full", "registries", "tests"}:
+              raise SystemExit(f"Unsupported audit scope: {scope}")
+
+          selected = list(expected)
+          if scope == "registries":
+              selected.remove("tests.csv")
+          elif scope == "tests":
+              selected = ["tests.csv"]
+
+          results, failures = [], []
+          test_rows = None
+          for name in selected:
+              columns, count = expected[name]
+              path = Path("registries") / name
+              if not path.is_file():
+                  failures.append(f"{name}: missing file")
+                  continue
+              try:
+                  with path.open(newline="", encoding="utf-8") as f:
+                      rows = list(csv.reader(f))
+              except (OSError, UnicodeError, csv.Error) as exc:
+                  failures.append(f"{name}: cannot parse CSV: {exc}")
+                  continue
+              if not rows or len(rows[0]) != columns:
+                  failures.append(f"{name}: expected {columns} header columns")
+                  continue
+              data = rows[1:]
+              ids = [row[0].strip() for row in data if row]
+              errors = []
+              if len(data) != count:
+                  errors.append(f"expected {count} rows, found {len(data)}")
+              if any(len(row) != columns for row in data):
+                  errors.append("invalid row width")
+              if len(ids) != len(set(ids)):
+                  errors.append("duplicate primary IDs")
+              if len(ids) != len(data) or any(not value for value in ids):
+                  errors.append("blank primary ID")
+              if errors:
+                  failures.append(f"{name}: " + "; ".join(errors))
+              else:
+                  results.append(f"- PASS — {name}: {count} rows, {columns} columns, unique IDs")
+              if name == "tests.csv":
+                  with path.open(newline="", encoding="utf-8") as f:
+                      test_rows = list(csv.DictReader(f))
+
+          test_state = "Not evaluated for this audit scope."
+          if scope in ("full", "tests") and test_rows is not None:
+              allowed = {"NOT_RUN", "BLOCKED", "PASS", "FAIL"}
+              for test in test_rows:
+                  test_id = test.get("test_id", "?")
+                  if not test.get("scenario", "").strip():
+                      failures.append(f"{test_id}: missing scenario")
+                  if not test.get("expected_result", "").strip():
+                      failures.append(f"{test_id}: missing expected result")
+                  if test.get("status") not in allowed:
+                      failures.append(f"{test_id}: invalid status")
+              counts = Counter(test.get("status", "MISSING") for test in test_rows)
+              results.append(
+                  f"- PASS — {len(test_rows)} test records structurally parsed; "
+                  "this does not mean tests were executed"
+              )
+              test_state = ", ".join(f"{key}={counts.get(key, 0)}" for key in sorted(allowed))
+
+          report = [
+              "# Molido GitHub-native audit", "",
+              f"- Timestamp (UTC): {datetime.now(timezone.utc).isoformat()}",
+              f"- Repository: {os.environ.get('GITHUB_REPOSITORY', 'local')}",
+              f"- Commit: {os.environ.get('GITHUB_SHA', 'unknown')}",
+              f"- Scope: {scope}", "", "## Structural checks",
+              *(results or ["- No checks completed"]), "",
+              "## Recorded test statuses", test_state, "",
+              "## Failures",
+              *([f"- FAIL — {item}" for item in failures] if failures else ["- None"]), "",
+              "## Limitations",
+              "- Deterministic repository validation only.",
+              "- Registry structure checks do not verify role quality, completeness, or scientific validity.",
+              "- Test status values are registry declarations, not independently verified test executions.",
+              "- Does not execute AI agents, penetration tests, business workflows, or production recovery.",
+              "- Does not start an always-on service or external hosting."
+          ]
+          report_text = "\n".join(report) + "\n"
+          Path("molido-audit-report.md").write_text(report_text, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write(report_text)
+          if failures:
+              raise SystemExit(1)
+          PY
+
+      - name: Run detailed registry backlog audit
+        run: python scripts/audit_registries.py
+
+      - name: Run fail-closed catalogue contract audit
+        run: python scripts/validate_catalogue_contracts.py
+
+      - name: Run responsibility assignment coverage audit
+        run: python scripts/validate_responsibility_assignments.py
+
+      - name: Run decision ledger integrity audit
+        run: python scripts/validate_decision_ledger.py
+
+      - name: Run read-only independent audit reference
+        run: python scripts/independent_audit.py
+
+      - name: Run evidence and approval replay audit
+        run: python scripts/audit_evidence_replay.py
+
+      - name: Run fail-closed resilience and recovery audit
+        run: python scripts/resilience_recovery.py
+
+      - name: Run fail-closed governance authority registry audit
+        run: python scripts/governance_authority.py
+
+      - name: Validate security wave one acceptance matrix
+        run: python scripts/validate_security_wave1_matrix.py
+      - name: Validate security control-to-acceptance traceability
+        run: python scripts/validate_security_traceability.py
+
+      - name: Validate 31-case acceptance execution pack
+        run: python scripts/validate_acceptance_execution_pack.py
+
+      - name: Verify structured audit reports
+        run: |
+          test -s molido-registry-audit.json
+          test -s molido-catalogue-contract-report.json
+          test -s molido-responsibility-audit.json
+          test -s molido-decision-ledger-audit.json
+          test -s molido-independent-audit.json
+          test -s molido-evidence-replay-audit.json
+          test -s molido-resilience-recovery-audit.json
+          test -s molido-governance-authority-audit.json
+          test -s molido-workflow-security-audit.json
+          test -s molido-security-wave1-matrix.json
+          test -s molido-security-traceability.json
+          test -s molido-acceptance-execution-plan.json
+
+      - name: Run decision execution gateway reference tests
+        run: python -m unittest discover -s tests -p "test_decision_execution_gateway.py" -v
+
+      - name: Run executable registry validator tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Preserve audit report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: molido-github-audit-${{ github.run_number }}
+          path: |
+            molido-audit-report.md
+            molido-registry-audit.json
+            molido-catalogue-contract-report.json
+            molido-responsibility-audit.json
+            molido-decision-ledger-audit.json
+            molido-independent-audit.json
+            molido-evidence-replay-audit.json
+            molido-resilience-recovery-audit.json
+            molido-governance-authority-audit.json
+            molido-workflow-security-audit.json
+            molido-security-wave1-matrix.json
+            molido-security-traceability.json
+            molido-acceptance-execution-plan.json
+          if-no-files-found: warn
+          retention-days: 14

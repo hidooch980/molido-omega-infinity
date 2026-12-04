@@ -1,28 +1,28 @@
 lab_id,name,mission,status,owner,independence,dependencies,kpi,test_id
-LAB-001,Theory Discovery Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-002,Superintelligence Research Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-003,Complexity Science Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-004,Digital Simulation Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-005,Foresight Research Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-006,Economic Opportunity Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-007,Invention Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-008,AI Security Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-009,Scientific Reproduction Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-010,Technology Transfer Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-011,Super-Invention Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-012,Business Competition Simulation Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-013,Integrated Knowledge Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-014,Adversarial Testing Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-015,Organizational Digital Twin Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-016,Investment Opportunity Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-017,Technology Assessment Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-018,Next-Generation Product Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-019,Customer Behaviour Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-020,Global Markets Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-021,Productivity Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-022,AI Validation Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-023,Business Continuity Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-024,Technology Transfer Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-025,Impact Assessment Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,X-02
-LAB-026,CENTRE_NAME_PENDING,Name and mandate not yet reconciled,RESERVED,,,,,X-02
-LAB-027,CENTRE_NAME_PENDING,Name and mandate not yet reconciled,RESERVED,,,,,X-02
+LAB-001,Theory Discovery Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-002,Superintelligence Research Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-003,Complexity Science Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-004,Digital Simulation Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-005,Foresight Research Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-006,Economic Opportunity Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-007,Invention Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-008,AI Security Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-009,Scientific Reproduction Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-010,Technology Transfer Lab,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-011,Super-Invention Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-012,Business Competition Simulation Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-013,Integrated Knowledge Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-014,Adversarial Testing Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-015,Organizational Digital Twin Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-016,Investment Opportunity Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-017,Technology Assessment Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-018,Next-Generation Product Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-019,Customer Behaviour Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-020,Global Markets Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-021,Productivity Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-022,AI Validation Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-023,Business Continuity Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-024,Technology Transfer Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-025,Impact Assessment Centre,Mission and boundaries pending de-duplication,DRAFT_OVERLAP_REVIEW,,Independent review required where applicable,,,T-36
+LAB-026,CENTRE_NAME_PENDING,Name and mandate not yet reconciled,RESERVED,,,,,T-36
+LAB-027,CENTRE_NAME_PENDING,Name and mandate not yet reconciled,RESERVED,,,,,T-36

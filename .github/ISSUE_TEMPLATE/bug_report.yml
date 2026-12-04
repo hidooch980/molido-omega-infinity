@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible defect in Molido Omega Infinity
+title: "[BUG] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, credentials, personal data or customer records."
+  - type: input
+    id: area
+    attributes:
+      label: Affected area
+      description: Registry, workflow, governance, security, documentation, or other area
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and evidence
+      description: Include safe, reproducible steps and links to relevant CI runs. Redact secrets.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Initial severity
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checks
+      options:
+        - label: I removed secrets and sensitive personal/customer data.
+          required: true
+        - label: I have not performed an unapproved production or external action.
+          required: true

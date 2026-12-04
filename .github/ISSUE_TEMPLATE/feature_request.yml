@@ -1,0 +1,55 @@
+name: Feature proposal
+description: Propose a measurable capability or improvement
+title: "[FEATURE] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Proposals are not authorization to spend money, publish, deploy, or change production."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended user
+      description: What business or user problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected measurable outcome
+      description: Define a baseline, target and measurement method.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and non-goals
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks, dependencies and alternatives
+    validations:
+      required: true
+  - type: dropdown
+    id: risk_level
+    attributes:
+      label: Initial risk level
+      options:
+        - L0 - Research
+        - L1 - Draft
+        - L2 - Reversible test
+        - L3 - Sensitive or external effect
+        - L4 - Critical or irreversible
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: The proposal can be evaluated without a new host, domain, VPS or paid external service.
+          required: false
+        - label: Any sensitive action will remain behind explicit human approval.
+          required: true

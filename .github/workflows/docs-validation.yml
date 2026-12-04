@@ -10,12 +10,19 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: docs-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Validate registry counts, headers and unique IDs
         run: |
           python - <<'PY'
@@ -26,7 +33,7 @@ jobs:
               "motors.csv": (14, 148), "labs.csv": (9, 27),
               "oversight.csv": (6, 15), "commands.csv": (5, 8),
               "governance.csv": (5, 32), "memory.csv": (7, 8),
-              "tests.csv": (8, 35),
+              "tests.csv": (8, 36),
           }
           root = Path("registries")
           for name, (columns, count) in expected.items():
@@ -51,7 +58,7 @@ jobs:
               assert "detailed fixture and execution plan required" not in test["scenario"].lower(), test["test_id"]
               assert "documented in test plan" not in test["expected_result"].lower(), test["test_id"]
               assert test["status"] in allowed_status, f"Invalid status: {test['test_id']}"
-          print("Registry structure and 35 explicit test definitions validated.")
+          print("Registry structure and 36 explicit test definitions validated.")
           PY
       - name: Check required documents
         run: |
@@ -61,5 +68,75 @@ jobs:
           test -s docs/security-baseline.md
           test -s docs/testing.md
           test -s docs/acceptance-test-catalog.md
+          test -s docs/implementation-completion-register.md
+          test -s docs/role-title-proposal-v1.md
+          test -s docs/motor-specification-drafts-v1.md
+          test -s docs/system-audit-2026-12-04.md
+          test -s docs/independent-audit-engine-reference-v1.md
+          test -s docs/resilience-disaster-recovery-reference-v1.md
+          test -s docs/security-wave1-threat-model-v1.md
+          test -s docs/security-wave2-tenant-and-content-boundaries-v1.md
+          test -s docs/security-wave3-secret-tool-artifact-controls-v1.md
+          test -s docs/security-wave4-resource-registry-audit-controls-v1.md
+          test -s docs/security-wave5-stop-recovery-change-control-v1.md
+          test -s scripts/resilience_recovery.py
+          test -s tests/test_resilience_recovery.py
+          test -s scripts/audit_registries.py
+          test -s scripts/audit_workflow_security.py
+          test -s tests/test_workflow_security.py
+          test -s scripts/validate_security_wave1_matrix.py
+          test -s tests/test_security_wave1_matrix.py
+          test -s scripts/security_boundary_reference.py
+          test -s tests/test_security_boundary_reference.py
+          test -s scripts/secret_guard_reference.py
+          test -s tests/test_secret_guard_reference.py
+          test -s scripts/tool_broker_reference.py
+          test -s tests/test_tool_broker_reference.py
+          test -s scripts/artifact_integrity_reference.py
+          test -s tests/test_artifact_integrity_reference.py
+          test -s scripts/resource_guard_reference.py
+          test -s tests/test_resource_guard_reference.py
+          test -s scripts/registry_integrity_reference.py
+          test -s tests/test_registry_integrity_reference.py
+          test -s scripts/audit_anchor_reference.py
+          test -s tests/test_audit_anchor_reference.py
+          test -s scripts/emergency_stop_reference.py
+          test -s scripts/policy_version_reference.py
+          test -s scripts/circuit_breaker_reference.py
+          test -s tests/test_wave5_controls.py
+          test -s docs/wave6-final-audit-pilot-readiness-v1.md
+          test -s scripts/pilot_readiness_gate.py
+          test -s tests/test_pilot_readiness_gate.py
+          test -s docs/security-wave7-evidence-risk-controls-v1.md
+          test -s scripts/evidence_provenance_reference.py
+          test -s tests/test_evidence_provenance_reference.py
+          test -s scripts/risk_register_reference.py
+          test -s tests/test_risk_register_reference.py
+          test -s docs/security-wave8-signed-evidence-v1.md
+          test -s scripts/signed_evidence_reference.py
+          test -s tests/test_signed_evidence_reference.py
+          test -s docs/security-wave9-traceability-v1.md
+          test -s registries/security_control_traceability.csv
+          test -s scripts/validate_security_traceability.py
+          test -s tests/test_security_traceability.py
+          test -s docs/wave11-acceptance-execution-pack-v1.md
+          test -s docs/wave12-final-repository-audit-v1.md
+          test -s registries/acceptance_execution_plan.csv
+          test -s scripts/validate_acceptance_execution_pack.py
+          test -s tests/test_acceptance_execution_pack.py
+          test -s registries/security_wave1_matrix.csv
           test -s registries/roles.csv
           echo "Required documents present."
+
+      - name: Validate security wave one acceptance matrix
+        run: python scripts/validate_security_wave1_matrix.py
+      - name: Validate security control-to-acceptance traceability
+        run: python scripts/validate_security_traceability.py
+      - name: Validate 31-case acceptance execution pack
+        run: python scripts/validate_acceptance_execution_pack.py
+      - name: Audit GitHub Actions workflow security
+        run: python scripts/audit_workflow_security.py
+      - name: Run detailed registry backlog audit
+        run: python scripts/audit_registries.py
+      - name: Run executable registry validator tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v

@@ -20,6 +20,12 @@ Prompt injection, tool abuse, excessive agent permissions, cross-tenant leakage,
 14. Rate, budget and resource limits.
 15. Security review independent from the producer.
 
+## GitHub Actions workflow source guardrails
+
+`scripts/audit_workflow_security.py` statically checks the repository workflow YAML for explicit read-only permissions, prohibited `pull_request_target`, immutable 40-character action commit pins, disabled checkout credential persistence, pull-request secret references, concurrency groups, job timeouts and bounded artifact retention. It runs in both repository validation workflows and its JSON report is preserved by the control-plane workflow.
+
+This is a narrow static policy linter. It does not parse every YAML semantic, verify effective GitHub repository/ruleset settings, inspect third-party action internals, scan dependencies, or replace SAST, secret scanning, provenance verification, fuzzing or penetration testing.
+
 ## Hard stops
 Confirmed unauthorized access, cross-tenant exposure, secret leak, unapproved external side effect, integrity failure or critical exploitable vulnerability blocks the affected release.
 
