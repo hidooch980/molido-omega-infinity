@@ -10,7 +10,7 @@ This repository is the controlled documentation and engineering home for the Mol
 - The 500 specialist positions are role definitions, not 500 independently operating AI agents; 493 titles are a new business-first proposal marked unapproved; seven previously named mappings are preserved. The historical full title list was not recoverable.
 - The reconciled motor catalogue is 148 design slots (128 unspecified slots plus 20 unapproved specification drafts); ENG-149–ENG-180 are reserved, not implemented.
 - The 47 councils and 27 labs/centres are draft catalogues pending mandate and overlap review.
-- The Python test suite now includes 90 deterministic unit tests across registry contracts, approval/conflict/ledger references, workflow-security guardrails, independent-audit findings and assignment metrics. Five of 36 acceptance scenarios (T-01 to T-05) have narrow CI-backed registry/helper evidence; 31 remain NOT_RUN. These tests do not validate live agents, authenticated approvals, independent security controls or business workflows.
+- The Python test suite now includes 92 deterministic unit tests across registry contracts, approval/conflict/ledger references, workflow-security guardrails, independent-audit findings and assignment metrics. Five of 36 acceptance scenarios (T-01 to T-05) have narrow CI-backed registry/helper evidence; 31 remain NOT_RUN. These tests do not validate live agents, authenticated approvals, independent security controls or business workflows.
 - No production deployment, independent audit or passing functional/security/business acceptance test is claimed.
 
 ## GitHub-only operating model
