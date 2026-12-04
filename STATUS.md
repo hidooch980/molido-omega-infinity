@@ -338,3 +338,23 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - Repository-level CI gate: **PASS on final head**.
 - Security/product acceptance gate: **BLOCKED** pending real execution and independent review of T-06..T-36, authenticated human identity, protected key management, persistent anti-replay, immutable evidence retention, governance approvals and accountable owners.
 - Release/pilot/production gate: **NOT APPROVED**. Keep PR #2 Draft until these independent gates are satisfied.
+
+
+## Wave 11 — 31-case acceptance execution pack — 2026-12-04
+
+- Added `registries/acceptance_execution_plan.csv` with 31 explicit execution plans for T-06..T-36. Each row defines prerequisites, synthetic fixture, bounded procedure, required evidence and independent-review requirement.
+- Added `scripts/validate_acceptance_execution_pack.py`: checks exact ID coverage, complete CSV cells, non-empty plans, canonical register alignment, independent review for CRITICAL cases, and prohibits fabricated owners/evidence or promotion from `NOT_RUN`.
+- Added `tests/test_acceptance_execution_pack.py` with 11 synthetic positive/negative validator tests.
+- Added `docs/wave11-acceptance-execution-pack-v1.md` and integrated validation plus report preservation into both GitHub Actions workflows.
+- The first Wave 11 run exposed a missing status cell in T-06; this was corrected before the successful final run. The failed intermediate run is retained as a useful defect record, not hidden.
+- Latest Wave 11 head: `e8505d8c9bf8223969495bcf17a43b7e9c744fa6`.
+- Control-plane run #211 (run ID `47341465006`): **SUCCESS** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47341465006
+- Documentation/registry run #211 (run ID `47341464354`): **SUCCESS** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47341464354
+- Full Python discovery: **338 tests passed**. The separately invoked decision-execution-gateway step also passed 12 tests.
+- The execution pack does not run T-06..T-36. It intentionally keeps all 31 statuses `NOT_RUN`, owner fields blank and evidence references blank. It is an actionable test plan, not acceptance evidence.
+
+### Updated release gates after Wave 11
+- Repository CI on Wave 11 source head: **PASS**.
+- Acceptance register: T-01..T-05 retain narrow CI-backed PASS; T-06..T-36 remain NOT_RUN (31 cases).
+- Governance ownership, independent review appointments, runtime prerequisites and operational test environments remain outstanding.
+- Pilot/production: NOT APPROVED. PR #2 remains Draft/unmerged. No external hosting, paid service, real customer data, live financial action or agent activation was introduced.
