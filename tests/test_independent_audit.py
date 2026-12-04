@@ -1,5 +1,7 @@
-import csv, tempfile, unittest
+import csv, sys, tempfile, unittest
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 from independent_audit import audit_decisions
 from validate_decision_ledger import FIELDS, ZERO_HASH, canonical_json, event_digest, sha256_text
 
