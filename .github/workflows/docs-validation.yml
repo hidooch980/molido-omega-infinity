@@ -74,9 +74,13 @@ jobs:
           test -s docs/system-audit-2026-12-04.md
           test -s docs/independent-audit-engine-reference-v1.md
           test -s scripts/audit_registries.py
+          test -s scripts/audit_workflow_security.py
+          test -s tests/test_workflow_security.py
           test -s registries/roles.csv
           echo "Required documents present."
 
+      - name: Audit GitHub Actions workflow security
+        run: python scripts/audit_workflow_security.py
       - name: Run detailed registry backlog audit
         run: python scripts/audit_registries.py
       - name: Run executable registry validator tests
