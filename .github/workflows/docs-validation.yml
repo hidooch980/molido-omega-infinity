@@ -75,6 +75,7 @@ jobs:
           test -s docs/independent-audit-engine-reference-v1.md
           test -s docs/resilience-disaster-recovery-reference-v1.md
           test -s docs/security-wave1-threat-model-v1.md
+          test -s docs/security-wave2-tenant-and-content-boundaries-v1.md
           test -s scripts/resilience_recovery.py
           test -s tests/test_resilience_recovery.py
           test -s scripts/audit_registries.py
@@ -82,6 +83,8 @@ jobs:
           test -s tests/test_workflow_security.py
           test -s scripts/validate_security_wave1_matrix.py
           test -s tests/test_security_wave1_matrix.py
+          test -s scripts/security_boundary_reference.py
+          test -s tests/test_security_boundary_reference.py
           test -s registries/security_wave1_matrix.csv
           test -s registries/roles.csv
           echo "Required documents present."
