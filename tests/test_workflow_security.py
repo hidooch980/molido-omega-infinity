@@ -73,6 +73,14 @@ class WorkflowSecurityAuditTests(unittest.TestCase):
         source = workflow() + "      - name: Upload\n        uses: actions/upload-artifact@" + SHA + "\n        with:\n          retention-days: 90\n"
         self.assertIn("WF-010", self.rules(source))
 
+    def test_every_job_requires_its_own_timeout(self):
+        source = workflow() + "  second:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n"
+        self.assertIn("WF-009", self.rules(source))
+
+    def test_artifact_upload_requires_explicit_retention(self):
+        source = workflow() + "      - name: Upload\n        uses: actions/upload-artifact@" + SHA + "\n        with:\n          name: report\n"
+        self.assertIn("WF-010", self.rules(source))
+
     def test_explicit_permissions_are_required(self):
         source = workflow().replace("permissions:\n  contents: read\n", "")
         self.assertIn("WF-002", self.rules(source))
