@@ -35,15 +35,13 @@ class ConflictDecision:
 
 
 def evaluate_conflict(proposals: Iterable[Proposal]) -> ConflictDecision:
-    """Classify a proposal set using conservative, deterministic rules.
+    """Return a fail-closed classification; never authorizes or invokes actions."""
+    try:
+        items = tuple(proposals)
+    except (TypeError, ValueError):
+        items = ()
 
-    Authority precedence can identify a leading recommendation only for L0-L2,
-    within one explicit authority scope, with evidence on every proposal and no
-    unresolved dissent. It is not approval. L3/L4 disagreements always escalate.
-    Any oversight stop blocks the affected decision until independent clearance.
-    """
-    items = tuple(proposals)
-    ids = tuple(p.proposal_id for p in items)
+    ids = tuple(p.proposal_id if isinstance(p.proposal_id, str) else "" for p in items)
 
     def result(status, selected=None, reasons=(), human=False):
         return ConflictDecision(status, selected, ids, tuple(reasons), human)
@@ -51,9 +49,19 @@ def evaluate_conflict(proposals: Iterable[Proposal]) -> ConflictDecision:
     if not items:
         return result("INVALID_INPUT", reasons=("at least one proposal is required",), human=True)
 
-    if any(not p.proposal_id or not p.decision_key or not p.authority_scope
-           or not p.recommendation for p in items):
-        return result("INVALID_INPUT", reasons=("required proposal identity or scope is blank",), human=True)
+    for p in items:
+        if not isinstance(p, Proposal):
+            return result("INVALID_INPUT", reasons=("every item must be a Proposal record",), human=True)
+        if not all(isinstance(value, str) and value.strip() for value in
+                   (p.proposal_id, p.decision_key, p.authority_scope, p.recommendation, p.risk_level)):
+            return result("INVALID_INPUT", reasons=("required proposal identity or scope is blank or malformed",), human=True)
+        if not isinstance(p.evidence_ids, (tuple, list)) or any(
+            not isinstance(e, str) or not e.strip() for e in p.evidence_ids
+        ):
+            return result("INVALID_INPUT", reasons=("evidence references must be a list of non-blank strings",), human=True)
+        if not isinstance(p.dissent_recorded, bool) or not isinstance(p.oversight_stop, bool):
+            return result("INVALID_INPUT", reasons=("dissent and oversight-stop flags must be boolean",), human=True)
+
     if len(set(ids)) != len(ids):
         return result("INVALID_INPUT", reasons=("proposal IDs must be unique",), human=True)
     if len({p.decision_key for p in items}) != 1:
@@ -69,10 +77,10 @@ def evaluate_conflict(proposals: Iterable[Proposal]) -> ConflictDecision:
                       reasons=("an oversight stop is active; only independent authorized human review may clear it",),
                       human=True)
 
-    missing = [p.proposal_id for p in items if not p.evidence_ids or any(not e.strip() for e in p.evidence_ids)]
+    missing = [p.proposal_id for p in items if not p.evidence_ids]
     if missing:
         return result("HOLD_INSUFFICIENT_EVIDENCE",
-                      reasons=("evidence is missing or invalid for: " + ", ".join(missing),),
+                      reasons=("evidence is missing for: " + ", ".join(missing),),
                       human=True)
 
     recommendations = {p.recommendation for p in items}
