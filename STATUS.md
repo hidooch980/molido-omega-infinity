@@ -17,13 +17,13 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The impl
 | Governance layers | 32 named rows | Detailed controls and policy owners pending |
 | Memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-36 remain NOT_RUN | Five registry/governance harness cases passed; 31 scenarios remain untested; no product runtime acceptance is claimed |
-| Executable Python unit tests | 80 deterministic cases, passing in CI run #126 | Includes reference-policy, conflict, ledger chronology, authority matching, independent-audit and assignment-metric tests; not product runtime acceptance |
+| Executable Python unit tests | 90 deterministic cases, passing in CI run #134 | Includes reference-policy, conflict, ledger chronology, authority matching, independent-audit and assignment-metric tests; not product runtime acceptance |
 | Accountability backlog | 798 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
 | Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | The 74 prior X-02 references now resolve to T-36; the mandate review remains NOT_RUN |
 | Approval policy reference | Source implemented; 15 dedicated unit tests pass | Not integrated with a runtime or tool gateway; not a production security boundary |
-| Independent audit engine reference | Read-only finding engine hardened; CI run #129 passed | Authority remains declarative; no real independent reviewer, authenticated identity, immutable checkpoint or production gateway |
+| Independent audit engine reference | Read-only finding engine hardened; CI run #134 passed | Authority remains declarative; no real independent reviewer, authenticated identity, immutable checkpoint or production gateway |
 | Responsibility assignment metrics | Report now counts populated rows and populated RACI fields; synthetic metric test passed | Current register remains 277 rows with 0 assigned rows; no assignments fabricated |
-| GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
+| GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows plus static workflow-security linter | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
 | Pilot / production | Not approved | Human authorization required |
@@ -53,14 +53,14 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The impl
 
 ## Latest verified CI
 
-Latest fully verified PR source commit: `133a6ad05068a3deda40f7a08735d14919e43b90`:
+Latest fully verified PR source commit: `ba03f82466ade2007d1a8f0601f376a41cc2dddc`:
 
-- Control-plane run #129: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274033909 — success.
-- Documentation/registry validation run #157: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274033976 — success.
+- Control-plane run #134: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274391093 — success.
+- Documentation/registry validation run #162: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274391092 — success.
 - The control-plane job passed registry, catalogue, responsibility, ledger and read-only audit checks, structured report verification, the complete discovered Python test suite and artifact preservation.
-- **80 Python unit tests passed** in 0.034 seconds.
+- **90 Python unit tests passed** in 0.043 seconds.
 - Empty-ledger audit returned zero findings and `valid=true`; this is only an empty-input baseline, not an audit of real decisions.
-- Artifact: [molido-github-audit-129](https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274033909/artifacts/15811229858), retained until 2026-12-18.
+- Artifact: [molido-github-audit-134](https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274391093/artifacts/15812197741), retained until 2026-12-18.
 - Five acceptance cases (T-01 through T-05) retain narrow registry/helper evidence; T-06 through T-36 remain NOT_RUN.
 
 These workflows validate repository structure and deterministic reference-model tests. They do not execute the remaining 31 acceptance scenarios or verify production tool-gateway enforcement, authenticated identity, runtime security, AI, scientific, business or production behavior.
@@ -69,7 +69,7 @@ These workflows validate repository structure and deterministic reference-model 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Latest verified source commit: 133a6ad05068a3deda40f7a08735d14919e43b90
+- Latest verified source commit: ba03f82466ade2007d1a8f0601f376a41cc2dddc
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
