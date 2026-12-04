@@ -1,6 +1,6 @@
 # Verified status
 
-Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. No merge, release or production approval.
+Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The latest status-only commit is also validated by PR CI. No merge, release or production approval.
 
 ## Verified implementation status
 
@@ -40,12 +40,12 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. No merge
 
 ## Latest verified CI
 
-Both workflows passed on PR head 1f8715d41f0b36226a5e5cd5f716b69cfbea7200:
+Both workflows passed on implementation commit 01a27016467e94ae73f73564182a748f610dd45f:
 
-- Control-plane run #60: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265474259
-- Documentation/registry run #88: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265474284
+- Control-plane run #61: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265562288
+- Documentation/registry run #89: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265562260
 - The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Referential-integrity audit passed with zero unresolved test references. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 31 remain NOT_RUN.
-- Audit artifact ID 15808756282 contains the Markdown and structured JSON reports; it expires 2026-12-18.
+- Audit artifact ID 15809341153 contains the Markdown and structured JSON reports; it expires 2026-12-18.
 
 These workflows validate repository structure and execute registry-focused unit tests. They do not execute the remaining 31 acceptance scenarios or verify runtime security, AI, scientific, business or production behavior.
 
@@ -53,7 +53,7 @@ These workflows validate repository structure and execute registry-focused unit 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified head at this snapshot: 1f8715d41f0b36226a5e5cd5f716b69cfbea7200
+- Verified implementation commit at this snapshot: 01a27016467e94ae73f73564182a748f610dd45f
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
