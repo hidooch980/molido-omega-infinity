@@ -78,6 +78,7 @@ jobs:
           test -s docs/security-wave2-tenant-and-content-boundaries-v1.md
           test -s docs/security-wave3-secret-tool-artifact-controls-v1.md
           test -s docs/security-wave4-resource-registry-audit-controls-v1.md
+          test -s docs/security-wave5-stop-recovery-change-control-v1.md
           test -s scripts/resilience_recovery.py
           test -s tests/test_resilience_recovery.py
           test -s scripts/audit_registries.py
@@ -99,6 +100,10 @@ jobs:
           test -s tests/test_registry_integrity_reference.py
           test -s scripts/audit_anchor_reference.py
           test -s tests/test_audit_anchor_reference.py
+          test -s scripts/emergency_stop_reference.py
+          test -s scripts/policy_version_reference.py
+          test -s scripts/circuit_breaker_reference.py
+          test -s tests/test_wave5_controls.py
           test -s registries/security_wave1_matrix.csv
           test -s registries/roles.csv
           echo "Required documents present."
