@@ -110,10 +110,10 @@ class RegistryValidatorUnitTests(unittest.TestCase):
 
     def test_acceptance_statuses_match_evidence_backed_registry_cases(self):
         _, tests = load_registry("tests.csv")
-        self.assertEqual(len(tests), 35)
+        self.assertEqual(len(tests), 36)
         statuses = Counter(row["status"] for row in tests)
         self.assertEqual(statuses["PASS"], 5)
-        self.assertEqual(statuses["NOT_RUN"], 30)
+        self.assertEqual(statuses["NOT_RUN"], 31)
         passed = {row["test_id"]: row for row in tests if row["status"] == "PASS"}
         self.assertEqual(set(passed), {"T-01", "T-02", "T-03", "T-04", "T-05"})
         for record in passed.values():
@@ -128,17 +128,14 @@ class RegistryValidatorUnitTests(unittest.TestCase):
         self.assertEqual(report["ownership_backlog_by_registry"]["commands.csv"], 8)
         self.assertEqual(report["ownership_backlog_by_registry"]["governance.csv"], 32)
         self.assertEqual(report["ownership_backlog_total"], 797)
-        self.assertEqual(report["unresolved_test_reference_counts"]["councils.csv"], 47)
-        self.assertEqual(report["unresolved_test_reference_counts"]["labs.csv"], 27)
-        self.assertEqual(report["acceptance_tests"]["total"], 35)
+        self.assertEqual(report["referential_integrity"], "PASS")
+        self.assertEqual(report["unresolved_test_references"], [])
+        self.assertEqual(report["unresolved_test_reference_counts"], {})
+        self.assertEqual(report["acceptance_tests"]["total"], 36)
         self.assertFalse(report["acceptance_tests"]["all_not_run"])
         self.assertEqual(report["acceptance_tests"]["status_counts"]["PASS"], 5)
-        self.assertEqual(report["acceptance_tests"]["status_counts"]["NOT_RUN"], 30)
+        self.assertEqual(report["acceptance_tests"]["status_counts"]["NOT_RUN"], 31)
         self.assertIsInstance(report["unresolved_test_references"], list)
-        self.assertTrue(
-            any(item["test_id"] == "X-02" for item in report["unresolved_test_references"]),
-            "Known X-02 references must remain visible until reconciled",
-        )
 
     def test_all_primary_ids_are_unique_and_nonempty(self):
         for filename in EXPECTED:
