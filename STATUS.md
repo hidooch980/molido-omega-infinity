@@ -16,10 +16,10 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 | Command groups | 8 named rows | Accountable human owners not assigned |
 | Governance layers | 32 named rows | Detailed controls and policy owners pending |
 | Memory classes | 8 named rows | Storage, retention and access controls not implemented |
-| Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-35 remain NOT_RUN | Five registry/governance harness cases passed; 30 scenarios remain untested; no product runtime acceptance is claimed |
+| Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-36 remain NOT_RUN | Five registry/governance harness cases passed; 31 scenarios remain untested; no product runtime acceptance is claimed |
 | Executable registry unit tests | 18 Python unittest cases, passing in CI | Includes five dedicated acceptance harnesses for T-01 through T-05 |
 | Accountability backlog | 797 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
-| Test-reference backlog | 74 dangling X-02 references: 47 councils + 27 labs | References must be reconciled to T-01 through T-35 or approved new tests |
+| Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | References must be reconciled to T-01 through T-35 or approved new tests |
 | GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
@@ -44,7 +44,7 @@ Both workflows passed on PR head d66b5654c32bd5107447d784b003f828a90d0ee3:
 
 - Control-plane run #52: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198855375
 - Documentation/registry run #80: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198855272
-- The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 30 remain NOT_RUN.
+- The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 31 remain NOT_RUN.
 - Audit artifact ID 15769594296 contains the Markdown and structured JSON reports; it expires 2026-12-17.
 
 These workflows validate repository structure and execute registry-focused unit tests. They do not execute the remaining 30 acceptance scenarios or verify runtime security, AI, scientific, business or production behavior.
@@ -77,7 +77,7 @@ These workflows validate repository structure and execute registry-focused unit 
 
 1. Review and approve or revise the 493 proposed titles; reconcile seven preserved mappings.
 2. Assign human owners for the 797 empty ownership fields.
-3. Review 47 council and 27 lab mandates; resolve 74 X-02 references.
+3. Review 47 council and 27 lab mandates; execute T-36 mandate-overlap review for 47 councils and 27 labs.
 4. Review the 20 motor drafts and specify the remaining 128 slots only where justified.
 5. Implement governance/security controls in an approved bounded runtime.
 6. Build harnesses and evidence for the remaining 30 acceptance cases; obtain independent review for all critical cases.
