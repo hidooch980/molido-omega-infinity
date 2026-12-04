@@ -4,7 +4,7 @@
 Registry integrity; governance and approval binding; security and tenant isolation; scientific provenance and reproducibility; business validation and unit economics; software quality and regression; operational backup, restore, incident containment and cost limits.
 
 ## Acceptance catalogue
-The authoritative 35-case catalogue, with explicit scenarios, pass criteria, severity and execution safeguards, is maintained in [acceptance-test-catalog.md](acceptance-test-catalog.md). The machine-readable register is [../registries/tests.csv](../registries/tests.csv).
+The authoritative 36-case catalogue, with explicit scenarios, pass criteria, severity and execution safeguards, is maintained in [acceptance-test-catalog.md](acceptance-test-catalog.md). The machine-readable register is [../registries/tests.csv](../registries/tests.csv).
 
 ## Execution policy
 - Use isolated non-production environments and synthetic data only.
@@ -14,4 +14,4 @@ The authoritative 35-case catalogue, with explicit scenarios, pass criteria, sev
 - Never use live payments, production secrets, real customer records or irreversible actions in test fixtures.
 
 ## Current execution state
-All 35 cases are planned and NOT_RUN. Static registry/documentation CI does not execute the acceptance scenarios. Components not yet implemented must remain BLOCKED or NOT_RUN rather than being represented as successful simulations.
+The register contains 36 cases. T-01 through T-05 have CI-backed evidence for registry parsing and synthetic rule helpers only; T-06 through T-36 remain NOT_RUN. Static registry/documentation CI does not execute product acceptance scenarios. Components not yet implemented must remain BLOCKED or NOT_RUN rather than being represented as successful simulations.
