@@ -142,7 +142,7 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 ## Latest verified repository state
 
 - PR #2 is open, Draft, and unmerged: https://github.com/hidooch980/molido-omega-infinity/pull/2
-- Latest PR head: `9e86b8837990fcbba34e88a0f3c6e47e6d44def2`.
+- Latest PR head at this status snapshot: `f81dc1663734fd54b6552f38149f5b8dd0de62b0` (documentation-only status refresh).
 - The last code-and-workflow validation head `68faeea2e8916c835e65ef1e158d2b54e8b2e612` passed both control-plane and docs/registry workflows. The later head change is documentation-only.
 - `main` remains `e45e7c77bc4d16d4d1d21c522fdceb0d3f3a8663`; no merge or deployment occurred.
 - GitHub reports branch protection disabled for both `main` and `develop` at the time checked. Required reviews/status checks are therefore not enforced by branch protection. This is a critical governance gap before any merge.
