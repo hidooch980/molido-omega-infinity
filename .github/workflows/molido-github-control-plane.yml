@@ -162,6 +162,9 @@ jobs:
       - name: Run read-only independent audit reference
         run: python scripts/independent_audit.py
 
+      - name: Run fail-closed governance authority registry audit
+        run: python scripts/governance_authority.py
+
       - name: Verify structured audit reports
         run: |
           test -s molido-registry-audit.json
@@ -169,6 +172,7 @@ jobs:
           test -s molido-responsibility-audit.json
           test -s molido-decision-ledger-audit.json
           test -s molido-independent-audit.json
+          test -s molido-governance-authority-audit.json
           test -s molido-workflow-security-audit.json
 
       - name: Run executable registry validator tests
@@ -186,6 +190,7 @@ jobs:
             molido-responsibility-audit.json
             molido-decision-ledger-audit.json
             molido-independent-audit.json
+            molido-governance-authority-audit.json
             molido-workflow-security-audit.json
           if-no-files-found: warn
           retention-days: 14
