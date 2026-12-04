@@ -74,14 +74,20 @@ jobs:
           test -s docs/system-audit-2026-12-04.md
           test -s docs/independent-audit-engine-reference-v1.md
           test -s docs/resilience-disaster-recovery-reference-v1.md
+          test -s docs/security-wave1-threat-model-v1.md
           test -s scripts/resilience_recovery.py
           test -s tests/test_resilience_recovery.py
           test -s scripts/audit_registries.py
           test -s scripts/audit_workflow_security.py
           test -s tests/test_workflow_security.py
+          test -s scripts/validate_security_wave1_matrix.py
+          test -s tests/test_security_wave1_matrix.py
+          test -s registries/security_wave1_matrix.csv
           test -s registries/roles.csv
           echo "Required documents present."
 
+      - name: Validate security wave one acceptance matrix
+        run: python scripts/validate_security_wave1_matrix.py
       - name: Audit GitHub Actions workflow security
         run: python scripts/audit_workflow_security.py
       - name: Run detailed registry backlog audit
