@@ -123,5 +123,45 @@ class ApprovalPolicyReferenceTests(unittest.TestCase):
         self.assertEqual(invalid_clock.code, "INVALID_CLOCK")
 
 
+    def test_L4_rejects_reused_approval_record_id(self):
+        req = request("L4")
+        owner = approval(req, approver="owner-1", role="owner_approver")
+        security = replace(approval(req, approver="security-1", role="security_approver"), approval_id=owner.approval_id)
+        result = evaluate_action(req, [owner, security], now=NOW)
+        self.assertFalse(result.allowed)
+        self.assertEqual(result.code, "DUAL_APPROVAL_REQUIRED")
+        self.assertIn("duplicate approval record identity", " ".join(result.reasons))
+
+    def test_target_tool_and_version_changes_invalidate_approval(self):
+        original = request("L3")
+        signed = approval(original)
+        variants = [
+            replace(original, target="order-synthetic-8"),
+            replace(original, tool_id="refund-live"),
+            replace(original, version="request-v2"),
+        ]
+        for changed in variants:
+            with self.subTest(changed=changed):
+                result = evaluate_action(changed, [signed], now=NOW)
+                self.assertFalse(result.allowed)
+                self.assertIn("different action", " ".join(result.reasons))
+
+    def test_each_emergency_stop_scope_blocks_action(self):
+        req = request("L2")
+        for stop in ("system", f"agent:{req.actor_id}", f"tool:{req.tool_id}"):
+            with self.subTest(stop=stop):
+                result = evaluate_action(req, now=NOW, kill_switches={stop})
+                self.assertFalse(result.allowed)
+                self.assertEqual(result.code, "EMERGENCY_STOP")
+
+    def test_invalid_risk_and_non_finite_parameters_fail_closed(self):
+        invalid_risk = evaluate_action(replace(request("L3"), risk_level="L5"), now=NOW)
+        self.assertFalse(invalid_risk.allowed)
+        self.assertEqual(invalid_risk.code, "INVALID_RISK_LEVEL")
+        non_finite = replace(request("L3"), parameters={"amount": float("nan")})
+        invalid_payload = evaluate_action(non_finite, now=NOW)
+        self.assertFalse(invalid_payload.allowed)
+        self.assertEqual(invalid_payload.code, "INVALID_REQUEST")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
