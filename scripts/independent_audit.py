@@ -73,6 +73,11 @@ def audit_decisions(ledger_path, authority_path, roles_path):
                     add("AUTH-003", "HIGH", decision_id, event_id,
                         "Human actor authority or role approval is incomplete or unverified.", [event_id, authority.get("role_id", "")],
                         "Verify human identity and role independently; approve scope before relying on this event.")
+                scope = authority.get("authority_scope", "").strip()
+                if scope not in {"*", f"decision:{decision_id}"}:
+                    add("AUTH-005", "HIGH", decision_id, event_id,
+                        "Human authority scope does not cover this decision.",
+                        [event_id, scope], "Grant only an explicitly reviewed wildcard or decision-specific scope.")
                 if row.get("event_type") in APPROVAL_EVENTS:
                     try: event_payload = json.loads(row.get("payload_json", "{}"))
                     except (json.JSONDecodeError, TypeError): event_payload = {}
@@ -93,7 +98,11 @@ def audit_decisions(ledger_path, authority_path, roles_path):
             except (json.JSONDecodeError, TypeError): payload = {}
             if not isinstance(payload, dict): payload = {}
             requester = next((payload.get(k) for k in ("request_actor_id", "initiator_id", "subject_actor_id") if payload.get(k)), None)
-            if requester and requester == actor_id:
+            if not requester:
+                add("APPROVAL-007", "HIGH", decision_id, event_id,
+                    "Approval does not identify the requesting/initiating actor, so self-approval cannot be ruled out.",
+                    [event_id], "Record request_actor_id in the approval event and verify it differs from the approver.")
+            elif requester == actor_id:
                 add("APPROVAL-001", "CRITICAL", decision_id, event_id,
                     "Approval actor matches the action requester/initiator (self-approval).", [event_id],
                     "Reject the approval and obtain a distinct authorized human approver.")
