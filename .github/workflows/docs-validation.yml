@@ -73,6 +73,9 @@ jobs:
           test -s docs/motor-specification-drafts-v1.md
           test -s docs/system-audit-2026-12-04.md
           test -s docs/independent-audit-engine-reference-v1.md
+          test -s docs/resilience-disaster-recovery-reference-v1.md
+          test -s scripts/resilience_recovery.py
+          test -s tests/test_resilience_recovery.py
           test -s scripts/audit_registries.py
           test -s scripts/audit_workflow_security.py
           test -s tests/test_workflow_security.py
