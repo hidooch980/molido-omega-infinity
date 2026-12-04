@@ -33,7 +33,8 @@ class IndependentAuditTests(unittest.TestCase):
         report=self.audit(); self.assertTrue(report["ledger_valid"]); self.assertEqual(report["event_count"],0)
         self.assertTrue(any("not genuinely independent" in x for x in report["limitations"]))
     def test_human_without_authority_record(self):
-        self.add("HUMAN_DISPOSITION",1,actor="person-1",actor_type="HUMAN"); self.assertIn("AUTH-002",self.rules())
+        self.add("HUMAN_DISPOSITION",1,actor="person-1",actor_type="HUMAN"); report=self.audit()
+        self.assertIn("AUTH-002", {f["rule_id"] for f in report["findings"]}); self.assertFalse(report["valid"])
     def test_unverified_authority(self):
         self.write(self.authority,["actor_id","role_id","authority_scope","authority_status","verified_human","independent_reviewer"],
             [{"actor_id":"person-1","role_id":"MOL-001","authority_scope":"decision","authority_status":"PENDING","verified_human":"false","independent_reviewer":"false"}])
