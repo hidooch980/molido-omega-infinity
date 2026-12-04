@@ -230,3 +230,16 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - CI confirms deterministic reference helpers and repository checks only. T-16, T-17, T-32 and T-34 remain `NOT_RUN`; no acceptance state changed.
 - No production rate limiter, persistent counters, authenticated tenant quota enforcement, protected registry service, independently controlled external checkpoint, immutable audit storage or independent auditor was created.
 - PR #2 remains Draft and unmerged; no merge or deployment was performed.
+
+
+## Security Wave 5 — 2026-12-04
+
+- Added `scripts/emergency_stop_reference.py`: fail-closed scoped stop evaluator for GLOBAL, TENANT, PRINCIPAL, AGENT, TOOL and OPERATION. STOPPED dominates PAUSED and RUNNING; RUNNING is not a stop-release credential.
+- Added `scripts/policy_version_reference.py`: exact version and SHA-256 pin evaluator with optional downgrade floor. The expected digest must come from an independently trusted channel; version ordering is lexical in this reference implementation.
+- Added `scripts/circuit_breaker_reference.py`: deterministic CLOSED/OPEN/HALF_OPEN dependency-failure decision model with fail-closed invalid input.
+- Added `tests/test_wave5_controls.py` with 21 synthetic unit tests (9 stop, 6 policy pin, 6 circuit breaker).
+- Added `docs/security-wave5-stop-recovery-change-control-v1.md` and made the documentation workflow require all Wave 5 source, test and design files.
+- CI is pending for the Wave 5 code/workflow commits at this status snapshot. No test result or acceptance pass is claimed until Actions completes.
+- T-10, T-29, T-30, T-32 and T-35 remain NOT_RUN; T-28 also remains NOT_RUN. Synthetic reference tests do not establish live emergency stop, production rollback, provider failover, signed policy updates or pilot readiness.
+- Critical limitations: no persistent/authenticated stop service, process termination, execution gateway enforcement, durable stop release protocol, signing infrastructure, transactional rollback, distributed circuit breaker, telemetry or live provider routing.
+- No acceptance status changed; no merge, deployment, external runtime, hosting, paid service or production action was performed.
