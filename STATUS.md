@@ -100,3 +100,16 @@ These workflows validate repository structure and deterministic reference-model 
 7. Verify branch protection and required reviews with owner-level access before production hardening.
 
 A registry row is a design record, not an active agent, employee or deployed service. A proposed title or motor contract is not an approved appointment or deployed engine. A test definition is not a test result. A successful CI workflow proves only the checks it actually executed.
+
+
+## Wave A continuation — 2026-12-04
+
+Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
+
+- Added `tests/test_wave_a_reference_harness.py`: five synthetic reference-model tests for T-06 through T-10 (self-approval, action mutation, missing L3 approval, insufficient L4 approval, and system/agent/tool stop scopes).
+- Added `docs/wave-a-reference-harness-v1.md` defining the exact limits and prerequisites.
+- Control-plane run #149: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47275990034 — success; **97 Python unit tests passed**.
+- Documentation/registry validation run #177: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47275990044 — success.
+- Audit artifact: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47275990034/artifacts/15813251834 (expires 2026-12-18).
+- These synthetic tests do **not** change acceptance registry states: T-06 through T-10 remain `NOT_RUN`, because authenticated identity, persistent approval storage, real tool-gateway interception and operational stop/recovery are not implemented.
+- PR #2 remains Draft and unmerged. No release, hosting, paid service or production action was performed.
