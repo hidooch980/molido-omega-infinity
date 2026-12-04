@@ -10,7 +10,7 @@ class IndependentAuditTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.ledger, self.authority, self.roles = (self.root / n for n in ("events.csv", "authority.csv", "roles.csv"))
-        self.write(self.authority, ["actor_id","role_id","authority_scope","authority_status","verified_human","independent_reviewer"], [])
+        self.write(self.authority, ["actor_id","role_id","approval_role","authority_scope","authority_status","verified_human","independent_reviewer"], [])
         self.write(self.roles, ["role_id","status"], [{"role_id":"MOL-001","status":"APPROVED"}])
         self.rows = []
     def tearDown(self): self.temp.cleanup()
@@ -23,7 +23,7 @@ class IndependentAuditTests(unittest.TestCase):
             "recorded_at_utc":f"2026-12-04T00:0{seq}:00Z","actor_id":actor,"actor_type":actor_type,
             "payload_json":canonical_json(payload),"payload_sha256":sha256_text(canonical_json(payload)),
             "previous_event_sha256":self.rows[-1]["event_sha256"] if self.rows else ZERO_HASH,
-            "evidence_refs":evidence})
+            "evidence_refs":evidence,"approval_ref":("APR-" + str(seq)) if kind in {"APPROVAL_GRANTED","APPROVAL_DENIED"} else ""})
         row["event_sha256"] = event_digest(row); self.rows.append(row)
     def audit(self):
         self.write(self.ledger, FIELDS, self.rows)
@@ -36,9 +36,14 @@ class IndependentAuditTests(unittest.TestCase):
         self.add("HUMAN_DISPOSITION",1,actor="person-1",actor_type="HUMAN"); report=self.audit()
         self.assertIn("AUTH-002", {f["rule_id"] for f in report["findings"]}); self.assertFalse(report["valid"])
     def test_unverified_authority(self):
-        self.write(self.authority,["actor_id","role_id","authority_scope","authority_status","verified_human","independent_reviewer"],
-            [{"actor_id":"person-1","role_id":"MOL-001","authority_scope":"decision","authority_status":"PENDING","verified_human":"false","independent_reviewer":"false"}])
+        self.write(self.authority,["actor_id","role_id","approval_role","authority_scope","authority_status","verified_human","independent_reviewer"],
+            [{"actor_id":"person-1","role_id":"MOL-001","approval_role":"","authority_scope":"decision:DEC-1","authority_status":"PENDING","verified_human":"false","independent_reviewer":"false"}])
         self.add("HUMAN_DISPOSITION",1,actor="person-1",actor_type="HUMAN"); self.assertIn("AUTH-003",self.rules())
+    def test_approval_role_must_match_registered_role(self):
+        self.write(self.authority,["actor_id","role_id","approval_role","authority_scope","authority_status","verified_human","independent_reviewer"],
+            [{"actor_id":"approver","role_id":"MOL-001","approval_role":"security_approver","authority_scope":"decision:DEC-1","authority_status":"APPROVED","verified_human":"true","independent_reviewer":"false"}])
+        self.add("APPROVAL_GRANTED",1,actor="approver",actor_type="HUMAN",payload={"approver_role":"owner_approver"})
+        self.assertIn("AUTH-006",self.rules())
     def test_self_approval(self):
         self.add("APPROVAL_GRANTED",1,actor="requester",actor_type="HUMAN",payload={"request_actor_id":"requester","approver_role":"owner_approver"})
         self.assertIn("APPROVAL-001",self.rules())
