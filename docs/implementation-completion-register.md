@@ -17,7 +17,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 
 - 500 role IDs across 20 command areas, 25 slots per area.
 - 493 role titles are fresh business-first proposals marked PROPOSED_DRAFT_UNAPPROVED; seven named role mappings are preserved but still require identity reconciliation. The original historical title list was not recoverable.
-- All 500 role records currently lack a named accountable owner; the read-only audit counts 797 blank ownership fields across roles, councils, motors, labs, commands, governance and acceptance tests.
+- All 500 role records currently lack a named accountable owner; the read-only audit counts 798 blank ownership fields across roles, councils, motors, labs, commands, governance and acceptance tests.
 - 47 council records remain in DRAFT_OVERLAP_REVIEW; their mandates and ownership are not finalized.
 - 27 lab/centre records include 25 draft entries and two reserved placeholders.
 - 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 SPECIFICATION_DRAFT_UNAPPROVED contracts. The 20 drafts are inactive and have no owner or linked acceptance test.
