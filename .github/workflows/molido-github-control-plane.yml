@@ -173,6 +173,8 @@ jobs:
 
       - name: Validate security wave one acceptance matrix
         run: python scripts/validate_security_wave1_matrix.py
+      - name: Validate security control-to-acceptance traceability
+        run: python scripts/validate_security_traceability.py
 
       - name: Verify structured audit reports
         run: |
@@ -186,6 +188,7 @@ jobs:
           test -s molido-governance-authority-audit.json
           test -s molido-workflow-security-audit.json
           test -s molido-security-wave1-matrix.json
+          test -s molido-security-traceability.json
 
       - name: Run decision execution gateway reference tests
         run: python -m unittest discover -s tests -p "test_decision_execution_gateway.py" -v
@@ -210,5 +213,6 @@ jobs:
             molido-governance-authority-audit.json
             molido-workflow-security-audit.json
             molido-security-wave1-matrix.json
+            molido-security-traceability.json
           if-no-files-found: warn
           retention-days: 14
