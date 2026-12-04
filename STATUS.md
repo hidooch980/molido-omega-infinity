@@ -194,3 +194,18 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - Documentation/registry run #205 (run ID `47319623314`) on the same commit: SUCCESS.
 - The latest PR head is now `e88da1ebb2cea47b7f83ef69b57d003fdb7322ae`, a subsequent status-only documentation update recording the wave-two work. No source-code change occurred after the successful code/workflow CI commit.
 - CI proves the pure reference tests and repository checks pass. It does not prove authenticated tenant isolation, LLM prompt-injection resistance, database enforcement or production tool mediation.
+
+
+## Security Wave 3 — 2026-12-04
+
+- Added `scripts/secret_guard_reference.py`: scans only caller-supplied text, detects a limited set of common token/key patterns, and returns redacted text plus category/offset metadata without echoing matched values.
+- Added `scripts/tool_broker_reference.py`: fail-closed exact capability matching across principal, tenant, registered tool, operation and resource; rejects wildcard grants, duplicate IDs, expired/invalid grants and active stop scopes. It never dispatches a tool.
+- Added `scripts/artifact_integrity_reference.py`: SHA-256 digest comparison against a canonical expected digest supplied by an independently trusted channel. It does not claim signature or publisher verification.
+- Added dedicated tests: 7 secret-guard, 14 tool-broker and 5 artifact-integrity cases (26 new synthetic tests).
+- Added `docs/security-wave3-secret-tool-artifact-controls-v1.md` and required all Wave 3 source/tests/docs in documentation validation.
+- Control-plane run #180 (run ID `47320551201`) on commit `c0f8ff514aab08e440ade577c3e8b5edf073008c`: SUCCESS; **217 Python unit tests passed**. Workflow security, governance, registry, catalogue, responsibility, ledger, replay, resilience and authority audits also passed.
+- Documentation/registry run #208 (run ID `47320551202`): SUCCESS on the same commit.
+- Audit artifact: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47320551201/artifacts/15833470782 (14-day retention).
+- T-13, T-14 and T-15 remain `NOT_RUN`. Synthetic tests do not establish production secret containment, real tool dispatch mediation, signed update authenticity or anti-rollback.
+- No real credentials were added. No secrets vault, production tool gateway, cryptographic signature verifier, external runtime, hosting, paid service or production action was introduced.
+- PR #2 remains Draft and unmerged; the acceptance register remains unchanged (T-01–T-05 PASS, T-06–T-36 NOT_RUN).
