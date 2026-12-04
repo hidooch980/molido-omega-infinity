@@ -15,7 +15,7 @@ APPROVAL_EVENTS = {"APPROVAL_GRANTED", "APPROVAL_DENIED"}
 EVIDENCE_REQUIRED = {"HUMAN_DISPOSITION", "APPROVAL_GRANTED", "OVERSIGHT_CLEARANCE", "DECISION_CLOSED"}
 APPROVER_ROLES = {"human_approver", "owner_approver", "security_approver"}
 L4_ROLES = {"owner_approver", "security_approver"}
-AUTHORITY_FIELDS = ["actor_id", "role_id", "authority_scope", "authority_status", "verified_human", "independent_reviewer"]
+AUTHORITY_FIELDS = ["actor_id", "role_id", "approval_role", "authority_scope", "authority_status", "verified_human", "independent_reviewer"]
 
 def read_csv(path):
     with Path(path).open(newline="", encoding="utf-8") as handle:
@@ -73,6 +73,14 @@ def audit_decisions(ledger_path, authority_path, roles_path):
                     add("AUTH-003", "HIGH", decision_id, event_id,
                         "Human actor authority or role approval is incomplete or unverified.", [event_id, authority.get("role_id", "")],
                         "Verify human identity and role independently; approve scope before relying on this event.")
+                if row.get("event_type") in APPROVAL_EVENTS:
+                    try: event_payload = json.loads(row.get("payload_json", "{}"))
+                    except (json.JSONDecodeError, TypeError): event_payload = {}
+                    declared_role = event_payload.get("approver_role")
+                    if authority.get("approval_role") != declared_role or declared_role not in APPROVER_ROLES:
+                        add("AUTH-006", "HIGH", decision_id, event_id,
+                            "Declared approval role does not match the actor's registered approval role.",
+                            [event_id], "Reconcile the approver role with the reviewed authority registry.")
                 if authority.get("independent_reviewer") != "true" and row.get("event_type") == "OVERSIGHT_CLEARANCE":
                     add("AUTH-004", "CRITICAL", decision_id, event_id,
                         "Oversight clearance actor is not recorded as an independent reviewer.", [event_id],
@@ -93,15 +101,19 @@ def audit_decisions(ledger_path, authority_path, roles_path):
                     [event_id], "Verify approver role and scope; record the approved role in the event evidence.")
     for decision_id, events in events_by_decision.items():
         events = sorted(events, key=lambda e: (int(e.get("sequence", "0")) if (e.get("sequence", "").isdigit()) else 0))
+        close_positions = [i for i, e in enumerate(events) if e.get("event_type") == "DECISION_CLOSED"]
+        close_pos = close_positions[0] if close_positions else None
         dissent = [i for i, e in enumerate(events) if e.get("event_type") == "DISSENT_RECORDED"]
         dispositions = [i for i, e in enumerate(events) if e.get("event_type") == "HUMAN_DISPOSITION"]
-        if dissent and (not dispositions or max(dispositions) < max(dissent)):
+        valid_dispositions = [i for i in dispositions if i > max(dissent or [-1]) and (close_pos is None or i < close_pos)]
+        if dissent and not valid_dispositions:
             event = events[max(dissent)]
             add("DISSENT-001", "HIGH", decision_id, event["event_id"], "Recorded dissent has no later human disposition.",
                 [event["event_id"]], "Preserve dissent and obtain documented human disposition before closure.")
         stops = [i for i, e in enumerate(events) if e.get("event_type") == "OVERSIGHT_STOP"]
         clearances = [i for i, e in enumerate(events) if e.get("event_type") == "OVERSIGHT_CLEARANCE"]
-        if stops and (not clearances or max(clearances) < max(stops)):
+        valid_clearances = [i for i in clearances if i > max(stops or [-1]) and (close_pos is None or i < close_pos)]
+        if stops and not valid_clearances:
             event = events[max(stops)]
             add("OVERSIGHT-001", "CRITICAL", decision_id, event["event_id"], "Oversight stop remains unresolved; later clearance is absent.",
                 [event["event_id"]], "Keep decision blocked until independently authorized clearance is evidenced.")
@@ -117,13 +129,32 @@ def audit_decisions(ledger_path, authority_path, roles_path):
                 if event.get("event_type") == "APPROVAL_GRANTED":
                     try: grants.append((event, json.loads(event.get("payload_json", "{}"))))
                     except json.JSONDecodeError: pass
-            if risk == "L3" and not grants:
+            proposal = next((e for e in events if e.get("event_type") == "PROPOSAL_RECORDED"), None)
+            def event_payload(event):
+                try: value = json.loads(event.get("payload_json", "{}"))
+                except (json.JSONDecodeError, TypeError): return {}
+                return value if isinstance(value, dict) else {}
+            proposal_digest = event_payload(proposal).get("action_digest") if proposal else None
+            prior_grants = [(e,p) for e,p in grants if int(e.get("sequence","0")) < int(closed[-1].get("sequence","0"))]
+            for grant, payload in prior_grants:
+                digest = payload.get("action_digest")
+                if not isinstance(digest,str) or len(digest)!=64 or any(ch not in "0123456789abcdef" for ch in digest) or (proposal_digest and digest != proposal_digest):
+                    add("APPROVAL-005", "CRITICAL", decision_id, grant["event_id"],
+                        "Approval is not bound to the proposal's exact action digest.",
+                        [grant["event_id"], proposal["event_id"] if proposal else ""],
+                        "Bind approval to the canonical proposal digest and reject changed parameters.")
+            if risk in {"L3","L4"} and (not isinstance(proposal_digest,str) or len(proposal_digest)!=64 or any(ch not in "0123456789abcdef" for ch in proposal_digest)):
+                add("APPROVAL-006", "CRITICAL", decision_id, closed[-1]["event_id"],
+                    "High-risk proposal lacks a canonical SHA-256 action digest.",
+                    [proposal["event_id"] if proposal else closed[-1]["event_id"]],
+                    "Record the exact canonical action digest before collecting approvals.")
+            if risk == "L3" and not prior_grants:
                 add("APPROVAL-003", "CRITICAL", decision_id, closed[-1]["event_id"],
                     "High-risk L3 decision was closed without a recorded approval grant.", [closed[-1]["event_id"]],
                     "Reopen review state and obtain valid human approval with evidence.")
             if risk == "L4":
-                actors = {e.get("actor_id") for e, _ in grants}
-                grant_roles = {p.get("approver_role") for _, p in grants}
+                actors = {e.get("actor_id") for e, _ in prior_grants}
+                grant_roles = {p.get("approver_role") for _, p in prior_grants}
                 if len(actors) < 2 or not L4_ROLES.issubset(grant_roles):
                     add("APPROVAL-004", "CRITICAL", decision_id, closed[-1]["event_id"],
                         "High-risk L4 decision lacks two distinct approvers with owner and security roles.",
