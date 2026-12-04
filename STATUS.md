@@ -1,6 +1,6 @@
 # Verified status
 
-Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The latest status-only commit is also validated by PR CI. No merge, release or production approval.
+Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The implementation commit cited below passed both CI workflows; later status-only edits did not change tested source code. No merge, release or production approval.
 
 ## Verified implementation status
 
