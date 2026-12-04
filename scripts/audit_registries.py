@@ -133,14 +133,15 @@ def build_report() -> dict:
         "unresolved_test_reference_counts": unresolved_counts,
         "limitations": [
             "Structural integrity does not prove semantic completeness or operational deployment.",
-            "All 35 acceptance scenarios remain NOT_RUN unless individual evidence is recorded and independently verified.",
+            "T-06 through T-36 remain NOT_RUN; the first five cases cover repository and synthetic helper tests only.",
             "Unresolved references and blank ownership fields are backlog, not PASS.",
         ],
     }
 
 
 if __name__ == "__main__":
-    report_text = json.dumps(build_report(), indent=2, ensure_ascii=False) + "\n"
+    report = build_report()
+    report_text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     Path("molido-registry-audit.json").write_text(report_text, encoding="utf-8")
     print(report_text, end="")
     if report["unresolved_test_references"]:
