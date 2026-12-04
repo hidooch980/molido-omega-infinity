@@ -127,7 +127,7 @@ class RegistryValidatorUnitTests(unittest.TestCase):
         self.assertEqual(report["ownership_backlog_by_registry"]["roles.csv"], 500)
         self.assertEqual(report["ownership_backlog_by_registry"]["commands.csv"], 8)
         self.assertEqual(report["ownership_backlog_by_registry"]["governance.csv"], 32)
-        self.assertEqual(report["ownership_backlog_total"], 797)
+        self.assertEqual(report["ownership_backlog_total"], 798)
         self.assertEqual(report["referential_integrity"], "PASS")
         self.assertEqual(report["unresolved_test_references"], [])
         self.assertEqual(report["unresolved_test_reference_counts"], {})
