@@ -112,6 +112,9 @@ jobs:
           test -s tests/test_evidence_provenance_reference.py
           test -s scripts/risk_register_reference.py
           test -s tests/test_risk_register_reference.py
+          test -s docs/security-wave8-signed-evidence-v1.md
+          test -s scripts/signed_evidence_reference.py
+          test -s tests/test_signed_evidence_reference.py
           test -s registries/security_wave1_matrix.csv
           test -s registries/roles.csv
           echo "Required documents present."
