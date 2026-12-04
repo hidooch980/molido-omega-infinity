@@ -146,8 +146,13 @@ jobs:
       - name: Run detailed registry backlog audit
         run: python scripts/audit_registries.py
 
-      - name: Verify structured audit report
-        run: test -s molido-registry-audit.json
+      - name: Run fail-closed catalogue contract audit
+        run: python scripts/validate_catalogue_contracts.py
+
+      - name: Verify structured audit reports
+        run: |
+          test -s molido-registry-audit.json
+          test -s molido-catalogue-contract-report.json
 
       - name: Run executable registry validator tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
@@ -160,5 +165,6 @@ jobs:
           path: |
             molido-audit-report.md
             molido-registry-audit.json
+            molido-catalogue-contract-report.json
           if-no-files-found: warn
           retention-days: 14
