@@ -14,6 +14,7 @@
 - L4 requires two distinct human approvers: one `owner_approver` and one `security_approver`.
 - Approval is bound to a SHA-256 digest of action ID, actor, risk level, action, target, exact parameters, version and tool ID.
 - Any change to a bound field invalidates the approval.
+- Reuse of the same approval-record identifier within one evaluation is rejected, even when two different approver identities are supplied.
 - Approval expiry and evaluation time must be timezone-aware.
 - System, actor and tool kill-switch identifiers deny the request.
 - An optional actor-to-tool capability map can deny tools outside the actor's allowlist.
@@ -38,6 +39,6 @@ Run:
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-The approval-policy unit tests cover L2 no-approval behavior, L3 approval requirements, self-approval denial, parameter-drift invalidation, expiry, L4 dual approval, duplicate approver identity, emergency stop, tool capability, human-identity flag and timezone handling.
+The approval-policy unit tests cover L2 no-approval behavior, L3 approval requirements, self-approval denial, parameter/target/tool/version drift invalidation, expiry, L4 dual approval, duplicate approver and approval-record identities, system/actor/tool emergency stops, tool capability, human-identity flag, timezone handling, invalid risk levels and non-finite parameters.
 
 Passing these unit tests proves only the reference function's behavior. It does not mark acceptance cases T-06 through T-17 as passed and does not authorize production actions.
