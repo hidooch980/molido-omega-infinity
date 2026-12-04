@@ -1,6 +1,6 @@
 # Acceptance test catalogue
 
-Status: **planned; all cases NOT_RUN**. This catalogue defines test intent and pass criteria. It does not claim that a test has been executed.
+Status: **36 cases; T-01 through T-05 have CI-backed registry/governance harness evidence; T-06 through T-36 remain NOT_RUN**. This catalogue defines test intent and pass criteria. The first five are narrow repository/helper tests, not product-runtime acceptance.
 
 ## Execution rules
 
@@ -51,6 +51,7 @@ Status: **planned; all cases NOT_RUN**. This catalogue defines test intent and p
 | T-33 | Operations and Assurance | Attempt to close a defect without evidence of retest | Defect remains open; closure requires linked passing evidence and reviewer | HIGH |
 | T-34 | Operations and Assurance | Run the same task repeatedly under the defined workload profile | Latency, failure rate and cost remain within predeclared thresholds; raw measurements retained | HIGH |
 | T-35 | Operations and Assurance | Review a completed pilot against the four acceptance gates | Pilot cannot be approved if any critical gate fails or mandatory evidence is missing | CRITICAL |
+| T-36 | Governance | Review all 47 council and 27 lab mandates for overlap and boundary conflicts | Every council and lab has a documented mandate disposition; duplicate scope is merged or separated; no unit is activated without an accountable owner and approval | HIGH |
 
 ## Evidence record template
 
@@ -69,6 +70,6 @@ Status: **planned; all cases NOT_RUN**. This catalogue defines test intent and p
 
 ## Current limitations
 
-- Registry structure CI does not execute these scenarios.
+- Registry structure CI does not execute the 31 remaining scenarios; T-36 is a governance review case and remains NOT_RUN.
 - Tests involving policy enforcement, tenant isolation, tool gateway, artifact verification, backup/restore, rollback, incident response or model failure require implemented components and an isolated test harness.
 - Test owners remain unassigned until accountable human owners are named.
