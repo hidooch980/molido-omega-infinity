@@ -36,7 +36,10 @@ def validate_traceability(path, root=None):
         findings.append("test_id set must be exactly T-11..T-17")
 
     for row in rows:
-        test_id = row.get("test_id", "")
+        missing_cells = [field for field in FIELDS if row.get(field) is None]
+        if missing_cells:
+            findings.append(f"row has missing CSV cells: {', '.join(missing_cells)}")
+        test_id = row.get("test_id") or ""
         if test_id not in EXPECTED:
             continue
         expected = EXPECTED[test_id]
@@ -45,10 +48,10 @@ def validate_traceability(path, root=None):
             findings.append(f"{test_id}: threat/control/test mapping mismatch")
         if row.get("acceptance_status") != "NOT_RUN":
             findings.append(f"{test_id}: acceptance status must remain NOT_RUN until operational evidence is reviewed")
-        if row.get("evidence_ref", "").strip():
+        if (row.get("evidence_ref") or "").strip():
             findings.append(f"{test_id}: evidence_ref must remain blank until real acceptance evidence exists")
         for field in ("control_module", "validation_test"):
-            candidate = row.get(field, "")
+            candidate = row.get(field) or ""
             if candidate and not (root / candidate).is_file():
                 findings.append(f"{test_id}: missing referenced file {candidate}")
 
@@ -62,7 +65,7 @@ def validate_traceability(path, root=None):
 if __name__ == "__main__":
     result = validate_traceability(Path(__file__).resolve().parents[1] / "registries/security_control_traceability.csv")
     report_path = Path("molido-security-traceability.json")
-    report_path.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     if not result["valid"]:
         raise SystemExit(1)
