@@ -1,5 +1,19 @@
 # Verified status
 
+## Current verified snapshot — 2026-12-04 (supersedes older historical snapshots below)
+
+- Audited PR head: `052a9ff8130a4beb392c90379d531c6d2a47ba2d`; final audit report: [Wave 12](docs/wave12-final-repository-audit-v1.md).
+- Control-plane CI run #213: SUCCESS; full Python discovery **338 tests passed** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47341566590
+- Documentation/registry CI run #213: SUCCESS — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47341566541
+- Both workflows ran against the audited head. The control-plane artifact is retained until 2026-12-18.
+- Acceptance register: T-01..T-05 retain narrow registry/helper PASS evidence; T-06..T-36 remain NOT_RUN (31 cases).
+- Wave 11 provides an execution plan for all 31 cases; it does not execute them or change acceptance states.
+- Governance: 798 owner fields remain blank; council/lab mandates and role/motor proposals await human review.
+- PR #2 remains open, Draft and unmerged. Pilot/production are NOT APPROVED. No merge or deployment occurred.
+- CI gate: PASS on the audited head. Operational acceptance: BLOCKED. Pilot/production: NOT APPROVED.
+- Branch protection and required-review settings are not verified; do not assume they are enforced.
+
+
 Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The implementation commit cited below passed both CI workflows; later status-only edits did not change tested source code. No merge, release or production approval.
 
 ## Verified implementation status
