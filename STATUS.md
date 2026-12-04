@@ -308,3 +308,33 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - Acceptance register remains 5/36 narrow PASS (13.9%) and 31/36 NOT_RUN (86.1%).
 - Latest source CI: PENDING/no check result returned for `f364a697ab961303646123fb6e4c60e19de4ad74`. Do not treat GitHub file commits as successful test execution.
 - Pilot and production remain NOT APPROVED. Merge readiness remains BLOCKED until CI is verified on the latest head and human governance/security acceptance is complete.
+
+
+## Wave 10 — final integration audit and CI repair — 2026-12-04
+
+### Failure found and corrected
+- The first Wave 9 CI attempt failed in `scripts/validate_security_traceability.py`: the final CSV row omitted its trailing empty `evidence_ref` cell, and the validator called `.strip()` on the resulting `None`.
+- Corrected the final CSV row, made the validator explicitly detect missing CSV cells and fail closed without an uncaught exception, and added a negative test for a truncated row.
+- Corrected the negative-test fixture to use actual newline delimiters.
+- The intermediate documentation workflow on commit `261fe7cf0ca5730eb9dcd062f07441f5337c195a` passed, and the control-plane workflow on that commit passed. The later fixture-only change was then verified on the final head below.
+
+### Latest verified CI — final Wave 10 head
+- Final branch head: `aa11058800e9841b445fb66d52db16f9c22bcb61`.
+- Control-plane workflow run #210 (run ID `47340902932`): **SUCCESS** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47340902932
+- Documentation/registry workflow run #210 (run ID `47340902884`): **SUCCESS** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47340902884
+- Full Python discovery: **327 tests passed**. The separately invoked decision-execution-gateway test step also passed 12 tests.
+- Security traceability validator passed; all seven mapped scenarios remain `NOT_RUN`. The control-plane workflow preserved its audit artifact.
+- The CI results validate repository audits and deterministic reference tests only. They do not prove the unexecuted operational acceptance scenarios or production behavior.
+
+### Final integration state
+- Nine design/security waves plus Wave 10 integration repair and final audit are recorded on the feature branch.
+- PR #2 remains open, Draft, unmerged; latest head is `aa11058800e9841b445fb66d52db16f9c22bcb61`.
+- Acceptance register remains unchanged: T-01..T-05 narrow PASS; T-06..T-36 NOT_RUN (31 remaining).
+- Human ownership and approval backlog remains unresolved; no people or approvers were invented.
+- Pilot and production remain NOT APPROVED. Merge is not performed.
+- No external host, domain, runtime, paid provider, external database or committed signing secret was added.
+
+### Wave 10 exit decision
+- Repository-level CI gate: **PASS on final head**.
+- Security/product acceptance gate: **BLOCKED** pending real execution and independent review of T-06..T-36, authenticated human identity, protected key management, persistent anti-replay, immutable evidence retention, governance approvals and accountable owners.
+- Release/pilot/production gate: **NOT APPROVED**. Keep PR #2 Draft until these independent gates are satisfied.
