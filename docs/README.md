@@ -22,6 +22,7 @@
 - command-oversight-charters-v1.md — proposed boundaries and independence safeguards for eight command groups and fifteen oversight offices.
 - remaining-acceptance-execution-plan-v1.md — evidence-gated execution waves and prerequisites for T-06 through T-36; all remain NOT_RUN until proven.
 - responsibility-assignment-register-v1.md — human-reviewed RACI assignment rules; all 277 assignment slots remain pending and blank.
+- decision-conflict-resolution-reference-v1.md — fail-closed conflict classification, evidence gates, dissent preservation and human escalation.
 - ../registries — machine-readable inventories and reconciliation notes.
 
 Normative terms MUST and MUST NOT indicate requirements. The original 500-title historical source was not recoverable; docs/role-title-proposal-v1.md contains a fresh 493-title proposal clearly marked unapproved. Do not treat proposed titles as recovered decisions or claim role activation.
