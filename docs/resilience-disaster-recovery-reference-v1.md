@@ -21,3 +21,8 @@ This does not create durable backups, off-repository copies, immutable checkpoin
 
 ## Acceptance boundary
 The module's unit tests are synthetic reference tests. They do not change T-06–T-36 acceptance statuses and do not establish operational recovery readiness.
+
+
+## Additional synthetic ledger-failure coverage
+
+The recovery test suite now also exercises duplicate per-decision sequence numbers, backwards timestamps, unknown event types, non-UTC timestamps, and events recorded after a decision-close event. These are fail-closed validator tests over temporary fixtures; they are not production recovery acceptance evidence.
