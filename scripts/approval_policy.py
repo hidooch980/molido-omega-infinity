@@ -116,11 +116,16 @@ def evaluate_action(
         return Decision(True, "APPROVAL_NOT_REQUIRED", (), digest)
 
     valid: dict[str, Approval] = {}
+    seen_approval_ids: set[str] = set()
     rejected: list[str] = []
     for approval in approvals:
         if not approval.approval_id or not approval.approver_id:
             rejected.append("approval identity is incomplete")
             continue
+        if approval.approval_id in seen_approval_ids:
+            rejected.append(f"{approval.approval_id}: duplicate approval record identity")
+            continue
+        seen_approval_ids.add(approval.approval_id)
         if not approval.is_human:
             rejected.append(f"{approval.approver_id}: approver is not human")
             continue
