@@ -61,6 +61,8 @@ def validate_traceability(path, root=None):
 
 if __name__ == "__main__":
     result = validate_traceability(Path(__file__).resolve().parents[1] / "registries/security_control_traceability.csv")
+    report_path = Path("molido-security-traceability.json")
+    report_path.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     if not result["valid"]:
         raise SystemExit(1)
