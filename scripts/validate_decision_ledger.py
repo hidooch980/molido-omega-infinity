@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FIELDS = ["event_id","decision_id","sequence","event_type","recorded_at_utc","actor_id","actor_type","payload_json","payload_sha256","previous_event_sha256","event_sha256","approval_ref","evidence_refs"]
-EVENT_TYPES = {"PROPOSAL_RECORDED","EVIDENCE_ATTACHED","DISSENT_RECORDED","HUMAN_DISPOSITION","APPROVAL_GRANTED","APPROVAL_DENIED","OVERSIGHT_STOP","OVERSIGHT_CLEARANCE","DECISION_CLOSED"}
+EVENT_TYPES = {"PROPOSAL_RECORDED","EVIDENCE_ATTACHED","DISSENT_RECORDED","HUMAN_DISPOSITION","APPROVAL_GRANTED","APPROVAL_DENIED","OVERSIGHT_STOP","OVERSIGHT_CLEARANCE","DECISION_CLOSED","APPROVAL_REVOKED","APPROVAL_CONSUMED","EXECUTION_ATTEMPT_REJECTED","CHECKPOINT_RECORDED"}
 ACTOR_TYPES = {"HUMAN","SYSTEM","AGENT"}
 ZERO_HASH = "0" * 64
 
@@ -60,7 +60,7 @@ def validate_ledger(path):
             errors.append(f"{prefix}: unknown event_type")
         if row["actor_type"] not in ACTOR_TYPES or not row["actor_id"].strip():
             errors.append(f"{prefix}: actor identity/type is invalid")
-        if row["event_type"] in {"HUMAN_DISPOSITION","APPROVAL_GRANTED","APPROVAL_DENIED","OVERSIGHT_CLEARANCE"} and row["actor_type"] != "HUMAN":
+        if row["event_type"] in {"HUMAN_DISPOSITION","APPROVAL_GRANTED","APPROVAL_DENIED","APPROVAL_REVOKED","OVERSIGHT_CLEARANCE"} and row["actor_type"] != "HUMAN":
             errors.append(f"{prefix}: this event type requires a HUMAN actor")
         try:
             timestamp = datetime.fromisoformat(row["recorded_at_utc"].replace("Z", "+00:00"))
