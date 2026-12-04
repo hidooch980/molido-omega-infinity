@@ -221,3 +221,12 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - T-16 resource abuse, T-17 audit-log alteration, T-32 policy/schema tampering and T-34 workload performance remain `NOT_RUN`. Synthetic unit tests do not establish production enforcement.
 - Critical limitations: no atomic shared counters, distributed rate limiter, actual metering/cancellation, authenticated tenant enforcement, protected registry writer, off-repository trusted anchor, immutable log, trusted timestamp or independent auditor.
 - No acceptance status changed; no external runtime, hosting, paid service or production action added.
+
+
+### Security Wave 4 — CI evidence
+
+- Control-plane run #185 (run ID `47324181759`) on commit `0c8bff4dd784a913a0f44f8abf4849b489877a63`: SUCCESS; **243 Python unit tests passed**. Resource guard, registry snapshot integrity and external audit-anchor reference tests were included in full test discovery.
+- Documentation/registry validation run #213 (run ID `47324181740`) on the same commit: SUCCESS; required Wave 4 files and docs validation passed.
+- CI confirms deterministic reference helpers and repository checks only. T-16, T-17, T-32 and T-34 remain `NOT_RUN`; no acceptance state changed.
+- No production rate limiter, persistent counters, authenticated tenant quota enforcement, protected registry service, independently controlled external checkpoint, immutable audit storage or independent auditor was created.
+- PR #2 remains Draft and unmerged; no merge or deployment was performed.
