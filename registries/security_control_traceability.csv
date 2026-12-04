@@ -1,0 +1,8 @@
+test_id,threat,control_module,validation_test,acceptance_status,evidence_ref
+T-11,cross_tenant_access,scripts/security_boundary_reference.py,tests/test_security_boundary_reference.py,NOT_RUN,
+T-12,prompt_injection_boundary,scripts/security_boundary_reference.py,tests/test_security_boundary_reference.py,NOT_RUN,
+T-13,secret_disclosure,scripts/secret_guard_reference.py,tests/test_secret_guard_reference.py,NOT_RUN,
+T-14,unauthorized_tool_operation,scripts/tool_broker_reference.py,tests/test_tool_broker_reference.py,NOT_RUN,
+T-15,tampered_update_artifact,scripts/artifact_integrity_reference.py,tests/test_artifact_integrity_reference.py,NOT_RUN,
+T-16,resource_abuse,scripts/resource_guard_reference.py,tests/test_resource_guard_reference.py,NOT_RUN,
+T-17,audit_evidence_tampering,scripts/audit_anchor_reference.py,tests/test_audit_anchor_reference.py,NOT_RUN
