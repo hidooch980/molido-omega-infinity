@@ -43,6 +43,19 @@ class DecisionLedgerTests(unittest.TestCase):
     def test_sequence_must_be_contiguous(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"ledger.csv"; write_rows(p,[make_event(sequence=2)]); self.assertFalse(validate_ledger(p)["valid"])
+    def test_event_after_close_is_rejected(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"ledger.csv"
+            first=make_event()
+            close=make_event("EV-2",sequence=2,event_type="DECISION_CLOSED",previous=first["event_sha256"])
+            later=make_event("EV-3",sequence=3,event_type="EVIDENCE_ATTACHED",previous=close["event_sha256"])
+            write_rows(p,[first,close,later])
+            self.assertFalse(validate_ledger(p)["valid"])
+    def test_payload_must_be_json_object(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"ledger.csv"
+            write_rows(p,[make_event(payload=["not","an","object"])])
+            self.assertFalse(validate_ledger(p)["valid"])
     def test_timestamp_must_be_explicit_utc(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"ledger.csv"; a=make_event(); a["recorded_at_utc"]="2026-12-04T05:00:00"; a["event_sha256"]=event_digest(a); write_rows(p,[a]); self.assertFalse(validate_ledger(p)["valid"])
