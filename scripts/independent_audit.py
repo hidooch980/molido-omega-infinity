@@ -90,7 +90,8 @@ def audit_decisions(ledger_path, authority_path, roles_path):
                 [event_id], "Attach verifiable source evidence before treating the event as reviewable.")
         if row.get("event_type") in APPROVAL_EVENTS:
             try: payload = json.loads(row.get("payload_json", "{}"))
-            except json.JSONDecodeError: payload = {}
+            except (json.JSONDecodeError, TypeError): payload = {}
+            if not isinstance(payload, dict): payload = {}
             requester = next((payload.get(k) for k in ("request_actor_id", "initiator_id", "subject_actor_id") if payload.get(k)), None)
             if requester and requester == actor_id:
                 add("APPROVAL-001", "CRITICAL", decision_id, event_id,
