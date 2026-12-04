@@ -53,14 +53,14 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The impl
 
 ## Latest verified CI
 
-Verified on current PR head `d70781a7071b67ffd65aa1e4a503b53df2f43d5c`:
+Verified on current PR head `6d2963905a33c5d2bd46e04e77a528ccf80af7c7`:
 
-- Control-plane run #117: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47272481189 — success.
-- Documentation/registry validation run #145: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47272481188 — success.
+- Control-plane run #119: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47272648713 — success.
+- Documentation/registry validation run #147: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47272648461 — success.
 - The control-plane job passed registry, catalogue, responsibility, ledger and read-only audit checks, structured report verification, the complete discovered Python test suite and artifact preservation.
-- **76 Python unit tests passed** in 0.048 seconds.
+- **76 Python unit tests passed** in 0.038 seconds.
 - Empty-ledger audit returned zero findings and `valid=true`; this is only an empty-input baseline, not an audit of real decisions.
-- Artifact: [molido-github-audit-117](https://github.com/hidooch980/molido-omega-infinity/actions/runs/47272481189/artifacts/15812065634), retained until 2026-12-18.
+- Artifact: [molido-github-audit-119](https://github.com/hidooch980/molido-omega-infinity/actions/runs/47272648713/artifacts/15811753651), retained until 2026-12-18.
 - Five acceptance cases (T-01 through T-05) retain narrow registry/helper evidence; T-06 through T-36 remain NOT_RUN.
 
 These workflows validate repository structure and deterministic reference-model tests. They do not execute the remaining 31 acceptance scenarios or verify production tool-gateway enforcement, authenticated identity, runtime security, AI, scientific, business or production behavior.
@@ -69,7 +69,7 @@ These workflows validate repository structure and deterministic reference-model 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified PR head: d70781a7071b67ffd65aa1e4a503b53df2f43d5c
+- Verified PR head: 6d2963905a33c5d2bd46e04e77a528ccf80af7c7
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
