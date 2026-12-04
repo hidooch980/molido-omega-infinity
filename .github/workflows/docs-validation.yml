@@ -71,6 +71,8 @@ jobs:
           test -s docs/implementation-completion-register.md
           test -s docs/role-title-proposal-v1.md
           test -s docs/motor-specification-drafts-v1.md
+          test -s docs/system-audit-2026-12-04.md
+          test -s docs/independent-audit-engine-reference-v1.md
           test -s scripts/audit_registries.py
           test -s registries/roles.csv
           echo "Required documents present."
