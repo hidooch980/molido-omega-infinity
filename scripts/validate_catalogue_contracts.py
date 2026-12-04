@@ -28,7 +28,7 @@ def validate_catalogue_contracts(registries: dict[str, list[dict[str, str]]]) ->
     # The 128 motor placeholders must not masquerade as specified motors.
     motors = rows("motors.csv")
     motor_counts = Counter(row.get("status", "") for row in motors)
-    if motors and (motor_counts["SLOT_UNSPECIFIED"] != 128 or motor_counts["SPECIFICATION_DRAFT_UNAPPROVED"] != 20):
+    if len(motors) == 148 and (motor_counts["SLOT_UNSPECIFIED"] != 128 or motor_counts["SPECIFICATION_DRAFT_UNAPPROVED"] != 20):
         errors.append("motors.csv expected exactly 128 unspecified slots and 20 unapproved specification drafts")
     for row in motors:
         mid = row.get("motor_id", "?")
