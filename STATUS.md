@@ -1,6 +1,6 @@
 # Verified status
 
-Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge, release or production approval.
+Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. No merge, release or production approval.
 
 ## Verified implementation status
 
@@ -19,7 +19,7 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 | Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-36 remain NOT_RUN | Five registry/governance harness cases passed; 31 scenarios remain untested; no product runtime acceptance is claimed |
 | Executable registry unit tests | 18 Python unittest cases, passing in CI | Includes five dedicated acceptance harnesses for T-01 through T-05 |
 | Accountability backlog | 798 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
-| Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | References must be reconciled to T-01 through T-35 or approved new tests |
+| Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | The 74 prior X-02 references now resolve to T-36; the mandate review remains NOT_RUN |
 | GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
@@ -40,20 +40,20 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 
 ## Latest verified CI
 
-Both workflows passed on PR head d66b5654c32bd5107447d784b003f828a90d0ee3:
+Both workflows passed on PR head 1f8715d41f0b36226a5e5cd5f716b69cfbea7200:
 
-- Control-plane run #52: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198855375
-- Documentation/registry run #80: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47198855272
-- The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 31 remain NOT_RUN.
-- Audit artifact ID 15769594296 contains the Markdown and structured JSON reports; it expires 2026-12-17.
+- Control-plane run #60: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265474259
+- Documentation/registry run #88: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265474284
+- The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Referential-integrity audit passed with zero unresolved test references. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 31 remain NOT_RUN.
+- Audit artifact ID 15808756282 contains the Markdown and structured JSON reports; it expires 2026-12-18.
 
-These workflows validate repository structure and execute registry-focused unit tests. They do not execute the remaining 30 acceptance scenarios or verify runtime security, AI, scientific, business or production behavior.
+These workflows validate repository structure and execute registry-focused unit tests. They do not execute the remaining 31 acceptance scenarios or verify runtime security, AI, scientific, business or production behavior.
 
 ## Current pull request
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified head at this snapshot: d66b5654c32bd5107447d784b003f828a90d0ee3
+- Verified head at this snapshot: 1f8715d41f0b36226a5e5cd5f716b69cfbea7200
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
@@ -62,9 +62,9 @@ These workflows validate repository structure and execute registry-focused unit 
 - Issue #3 — review and approve the 500-role title proposal and ID mappings: https://github.com/hidooch980/molido-omega-infinity/issues/3
 - Issue #4 — reconcile council and laboratory mandates: https://github.com/hidooch980/molido-omega-infinity/issues/4
 - Issue #5 — review 20 motor specification drafts and define remaining 128 slots: https://github.com/hidooch980/molido-omega-infinity/issues/5
-- Issue #6 — build evidence-backed harnesses for the remaining 30 acceptance scenarios: https://github.com/hidooch980/molido-omega-infinity/issues/6
+- Issue #6 — build evidence-backed harnesses for the remaining 31 acceptance scenarios: https://github.com/hidooch980/molido-omega-infinity/issues/6
 - Issue #7 — assign accountable human owners across governance registries: https://github.com/hidooch980/molido-omega-infinity/issues/7
-- Issue #8 — resolve 74 dangling council and lab test references: https://github.com/hidooch980/molido-omega-infinity/issues/8
+- Issue #8 — execute T-36 council and lab mandate-overlap review: https://github.com/hidooch980/molido-omega-infinity/issues/8
 
 ## Repository security settings
 
@@ -80,7 +80,7 @@ These workflows validate repository structure and execute registry-focused unit 
 3. Review 47 council and 27 lab mandates; execute T-36 mandate-overlap review for 47 councils and 27 labs.
 4. Review the 20 motor drafts and specify the remaining 128 slots only where justified.
 5. Implement governance/security controls in an approved bounded runtime.
-6. Build harnesses and evidence for the remaining 30 acceptance cases; obtain independent review for all critical cases.
+6. Build harnesses and evidence for the remaining 31 acceptance cases; obtain independent review for all critical cases.
 7. Verify branch protection and required reviews with owner-level access before production hardening.
 
 A registry row is a design record, not an active agent, employee or deployed service. A proposed title or motor contract is not an approved appointment or deployed engine. A test definition is not a test result. A successful CI workflow proves only the checks it actually executed.
