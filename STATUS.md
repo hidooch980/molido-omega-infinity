@@ -126,3 +126,24 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - Audit artifact: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47275990034/artifacts/15813251834 (expires 2026-12-18).
 - These synthetic tests do **not** change acceptance registry states: T-06 through T-10 remain `NOT_RUN`, because authenticated identity, persistent approval storage, real tool-gateway interception and operational stop/recovery are not implemented.
 - PR #2 remains Draft and unmerged. No release, hosting, paid service or production action was performed.
+
+
+## Resilience & Disaster Recovery — 2026-12-04
+
+- Added `scripts/resilience_recovery.py` for fail-closed validation of the decision ledger and a temporary copy/restore simulation.
+- Added nine synthetic tests covering valid empty and populated ledgers, missing source, truncated CSV, malformed payload, event digest corruption, broken hash chain, duplicate event ID, and source immutability during audit.
+- Added `docs/resilience-disaster-recovery-reference-v1.md` and `docs/resilience-recovery-ci-evidence-v1.md`.
+- Control-plane run #164: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47294520029 — success.
+- Documentation/registry run #192: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47294519958 — success.
+- Both workflows validated source commit `68faeea2e8916c835e65ef1e158d2b54e8b2e612`. The later commit `9e86b8837990fcbba34e88a0f3c6e47e6d44def2` adds only CI evidence documentation.
+- The module does not automatically repair data and does not provide durable or off-repository backups, immutable checkpoints, transactional writes, or production disaster recovery. T-28 remains NOT_RUN.
+- The source decision ledger and authority registry remain header-only. No real decision, approval, authority, or identity was fabricated.
+
+## Latest verified repository state
+
+- PR #2 is open, Draft, and unmerged: https://github.com/hidooch980/molido-omega-infinity/pull/2
+- Latest PR head: `9e86b8837990fcbba34e88a0f3c6e47e6d44def2`.
+- The last code-and-workflow validation head `68faeea2e8916c835e65ef1e158d2b54e8b2e612` passed both control-plane and docs/registry workflows. The later head change is documentation-only.
+- `main` remains `e45e7c77bc4d16d4d1d21c522fdceb0d3f3a8663`; no merge or deployment occurred.
+- GitHub reports branch protection disabled for both `main` and `develop` at the time checked. Required reviews/status checks are therefore not enforced by branch protection. This is a critical governance gap before any merge.
+- Acceptance register remains unchanged: T-01–T-05 PASS; T-06–T-36 NOT_RUN. The new synthetic unit tests do not alter product acceptance states.
