@@ -153,11 +153,15 @@ jobs:
       - name: Run responsibility assignment coverage audit
         run: python scripts/validate_responsibility_assignments.py
 
+      - name: Run decision ledger integrity audit
+        run: python scripts/validate_decision_ledger.py
+
       - name: Verify structured audit reports
         run: |
           test -s molido-registry-audit.json
           test -s molido-catalogue-contract-report.json
           test -s molido-responsibility-audit.json
+          test -s molido-decision-ledger-audit.json
 
       - name: Run executable registry validator tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
@@ -172,5 +176,6 @@ jobs:
             molido-registry-audit.json
             molido-catalogue-contract-report.json
             molido-responsibility-audit.json
+            molido-decision-ledger-audit.json
           if-no-files-found: warn
           retention-days: 14
