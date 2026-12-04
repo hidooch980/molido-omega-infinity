@@ -167,3 +167,11 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - Important boundaries: this work does not implement production tenant isolation, prompt-injection defense, a secrets vault, a production tool broker, signed update trust roots, runtime quotas or independently anchored audit storage.
 - T-11..T-17 remain NOT_RUN; no pilot, deployment or production security claim is made.
 - PR #2 remains open, Draft and unmerged. No merge, branch-protection change, external hosting or paid service was performed.
+
+
+### Security Wave 1 — CI result
+
+- Control-plane run #202 (run ID `47311628097`) on source commit `ab8c8d115eaf190909bf3d474198edf465245635`: SUCCESS. The workflow-security audit, registry/governance audits, resilience/authority checks, security-matrix validator, structured-report checks, full Python test discovery and artifact preservation all completed successfully.
+- Documentation/registry run #202 (run ID `47311628185`) on the same source commit: SUCCESS.
+- The latest PR head after the subsequent status-only documentation commit is `080e612a00343fd25e86dbf141097e59d34049e2`. The two successful runs validated the immediately preceding code/workflow commit; the later change only records their results in this status file.
+- These CI results establish that the deterministic matrix validator and repository unit-test suite pass. They do not execute the seven security threat scenarios or establish runtime security.
