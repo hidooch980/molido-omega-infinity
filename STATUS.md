@@ -175,3 +175,14 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - Documentation/registry run #202 (run ID `47311628185`) on the same source commit: SUCCESS.
 - The latest PR head after the subsequent status-only documentation commit is `080e612a00343fd25e86dbf141097e59d34049e2`. The two successful runs validated the immediately preceding code/workflow commit; the later change only records their results in this status file.
 - These CI results establish that the deterministic matrix validator and repository unit-test suite pass. They do not execute the seven security threat scenarios or establish runtime security.
+
+
+## Security Wave 2 — 2026-12-04
+
+- Added `scripts/security_boundary_reference.py`: fail-closed reference evaluation for exact tenant/resource scope and permission matching, plus typed separation of trusted policy from user input, retrieved content and tool output.
+- Added `tests/test_security_boundary_reference.py` with 20 synthetic negative/positive-boundary tests.
+- Added `docs/security-wave2-tenant-and-content-boundaries-v1.md` documenting trust boundaries, production prerequisites and limitations.
+- Documentation validation workflow now requires the wave-two source, tests and design note. Control-plane workflow already discovers all `test_*.py` tests.
+- CI for this wave is pending; no test result is claimed yet.
+- Critical limitation: Principal authentication is a caller-supplied boolean in this pure reference. There is no identity provider, tenant-aware database, row-level enforcement, API middleware, LLM prompt runtime or tool-call interception. The reference `ALLOW_REFERENCE` result is not an execution permit.
+- T-11 and T-12 remain NOT_RUN; synthetic tests do not establish tenant isolation or prompt-injection resistance.
