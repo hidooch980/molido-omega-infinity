@@ -104,6 +104,9 @@ jobs:
           test -s scripts/policy_version_reference.py
           test -s scripts/circuit_breaker_reference.py
           test -s tests/test_wave5_controls.py
+          test -s docs/wave6-final-audit-pilot-readiness-v1.md
+          test -s scripts/pilot_readiness_gate.py
+          test -s tests/test_pilot_readiness_gate.py
           test -s registries/security_wave1_matrix.csv
           test -s registries/roles.csv
           echo "Required documents present."
