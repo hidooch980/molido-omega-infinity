@@ -90,8 +90,9 @@ The reference validators now aim to enforce:
 - dissent and oversight stops must be resolved before closure;
 - L3/L4 closure requires prior approval, and L4 requires distinct owner/security approvers;
 - approval must bind to the exact action digest.
+- the in-memory approval evaluator rejects reuse of one approval-record ID across distinct approvers; synthetic tests also cover target/tool/version drift, all emergency-stop scopes, invalid risk levels and non-finite parameters.
 
-**Important:** these are reference checks over repository declarations. They do not authenticate a person, prove that evidence is genuine, or intercept external actions. The authority register remains empty, and the decision ledger remains empty. A passing empty-ledger structural check is not evidence that a real approval workflow works.
+**Important:** these are reference checks over repository declarations. They do not authenticate a person, prove that evidence is genuine, or intercept external actions. The authority register remains empty, and the decision ledger remains empty. A passing empty-ledger structural check is not evidence that a real approval workflow works. The expanded reference evaluator has 15 dedicated unit tests and the repository suite has 80 deterministic Python tests; T-06–T-10 remain NOT_RUN because no authenticated runtime or tool gateway exists.
 
 ## Required remediation gates
 
