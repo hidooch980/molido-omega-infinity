@@ -98,7 +98,8 @@ jobs:
               else:
                   results.append(f"- PASS — {name}: {count} rows, {columns} columns, unique IDs")
               if name == "tests.csv":
-                  test_rows = list(csv.DictReader(path.open(newline="", encoding="utf-8")))
+                  with path.open(newline="", encoding="utf-8") as f:
+                      test_rows = list(csv.DictReader(f))
 
           test_state = "Not evaluated for this audit scope."
           if scope in ("full", "tests") and test_rows is not None:
