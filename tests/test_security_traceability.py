@@ -65,5 +65,16 @@ class TraceabilityTests(unittest.TestCase):
     def test_empty_matrix_rejected(self):
         self.assertFalse(validate_traceability(self.write([]))["valid"])
 
+    def test_short_csv_row_rejected_without_crash(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "short.csv"
+        path.write_text(",".join(FIELDS) + "\\n" +
+            "T-11,cross_tenant_access,scripts/security_boundary_reference.py,tests/test_security_boundary_reference.py,NOT_RUN\\n",
+            encoding="utf-8")
+        result = validate_traceability(path)
+        self.assertFalse(result["valid"])
+        self.assertTrue(any("missing CSV cells" in item for item in result["findings"]))
+
 if __name__ == "__main__":
     unittest.main()
