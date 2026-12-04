@@ -5,7 +5,8 @@
 - operating-model.md — command structure, roles, councils and oversight.
 - business-prime.md — business-first value chain and portfolio rules.
 - scientific-method.md — evidence, reproducibility and research integrity.
-- security-baseline.md — threat model and security requirements.
+- security-baseline.md — threat model, security requirements and workflow-source guardrail limits.
+- ../scripts/audit_workflow_security.py — static GitHub Actions source linter; not a full workflow security assessment.
 - architecture.md — logical boundaries; no deployment claim.
 - quality.md — scoring, gates and acceptance.
 - economics.md — cost controls and investment discipline.
