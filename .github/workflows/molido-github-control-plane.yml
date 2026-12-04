@@ -175,6 +175,9 @@ jobs:
           test -s molido-governance-authority-audit.json
           test -s molido-workflow-security-audit.json
 
+      - name: Run decision execution gateway reference tests
+        run: python -m unittest discover -s tests -p "test_decision_execution_gateway.py" -v
+
       - name: Run executable registry validator tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
