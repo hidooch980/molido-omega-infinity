@@ -245,3 +245,14 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - T-10, T-29, T-30, T-32 and T-35 remain NOT_RUN; T-28 also remains NOT_RUN. Synthetic reference tests do not establish live emergency stop, production rollback, provider failover, signed policy updates or pilot readiness.
 - Critical limitations: no persistent/authenticated stop service, process termination, execution gateway enforcement, durable stop release protocol, signing infrastructure, transactional rollback, distributed circuit breaker, telemetry or live provider routing.
 - No acceptance status changed; no merge, deployment, external runtime, hosting, paid service or production action was performed.
+
+
+## Security Wave 6 — 2026-12-04
+
+- Added `scripts/pilot_readiness_gate.py`: fail-closed evaluator requiring PASS plus evidence for 16 critical acceptance scenarios, successful control-plane and documentation CI, exact tested commit, six governance gates, explicit human pilot-scope approval and independent approver declaration.
+- Added `tests/test_pilot_readiness_gate.py` with 14 synthetic tests covering missing/failed evidence, duplicate/malformed scenarios, CI failures, absent commit, each governance gate, approval and non-activation behavior.
+- Added `docs/wave6-final-audit-pilot-readiness-v1.md`; documentation workflow requires the Wave 6 source, test and design files.
+- This is a reference readiness gate only. It does not authenticate evidence, assign human owners, enforce branch protection, execute acceptance scenarios, deploy or activate a pilot.
+- No acceptance status was changed. T-06..T-36 remain NOT_RUN except the pre-existing narrow T-01..T-05 registry evidence. Pilot remains NOT APPROVED.
+- CI results are pending for the Wave 6 source/workflow commits; no successful run is claimed until GitHub Actions completes.
+- PR #2 remains Draft/unmerged. No production action, hosting, domain or paid service was added.
