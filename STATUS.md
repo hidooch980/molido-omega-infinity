@@ -17,10 +17,10 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 | Governance layers | 32 named rows | Detailed controls and policy owners pending |
 | Memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-36 remain NOT_RUN | Five registry/governance harness cases passed; 31 scenarios remain untested; no product runtime acceptance is claimed |
-| Executable registry unit tests | 18 Python unittest cases, passing in CI | Includes five dedicated acceptance harnesses for T-01 through T-05 |
+| Executable Python unit tests | 29 cases, passing in CI | Includes 11 reference-policy tests; these do not constitute product runtime acceptance |
 | Accountability backlog | 798 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
 | Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | The 74 prior X-02 references now resolve to T-36; the mandate review remains NOT_RUN |
-| GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
+| Approval policy reference | Source implemented; 11 dedicated unit tests pass | Not integrated with a runtime or tool gateway; not a production security boundary |\n| GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
 | Pilot / production | Not approved | Human authorization required |
@@ -40,20 +40,20 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 
 ## Latest verified CI
 
-Both workflows passed on implementation commit 01a27016467e94ae73f73564182a748f610dd45f:
+Both workflows passed on implementation commit 508294f78f2ed400833245a35c130baf3cc11b81:
 
-- Control-plane run #61: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265562288
-- Documentation/registry run #89: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265562260
-- The control-plane job executed 18 Python unit tests: 18 passed, 0 failed. Referential-integrity audit passed with zero unresolved test references. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 31 remain NOT_RUN.
-- Audit artifact ID 15809341153 contains the Markdown and structured JSON reports; it expires 2026-12-18.
+- Control-plane run #65: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265780897
+- Documentation/registry run #93: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265780958
+- The control-plane job executed 29 Python unit tests: 29 passed, 0 failed. Eleven test cases cover the approval-policy reference evaluator only. Referential-integrity audit passed with zero unresolved test references. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 31 remain NOT_RUN.
+- Audit artifact ID 15809500289 contains the Markdown and structured JSON reports; it expires 2026-12-18.
 
-These workflows validate repository structure and execute registry-focused unit tests. They do not execute the remaining 31 acceptance scenarios or verify runtime security, AI, scientific, business or production behavior.
+These workflows validate repository structure and execute registry-focused unit tests plus reference-model unit tests. They do not execute the remaining 31 acceptance scenarios or verify production tool-gateway enforcement, runtime security, AI, scientific, business or production behavior.
 
 ## Current pull request
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified implementation commit at this snapshot: 01a27016467e94ae73f73564182a748f610dd45f
+- Verified implementation commit at this snapshot: 508294f78f2ed400833245a35c130baf3cc11b81
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
