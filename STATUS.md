@@ -239,7 +239,9 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - Added `scripts/circuit_breaker_reference.py`: deterministic CLOSED/OPEN/HALF_OPEN dependency-failure decision model with fail-closed invalid input.
 - Added `tests/test_wave5_controls.py` with 21 synthetic unit tests (9 stop, 6 policy pin, 6 circuit breaker).
 - Added `docs/security-wave5-stop-recovery-change-control-v1.md` and made the documentation workflow require all Wave 5 source, test and design files.
-- CI is pending for the Wave 5 code/workflow commits at this status snapshot. No test result or acceptance pass is claimed until Actions completes.
+- Control-plane run #189 (run ID `47327354506`) on PR head `372516da1067ba01022d81c2e13736e851ee3a08`: SUCCESS. The workflow completed its full Python unittest discovery step, including the 21 Wave 5 tests. https://github.com/hidooch980/molido-omega-infinity/actions/runs/47327354506
+- Documentation/registry validation run #217 (run ID `47327354486`) on the same PR head: SUCCESS. https://github.com/hidooch980/molido-omega-infinity/actions/runs/47327354486
+- These are CI results for deterministic reference tests and repository checks only; they do not prove operational emergency stop, production rollback or live failover.
 - T-10, T-29, T-30, T-32 and T-35 remain NOT_RUN; T-28 also remains NOT_RUN. Synthetic reference tests do not establish live emergency stop, production rollback, provider failover, signed policy updates or pilot readiness.
 - Critical limitations: no persistent/authenticated stop service, process termination, execution gateway enforcement, durable stop release protocol, signing infrastructure, transactional rollback, distributed circuit breaker, telemetry or live provider routing.
 - No acceptance status changed; no merge, deployment, external runtime, hosting, paid service or production action was performed.
