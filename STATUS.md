@@ -2,10 +2,10 @@
 
 ## Current verified snapshot — 2026-12-04 (supersedes older historical snapshots below)
 
-- Audited PR head: `052a9ff8130a4beb392c90379d531c6d2a47ba2d`; final audit report: [Wave 12](docs/wave12-final-repository-audit-v1.md).
-- Control-plane CI run #213: SUCCESS; full Python discovery **338 tests passed** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47341566590
-- Documentation/registry CI run #213: SUCCESS — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47341566541
-- Both workflows ran against the audited head. The control-plane artifact is retained until 2026-12-18.
+- Audited PR head: `0785093e914a2f2347abcccda38aa4d67d595b6e`; final audit report: [Wave 12](docs/wave12-final-repository-audit-v1.md).
+- Control-plane CI run #215: SUCCESS; full Python discovery **338 tests passed** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47351196663
+- Documentation/registry CI run #243: SUCCESS — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47351196723
+- Both workflows ran against the audited head. Artifact `molido-github-audit-215` is retained until 2026-12-18.
 - Acceptance register: T-01..T-05 retain narrow registry/helper PASS evidence; T-06..T-36 remain NOT_RUN (31 cases).
 - Wave 11 provides an execution plan for all 31 cases; it does not execute them or change acceptance states.
 - Governance: 798 owner fields remain blank; council/lab mandates and role/motor proposals await human review.
