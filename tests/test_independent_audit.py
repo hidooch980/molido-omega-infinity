@@ -44,6 +44,19 @@ class IndependentAuditTests(unittest.TestCase):
             [{"actor_id":"approver","role_id":"MOL-001","approval_role":"security_approver","authority_scope":"decision:DEC-1","authority_status":"APPROVED","verified_human":"true","independent_reviewer":"false"}])
         self.add("APPROVAL_GRANTED",1,actor="approver",actor_type="HUMAN",payload={"approver_role":"owner_approver"})
         self.assertIn("AUTH-006",self.rules())
+    def test_authority_scope_must_cover_decision(self):
+        self.write(self.authority,["actor_id","role_id","approval_role","authority_scope","authority_status","verified_human","independent_reviewer"],
+            [{"actor_id":"person-1","role_id":"MOL-001","approval_role":"","authority_scope":"decision:OTHER","authority_status":"APPROVED","verified_human":"true","independent_reviewer":"false"}])
+        self.add("HUMAN_DISPOSITION",1,actor="person-1",actor_type="HUMAN")
+        self.assertIn("AUTH-005",self.rules())
+    def test_approval_without_requester_fails_closed(self):
+        self.add("APPROVAL_GRANTED",1,actor="approver",actor_type="HUMAN",payload={"approver_role":"owner_approver"})
+        self.assertIn("APPROVAL-007",self.rules())
+    def test_approval_digest_must_match_proposal(self):
+        self.add("PROPOSAL_RECORDED",1,payload={"risk_level":"L3","action_digest":"a"*64})
+        self.add("APPROVAL_GRANTED",2,actor="approver",actor_type="HUMAN",payload={"request_actor_id":"requester","approver_role":"owner_approver","action_digest":"b"*64})
+        self.add("DECISION_CLOSED",3)
+        self.assertIn("APPROVAL-005",self.rules())
     def test_self_approval(self):
         self.add("APPROVAL_GRANTED",1,actor="requester",actor_type="HUMAN",payload={"request_actor_id":"requester","approver_role":"owner_approver"})
         self.assertIn("APPROVAL-001",self.rules())
