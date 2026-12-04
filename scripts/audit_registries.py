@@ -21,7 +21,7 @@ EXPECTED = {
     "commands.csv": (5, 8),
     "governance.csv": (5, 32),
     "memory.csv": (7, 8),
-    "tests.csv": (8, 35),
+    "tests.csv": (8, 36),
 }
 EXPECTED_HEADERS = {
     "roles.csv": ("role_id", "command_area", "slot", "title", "status", "owner", "accountability", "dependencies", "authority", "kpi", "test_id"),
@@ -128,6 +128,7 @@ def build_report() -> dict:
             "status_counts": dict(sorted(test_status.items())),
             "all_not_run": all(row["status"] == "NOT_RUN" for row in tests),
         },
+        "referential_integrity": "PASS" if not unresolved_test_refs else "FAIL",
         "unresolved_test_references": unresolved_test_refs,
         "unresolved_test_reference_counts": unresolved_counts,
         "limitations": [
@@ -142,3 +143,5 @@ if __name__ == "__main__":
     report_text = json.dumps(build_report(), indent=2, ensure_ascii=False) + "\n"
     Path("molido-registry-audit.json").write_text(report_text, encoding="utf-8")
     print(report_text, end="")
+    if report["unresolved_test_references"]:
+        raise SystemExit("Unresolved test references remain; see audit report.")
