@@ -64,4 +64,44 @@ class ResilienceRecoveryTests(unittest.TestCase):
             after=hashlib.sha256(p.read_bytes()).hexdigest()
             self.assertEqual(before,after)
 
+    def test_duplicate_sequence_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"ledger.csv"; first=make_row(); second=make_row()
+            second["event_id"]="EV-2"; second["sequence"]="1"
+            second["previous_event_sha256"]=first["event_sha256"]
+            second["event_sha256"]=event_digest(second)
+            write_ledger(p,[first,second])
+            self.assertFalse(audit_recovery(p)["valid"])
+    def test_timestamp_moving_backwards_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"ledger.csv"; first=make_row(); second=make_row()
+            second["event_id"]="EV-2"; second["sequence"]="2"
+            second["event_type"]="EVIDENCE_ATTACHED"
+            second["recorded_at_utc"]="2026-12-04T04:59:59Z"
+            second["previous_event_sha256"]=first["event_sha256"]
+            second["event_sha256"]=event_digest(second)
+            write_ledger(p,[first,second])
+            self.assertFalse(audit_recovery(p)["valid"])
+    def test_unknown_event_type_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"ledger.csv"; row=make_row(); row["event_type"]="UNRECOGNIZED_EVENT"
+            row["event_sha256"]=event_digest(row); write_ledger(p,[row])
+            self.assertFalse(audit_recovery(p)["valid"])
+    def test_non_utc_timestamp_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"ledger.csv"; row=make_row()
+            row["recorded_at_utc"]="2026-12-04T08:30:00+03:30"
+            row["event_sha256"]=event_digest(row); write_ledger(p,[row])
+            self.assertFalse(audit_recovery(p)["valid"])
+    def test_event_after_decision_closed_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"ledger.csv"; first=make_row()
+            first["event_type"]="DECISION_CLOSED"; first["event_sha256"]=event_digest(first)
+            second=make_row(); second["event_id"]="EV-2"; second["sequence"]="2"
+            second["event_type"]="EVIDENCE_ATTACHED"
+            second["previous_event_sha256"]=first["event_sha256"]
+            second["event_sha256"]=event_digest(second)
+            write_ledger(p,[first,second])
+            self.assertFalse(audit_recovery(p)["valid"])
+
 if __name__=="__main__": unittest.main(verbosity=2)
