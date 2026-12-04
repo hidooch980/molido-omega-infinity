@@ -186,3 +186,11 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - CI for this wave is pending; no test result is claimed yet.
 - Critical limitation: Principal authentication is a caller-supplied boolean in this pure reference. There is no identity provider, tenant-aware database, row-level enforcement, API middleware, LLM prompt runtime or tool-call interception. The reference `ALLOW_REFERENCE` result is not an execution permit.
 - T-11 and T-12 remain NOT_RUN; synthetic tests do not establish tenant isolation or prompt-injection resistance.
+
+
+### Security Wave 2 — CI evidence
+
+- Control-plane run #205 (run ID `47319623124`) on code/workflow commit `97573b9b5ce9df346cfa497e291a4cd16c3813a3`: SUCCESS. Full Python test discovery and all repository audit steps completed successfully, including the newly added tenant/content boundary tests.
+- Documentation/registry run #205 (run ID `47319623314`) on the same commit: SUCCESS.
+- The latest PR head is now `e88da1ebb2cea47b7f83ef69b57d003fdb7322ae`, a subsequent status-only documentation update recording the wave-two work. No source-code change occurred after the successful code/workflow CI commit.
+- CI proves the pure reference tests and repository checks pass. It does not prove authenticated tenant isolation, LLM prompt-injection resistance, database enforcement or production tool mediation.
