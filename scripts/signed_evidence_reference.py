@@ -36,10 +36,13 @@ def _shape_findings(record, expected_test_id=None, expected_issuer_id=None):
     if not isinstance(record.get("artifact_sha256"), str) or not _HEX64.fullmatch(record["artifact_sha256"]):
         findings.append("artifact_sha256: malformed")
     try:
-        stamp = datetime.fromisoformat(record.get("captured_at", "").replace("Z", "+00:00"))
+        stamp_value = record.get("captured_at", "")
+        if not isinstance(stamp_value, str):
+            raise TypeError("captured_at must be text")
+        stamp = datetime.fromisoformat(stamp_value.replace("Z", "+00:00"))
         if stamp.tzinfo is None or stamp.utcoffset() != timezone.utc.utcoffset(stamp):
             findings.append("captured_at: UTC timestamp required")
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, AttributeError):
         findings.append("captured_at: invalid ISO-8601 timestamp")
     if isinstance(record.get("nonce"), str) and len(record["nonce"]) < 16:
         findings.append("nonce: minimum 16 characters required")
@@ -68,10 +71,13 @@ def verify_signed_evidence(record, key, expected_test_id=None, expected_issuer_i
         if not isinstance(supplied, str) or not _HEX64.fullmatch(supplied):
             findings.append("signature: malformed")
         else:
-            expected = hmac.new(bytes(key), canonical_evidence_bytes(record),
-                                hashlib.sha256).hexdigest()
-            if not hmac.compare_digest(supplied, expected):
-                findings.append("signature: verification failed")
+            try:
+                expected = hmac.new(bytes(key), canonical_evidence_bytes(record),
+                                    hashlib.sha256).hexdigest()
+                if not hmac.compare_digest(supplied, expected):
+                    findings.append("signature: verification failed")
+            except (TypeError, ValueError, UnicodeError):
+                findings.append("signature: payload is not canonicalizable JSON")
     return {
         "valid": not findings,
         "findings": findings,
@@ -95,11 +101,13 @@ def verify_evidence_batch(records, key, expected_test_id=None, expected_issuer_i
         findings.extend(f"record[{index}]: {item}" for item in result["findings"])
         if isinstance(record, dict):
             evidence_id, nonce = record.get("evidence_id"), record.get("nonce")
-            if evidence_id in seen_ids:
-                findings.append(f"record[{index}]: duplicate evidence_id")
-            if nonce in seen_nonces:
-                findings.append(f"record[{index}]: duplicate nonce (replay)")
-            seen_ids.add(evidence_id)
-            seen_nonces.add(nonce)
+            if isinstance(evidence_id, str) and evidence_id:
+                if evidence_id in seen_ids:
+                    findings.append(f"record[{index}]: duplicate evidence_id")
+                seen_ids.add(evidence_id)
+            if isinstance(nonce, str) and nonce:
+                if nonce in seen_nonces:
+                    findings.append(f"record[{index}]: duplicate nonce (replay)")
+                seen_nonces.add(nonce)
     return {"valid": not findings, "findings": findings,
             "limitations": ["Uniqueness is batch-local; concurrent and cross-run replay require trusted persistent storage."]}
