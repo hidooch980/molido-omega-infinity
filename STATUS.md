@@ -288,3 +288,23 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - CI for the latest Wave 8 head: PENDING; latest lookup returned no pull-request workflow runs. Do not treat source commits or local reasoning as a CI pass.
 - Pilot/production: NOT APPROVED. Human governance reviews, 798 owner assignments, council/lab mandate review, motor catalogue review, authenticated identity, trusted key management, persistent anti-replay, immutable evidence storage, independent audit and 31 acceptance scenarios remain outstanding.
 - Final merge readiness: BLOCKED pending successful CI on the latest head and human governance/security acceptance. PR #2 remains Draft.
+
+
+## Security Wave 9 — control-to-acceptance traceability — 2026-12-04
+
+- Added `registries/security_control_traceability.csv` mapping T-11..T-17 to their bounded reference control modules and corresponding synthetic unit-test files.
+- Added `scripts/validate_security_traceability.py`: fail-closed checks for exact seven scenario IDs, unique rows, exact control/test mapping, file existence, `NOT_RUN` status and blank evidence references.
+- Added `tests/test_security_traceability.py` with 11 synthetic validator tests covering schema drift, missing/duplicate/unknown scenarios, mapping drift, false PASS, fabricated evidence, missing files and empty matrix.
+- Added `docs/security-wave9-traceability-v1.md`.
+- Integrated the validator into both GitHub Actions workflows; the control-plane workflow also checks and uploads `molido-security-traceability.json`.
+- Latest Wave 9 source/test commit: `f364a697ab961303646123fb6e4c60e19de4ad74`. Pull-request workflow lookup returned no runs and commit status has no reported checks; CI remains PENDING. No passing result is claimed.
+- This is traceability, not execution of penetration tests or security acceptance. T-11..T-17 remain NOT_RUN, as do T-06..T-10 and T-18..T-36. T-01..T-05 retain their previously documented narrow PASS evidence.
+- No acceptance status or evidence reference was fabricated. PR #2 remains Draft/unmerged.
+
+## Updated consolidated progress — after Wave 9
+
+- Nine bounded reference-design waves are present in the branch. This is completion of the planned reference-design package only; it is **not** completion of the overall product or production security.
+- Traceability now exists for the seven Wave 1 security scenarios; all seven remain NOT_RUN pending real execution and independent review.
+- Acceptance register remains 5/36 narrow PASS (13.9%) and 31/36 NOT_RUN (86.1%).
+- Latest source CI: PENDING/no check result returned for `f364a697ab961303646123fb6e4c60e19de4ad74`. Do not treat GitHub file commits as successful test execution.
+- Pilot and production remain NOT APPROVED. Merge readiness remains BLOCKED until CI is verified on the latest head and human governance/security acceptance is complete.
