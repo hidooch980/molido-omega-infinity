@@ -209,3 +209,15 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - T-13, T-14 and T-15 remain `NOT_RUN`. Synthetic tests do not establish production secret containment, real tool dispatch mediation, signed update authenticity or anti-rollback.
 - No real credentials were added. No secrets vault, production tool gateway, cryptographic signature verifier, external runtime, hosting, paid service or production action was introduced.
 - PR #2 remains Draft and unmerged; the acceptance register remains unchanged (T-01–T-05 PASS, T-06–T-36 NOT_RUN).
+
+
+## Security Wave 4 — 2026-12-04
+
+- Added `scripts/resource_guard_reference.py`: fail-closed reference evaluation for request rate, concurrency, input/output byte ceilings and estimated cost budgets. Counters are supplied snapshots; no persistent quota enforcement is claimed.
+- Added `scripts/registry_integrity_reference.py`: SHA-256 comparison against an independently trusted expected digest plus exact CSV header, row-shape and unique-key validation.
+- Added `scripts/audit_anchor_reference.py`: comparison of evidence bytes with an independently retained SHA-256 checkpoint.
+- Added 12 resource-guard tests, 10 registry-integrity tests and 4 audit-anchor tests (26 synthetic tests).
+- Added `docs/security-wave4-resource-registry-audit-controls-v1.md`; documentation workflow now requires Wave 4 modules, tests and documentation.
+- T-16 resource abuse, T-17 audit-log alteration, T-32 policy/schema tampering and T-34 workload performance remain `NOT_RUN`. Synthetic unit tests do not establish production enforcement.
+- Critical limitations: no atomic shared counters, distributed rate limiter, actual metering/cancellation, authenticated tenant enforcement, protected registry writer, off-repository trusted anchor, immutable log, trusted timestamp or independent auditor.
+- No acceptance status changed; no external runtime, hosting, paid service or production action added.
