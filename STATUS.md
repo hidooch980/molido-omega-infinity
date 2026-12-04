@@ -9,7 +9,7 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 | 500 specialist role slots | 500 unique IDs and unique titles across 20 areas x 25 slots | Title catalogue is a proposal, not an approved org chart or active agent fleet |
 | Role-title approval | 493 titles marked PROPOSED_DRAFT_UNAPPROVED; seven previously named mappings preserved | All 493 need human review; seven mappings need identity reconciliation |
 | Role accountability | All 500 role owner fields blank | No accountable role owners assigned |
-| Councils | 47 draft councils; all have unresolved mandate/ownership review | Not approved or active committees |
+| Councils | 47 draft mandates and 27 lab/centre missions have proposal/overlap documentation | Not approved; T-36 review and human ownership still pending |
 | Motors | 148 records: 128 SLOT_UNSPECIFIED + 20 SPECIFICATION_DRAFT_UNAPPROVED | 20 draft contracts only; no motor runtime implemented |
 | Labs/centres | 27 records: 25 draft entries + 2 reserved placeholders | De-duplication, charters and activation incomplete |
 | Oversight offices | 15 named rows | Charters and independent operation not proven |
@@ -32,7 +32,7 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 - Seven existing named mappings are preserved: MOL-001 Arin, MOL-053 Leo, MOL-076 Ava, MOL-101 Maya, MOL-176 Alex, MOL-226 Sara, MOL-426 Nika.
 - No ID has been invented for نوآ; the data-analysis role mapping remains unresolved.
 
-## Motor specification drafts
+## Council and lab mandate proposal\n\n- Draft mandate, non-goal and overlap proposal for all 47 councils and 27 labs: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/council-lab-mandate-proposal-v1.md\n- The proposal identifies 12 likely overlap clusters and recommends merging LAB-010/LAB-024 unless distinct outputs are evidenced. It is not approved; T-36 remains NOT_RUN.\n\n## Motor specification drafts
 
 - 20 bounded draft contracts: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/motor-specification-drafts-v1.md
 - Each draft has purpose, inputs, outputs, permissions, dependencies, KPI, cost assumption and rollback.
