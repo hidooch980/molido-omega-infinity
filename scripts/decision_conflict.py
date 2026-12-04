@@ -41,7 +41,7 @@ def evaluate_conflict(proposals: Iterable[Proposal]) -> ConflictDecision:
     except (TypeError, ValueError):
         items = ()
 
-    ids = tuple(p.proposal_id if isinstance(p.proposal_id, str) else "" for p in items)
+    ids = tuple(p.proposal_id if isinstance(p, Proposal) and isinstance(p.proposal_id, str) else "" for p in items)
 
     def result(status, selected=None, reasons=(), human=False):
         return ConflictDecision(status, selected, ids, tuple(reasons), human)
