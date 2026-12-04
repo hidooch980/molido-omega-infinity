@@ -153,3 +153,17 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 
 - Expanded `tests/test_resilience_recovery.py` with five additional synthetic cases: duplicate sequence, backwards timestamp, unknown event type, non-UTC timestamp, and event after decision close.
 - The resilience suite now contains 14 synthetic tests. This is unit-test coverage only; T-28 remains NOT_RUN and the recovery capability remains temporary-copy validation, not durable disaster recovery.
+
+
+## Security Wave 1 — 2026-12-04
+
+- Added `registries/security_wave1_matrix.csv` with seven explicitly scoped negative-test plans for T-11..T-17: cross-tenant access, prompt injection, secret disclosure, tool allowlist bypass, tampered update artifacts, resource abuse and audit-log alteration.
+- All seven scenarios are explicitly `NOT_RUN`. This is a test plan, not acceptance evidence; the acceptance register was not changed.
+- Added `scripts/validate_security_wave1_matrix.py`, which fails closed on missing/duplicate/unexpected scenarios, schema drift, missing evidence fields, unsupported expected outcomes and any status other than `NOT_RUN`.
+- Added ten validator unit tests in `tests/test_security_wave1_matrix.py`, including a guard against falsely marking planned cases PASS.
+- Added `docs/security-wave1-threat-model-v1.md` defining assets, trust boundaries, negative fixtures, evidence requirements, implementation gaps and exit gates.
+- Integrated matrix validation and report preservation into the GitHub control-plane workflow; documentation workflow now requires the threat model, matrix and validator files.
+- CI for this change is pending at this status snapshot. No test result is claimed until GitHub Actions completes.
+- Important boundaries: this work does not implement production tenant isolation, prompt-injection defense, a secrets vault, a production tool broker, signed update trust roots, runtime quotas or independently anchored audit storage.
+- T-11..T-17 remain NOT_RUN; no pilot, deployment or production security claim is made.
+- PR #2 remains open, Draft and unmerged. No merge, branch-protection change, external hosting or paid service was performed.
