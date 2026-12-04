@@ -75,6 +75,8 @@ def evaluate_authority(
         deny("GA-002", "Unknown or missing risk level.")
     if now.tzinfo is None or now.utcoffset() is None:
         deny("GA-003", "Evaluation clock must be timezone-aware.")
+        return {"allowed": False, "code": "AUTHORITY_DENIED", "decision_id": decision_id,
+                "findings": findings, "approval_count": len(list(approvals))}
     if risk in {"L3", "L4"} and not HEX_SHA256.fullmatch(digest):
         deny("GA-004", "High-risk decision requires a canonical lowercase SHA-256 action digest.")
 
