@@ -19,6 +19,16 @@ def read_rows(name):
     with (REGISTRY_DIR / name).open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
+def assignment_metrics(rows):
+    assigned_rows = 0
+    assigned_role_slots = 0
+    for row in rows:
+        populated = [field for field in FIELDS if row.get(field, "").strip()]
+        if populated:
+            assigned_rows += 1
+            assigned_role_slots += len(populated)
+    return {"assigned_rows": assigned_rows, "assigned_role_slots": assigned_role_slots}
+
 def validate_assignments():
     errors = []
     roles = {r["role_id"] for r in read_rows("roles.csv")}
@@ -53,10 +63,12 @@ def validate_assignments():
 if __name__ == "__main__":
     import json
     errors = validate_assignments()
+    rows = read_rows("responsibility_assignments.csv")
+    metrics = assignment_metrics(rows)
     report = {"assignment_register": "PASS" if not errors else "FAIL",
-              "rows": len(read_rows("responsibility_assignments.csv")),
+              "rows": len(rows),
               "governed_entities": sum(len(read_rows(filename)) for filename, _ in SOURCES.values()),
-              "assigned_rows": 0 if errors else 0,
+              **metrics,
               "status": "worksheet only; no assignments or approvals are inferred",
               "issues": errors}
     (ROOT / "molido-responsibility-audit.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
