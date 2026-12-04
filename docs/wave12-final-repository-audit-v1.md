@@ -47,3 +47,13 @@ CI proves the repository's configured deterministic audits, reference-model unit
 6. Reassess the pilot gate only after every critical scenario and required governance gate has evidence.
 
 This report intentionally does not mark unexecuted tests as PASS or claim production readiness.
+
+## Final Wave 12 documentation CI confirmation
+
+The Wave 12 report and status reconciliation themselves were committed and revalidated on branch head `0785093e914a2f2347abcccda38aa4d67d595b6e`:
+
+- Control-plane run #215: **SUCCESS**, full Python discovery **338 tests passed** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47351196663
+- Documentation/registry run #243: **SUCCESS** — https://github.com/hidooch980/molido-omega-infinity/actions/runs/47351196723
+- Artifact `molido-github-audit-215`: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47351196663/artifacts/15849728048 (retained until 2026-12-18).
+
+This supersedes the earlier pre-Wave-12 audited-head references above. The acceptance and release gates are unchanged: T-06..T-36 remain NOT_RUN; operational acceptance is BLOCKED; pilot/production are NOT APPROVED.
