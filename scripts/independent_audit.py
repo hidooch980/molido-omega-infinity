@@ -92,7 +92,7 @@ def audit_decisions(ledger_path, authority_path, roles_path):
                 add("APPROVAL-002", "HIGH", decision_id, event_id, "Approval event does not declare an allowed approver role.",
                     [event_id], "Verify approver role and scope; record the approved role in the event evidence.")
     for decision_id, events in events_by_decision.items():
-        events = sorted(events, key=lambda e: int(e.get("sequence", "0") or "0"))
+        events = sorted(events, key=lambda e: (int(e.get("sequence", "0")) if (e.get("sequence", "").isdigit()) else 0))
         dissent = [i for i, e in enumerate(events) if e.get("event_type") == "DISSENT_RECORDED"]
         dispositions = [i for i, e in enumerate(events) if e.get("event_type") == "HUMAN_DISPOSITION"]
         if dissent and (not dispositions or max(dispositions) < max(dissent)):
