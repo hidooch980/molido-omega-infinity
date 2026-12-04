@@ -40,12 +40,12 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 
 ## Latest verified CI
 
-Both workflows passed on implementation commit 508294f78f2ed400833245a35c130baf3cc11b81:
+Both workflows passed on PR implementation commit 24ff75017ce75bb963433979624a3803e98c39bd:
 
-- Control-plane run #65: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265780897
-- Documentation/registry run #93: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47265780958
+- Control-plane run #72: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47266281770
+- Documentation/registry run #100: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47266281829
 - The control-plane job executed 29 Python unit tests: 29 passed, 0 failed. Eleven test cases cover the approval-policy reference evaluator only. Referential-integrity audit passed with zero unresolved test references. Five acceptance cases (T-01 through T-05) are marked PASS with evidence; 31 remain NOT_RUN.
-- Audit artifact ID 15809500289 contains the Markdown and structured JSON reports; it expires 2026-12-18.
+- Audit artifact ID 15809495911 contains the Markdown and structured JSON reports; it expires 2026-12-18.
 
 These workflows validate repository structure and execute registry-focused unit tests plus reference-model unit tests. They do not execute the remaining 31 acceptance scenarios or verify production tool-gateway enforcement, runtime security, AI, scientific, business or production behavior.
 
@@ -53,7 +53,7 @@ These workflows validate repository structure and execute registry-focused unit 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Verified implementation commit at this snapshot: 508294f78f2ed400833245a35c130baf3cc11b81
+- Verified implementation commit at this snapshot: 24ff75017ce75bb963433979624a3803e98c39bd
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
