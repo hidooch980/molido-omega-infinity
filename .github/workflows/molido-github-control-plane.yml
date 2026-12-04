@@ -38,6 +38,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Audit GitHub Actions workflow security
+        run: python scripts/audit_workflow_security.py
+
       - name: Run registry and governance audit
         env:
           AUDIT_SCOPE: ${{ inputs.audit_scope || 'full' }}
@@ -166,6 +169,7 @@ jobs:
           test -s molido-responsibility-audit.json
           test -s molido-decision-ledger-audit.json
           test -s molido-independent-audit.json
+          test -s molido-workflow-security-audit.json
 
       - name: Run executable registry validator tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
@@ -182,5 +186,6 @@ jobs:
             molido-responsibility-audit.json
             molido-decision-ledger-audit.json
             molido-independent-audit.json
+            molido-workflow-security-audit.json
           if-no-files-found: warn
           retention-days: 14
