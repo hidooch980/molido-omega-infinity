@@ -6,7 +6,7 @@ Snapshot: 2026-12-04. This register distinguishes repository checks from product
 
 | Gate | Exit condition | Current state |
 |---|---|---|
-| G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | PASS in CI on PR head 24ff75017ce75bb963433979624a3803e98c39bd |
+| G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | PASS in CI on current reviewed PR branch; see STATUS.md for the exact latest run and commit |
 | G1 — Design catalogue integrity | Every role, council, motor, lab and control has a non-placeholder title, mandate, owner, dependencies and measurable outcome where applicable | BLOCKED — see backlog |
 | G2 — Executable specifications | Every critical capability has input/output contracts, permissions, failure behavior, cost boundary and rollback | BLOCKED — 128 motor slots remain unspecified; 20 named motors have unapproved draft contracts |
 | G3 — Runtime implementation | Bounded implementation exists with least-privilege controls and auditable state transitions | NOT IMPLEMENTED |
@@ -18,12 +18,13 @@ Snapshot: 2026-12-04. This register distinguishes repository checks from product
 - 500 role IDs across 20 command areas, 25 slots per area.
 - 493 role titles are fresh business-first proposals marked PROPOSED_DRAFT_UNAPPROVED; seven named role mappings are preserved but still require identity reconciliation. The original historical title list was not recoverable.
 - All 500 role records currently lack a named accountable owner; the read-only audit counts 798 blank ownership fields across roles, councils, motors, labs, commands, governance and acceptance tests.
-- Eight command group and fifteen oversight office charters are drafted in `docs/command-oversight-charters-v1.md`; none is staffed, approved or active.\n- 47 council records remain in DRAFT_OVERLAP_REVIEW; draft mandate/non-goal proposals and 12 overlap clusters are documented in `docs/council-lab-mandate-proposal-v1.md`, but no human review or approval has occurred.
+- Eight command group and fifteen oversight office charters are drafted in `docs/command-oversight-charters-v1.md`; none is staffed, approved or active.
+- 47 council records remain in DRAFT_OVERLAP_REVIEW; draft mandate/non-goal proposals and 12 overlap clusters are documented in `docs/council-lab-mandate-proposal-v1.md`, but no human review or approval has occurred.
 - 27 lab/centre records include 25 draft entries and two reserved placeholders.
 - 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 SPECIFICATION_DRAFT_UNAPPROVED contracts. The 20 drafts are inactive and have no owner or linked acceptance test.
 - 36 acceptance-test definitions: T-01 through T-05 have evidence-backed PASS; T-06 through T-36 remain NOT_RUN. The first five cover registry integrity and synthetic governance-rule validators only, not product runtime acceptance.
 - The 47 council and 27 lab records now reference T-36, the dedicated mandate-overlap review case. The audit enforces that all test_id references resolve to the acceptance register; this does not mean the mandate reviews themselves have been performed.
-- The 29 Python unit tests check repository structure, referential integrity, synthetic rule helpers and a reference-only approval policy evaluator. They do not execute the remaining 31 product acceptance scenarios or prove enforcement at a tool gateway.
+- The 75 Python unit tests check repository structure, referential integrity, synthetic rule helpers, reference-only approval/conflict/ledger/audit logic and assignment metrics. They do not execute product-runtime acceptance scenarios. They do not execute the remaining 31 product acceptance scenarios or prove enforcement at a tool gateway.
 
 ## Approval policy reference
 
