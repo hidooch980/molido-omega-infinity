@@ -1,10 +1,12 @@
+import csv
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from governance_authority import evaluate_authority
+from governance_authority import evaluate_authority, validate_registry, AUTHORITY_FIELDS, CONFLICT_FIELDS
 
 NOW = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)
 DIGEST = "a" * 64
@@ -121,6 +123,95 @@ class GovernanceAuthorityTests(unittest.TestCase):
     def test_timezone_naive_evaluation_clock_denied(self):
         result = self.evaluate(now=datetime(2026, 12, 4, 12, 0))
         self.assertIn("GA-003", {x["rule_id"] for x in result["findings"]})
+
+
+
+class GovernanceRegistryValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.authority = self.root / "audit_authority.csv"
+        self.conflicts = self.root / "authority_conflicts.csv"
+        self.roles = self.root / "roles.csv"
+        self.write(self.authority, AUTHORITY_FIELDS, [])
+        self.write(self.conflicts, CONFLICT_FIELDS, [])
+        self.write(self.roles, ["role_id", "status"], [{"role_id": "R-1", "status": "PROPOSED_DRAFT_UNAPPROVED"}])
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write(self, path, fields, rows):
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_empty_registries_are_structurally_valid_but_not_operational(self):
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertEqual(result["registry_integrity"], "PASS")
+        self.assertEqual(result["operational_status"], "NO_AUTHORITY_CONFIGURED")
+        self.assertEqual(result["approved_authority_records"], 0)
+
+    def test_duplicate_authority_actor_is_rejected(self):
+        row = {"actor_id":"human-1","role_id":"R-1","approval_role":"owner_approver",
+               "authority_scope":"decision:DEC-1","authority_status":"PENDING",
+               "verified_human":"false","independent_reviewer":"false"}
+        self.write(self.authority, AUTHORITY_FIELDS, [row, dict(row)])
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertTrue(any("duplicate actor_id" in x for x in result["issues"]))
+
+    def test_approved_authority_requires_approved_role(self):
+        row = {"actor_id":"human-1","role_id":"R-1","approval_role":"owner_approver",
+               "authority_scope":"decision:DEC-1","authority_status":"APPROVED",
+               "verified_human":"true","independent_reviewer":"false"}
+        self.write(self.authority, AUTHORITY_FIELDS, [row])
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertTrue(any("approved authority requires" in x for x in result["issues"]))
+
+    def test_wildcard_authority_scope_is_rejected(self):
+        row = {"actor_id":"human-1","role_id":"R-1","approval_role":"owner_approver",
+               "authority_scope":"*","authority_status":"PENDING",
+               "verified_human":"false","independent_reviewer":"false"}
+        self.write(self.authority, AUTHORITY_FIELDS, [row])
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertTrue(any("wildcard is forbidden" in x for x in result["issues"]))
+
+    def test_duplicate_conflict_clearance_is_rejected(self):
+        row = {"decision_id":"DEC-1","approver_id":"human-1","reviewer_id":"reviewer",
+               "status":"CLEARED","evidence_ref":"E-1","reviewed_at_utc":"2026-12-04T11:00:00Z"}
+        self.write(self.conflicts, CONFLICT_FIELDS, [row, dict(row)])
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertTrue(any("duplicate decision/approver" in x for x in result["issues"]))
+
+    def test_conflict_reviewer_must_be_independent(self):
+        approver = {"actor_id":"human-1","role_id":"R-1","approval_role":"owner_approver",
+                    "authority_scope":"decision:DEC-1","authority_status":"PENDING",
+                    "verified_human":"false","independent_reviewer":"false"}
+        reviewer = {"actor_id":"reviewer","role_id":"R-1","approval_role":"",
+                    "authority_scope":"decision:DEC-1","authority_status":"APPROVED",
+                    "verified_human":"true","independent_reviewer":"false"}
+        self.write(self.authority, AUTHORITY_FIELDS, [approver, reviewer])
+        self.write(self.roles, ["role_id", "status"], [{"role_id":"R-1","status":"APPROVED"}])
+        row = {"decision_id":"DEC-1","approver_id":"human-1","reviewer_id":"reviewer",
+               "status":"CLEARED","evidence_ref":"E-1","reviewed_at_utc":"2026-12-04T11:00:00Z"}
+        self.write(self.conflicts, CONFLICT_FIELDS, [row])
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertTrue(any("approved verified independent reviewer" in x for x in result["issues"]))
+
+    def test_conflict_timestamp_must_be_timezone_aware(self):
+        row = {"decision_id":"DEC-1","approver_id":"human-1","reviewer_id":"reviewer",
+               "status":"CLEARED","evidence_ref":"E-1","reviewed_at_utc":"2026-12-04T11:00:00"}
+        self.write(self.conflicts, CONFLICT_FIELDS, [row])
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertTrue(any("timezone-aware" in x for x in result["issues"]))
+
+    def test_blank_authority_identity_is_rejected(self):
+        row = {"actor_id":"","role_id":"R-1","approval_role":"owner_approver",
+               "authority_scope":"decision:DEC-1","authority_status":"PENDING",
+               "verified_human":"false","independent_reviewer":"false"}
+        self.write(self.authority, AUTHORITY_FIELDS, [row])
+        result = validate_registry(self.authority, self.conflicts, self.roles)
+        self.assertTrue(any("actor_id, role_id and authority_scope are required" in x for x in result["issues"]))
 
 
 if __name__ == "__main__":
