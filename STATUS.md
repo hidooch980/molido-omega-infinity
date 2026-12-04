@@ -17,7 +17,7 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The impl
 | Governance layers | 32 named rows | Detailed controls and policy owners pending |
 | Memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-36 remain NOT_RUN | Five registry/governance harness cases passed; 31 scenarios remain untested; no product runtime acceptance is claimed |
-| Executable Python unit tests | 92 deterministic cases, passing in CI run #143 | Includes reference-policy, conflict, ledger chronology, authority matching, independent-audit and assignment-metric tests; not product runtime acceptance |
+| Executable Python unit tests | 116 deterministic cases, passing in CI run #153 | Includes reference-policy, conflict, ledger chronology, authority matching, independent-audit and assignment-metric tests; not product runtime acceptance |
 | Accountability backlog | 798 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
 | Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | The 74 prior X-02 references now resolve to T-36; the mandate review remains NOT_RUN |
 | Approval policy reference | Source implemented; 15 dedicated unit tests pass | Not integrated with a runtime or tool gateway; not a production security boundary |
@@ -51,16 +51,28 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The impl
 - Each draft has purpose, inputs, outputs, permissions, dependencies, KPI, cost assumption and rollback.
 - All 20 remain unapproved, ownerless and untested. The other 128 slots remain unspecified and inactive.
 
+
+## Governance Authority Engine — reference v1
+
+- Added `scripts/governance_authority.py`, `tests/test_governance_authority.py`, `registries/authority_conflicts.csv`, and `docs/governance-authority-engine-reference-v1.md`.
+- Evaluates exact decision scope, approved role status, declared human verification, approval-role match, unique approver IDs, requester/approver separation, action SHA-256 binding, timezone-aware expiry, and one independent conflict clearance per approver.
+- L3 requires exactly one approver; L4 requires exactly two distinct approvers with owner and security roles. Wildcard authority scope is rejected.
+- Integrated registry schema audit into the GitHub control-plane workflow and preserved `molido-governance-authority-audit.json` in the CI artifact.
+- CI run #153 passed **116 Python unit tests**; run #181 passed documentation/registry validation.
+- CI reported registry integrity PASS but `NO_AUTHORITY_CONFIGURED`: zero authority records, zero conflict clearances, zero approved human authorities. This is the correct fail-closed baseline, not operational readiness.
+- Synthetic unit tests do not authenticate humans, prove independent conflict review, create real approvals, or execute tools. T-06 through T-10 remain NOT_RUN.
+- PR #2 remains Draft/unmerged; main remains unchanged.
+
 ## Latest verified CI
 
-Latest fully verified PR source commit: `5ecaa9d4f57fcc6c94a980b50b22169682a55373`:
+Latest fully verified PR source commit: `5b1e2c93c6baac96508032843416a3c5c41b55af`:
 
-- Control-plane run #143: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274824034 — success.
-- Documentation/registry validation run #171: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274823948 — success.
+- Control-plane run #153: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47276427409 — success.
+- Documentation/registry validation run #181: https://github.com/hidooch980/molido-omega-infinity/actions/runs/47276427380 — success.
 - The control-plane job passed registry, catalogue, responsibility, ledger and read-only audit checks, structured report verification, the complete discovered Python test suite and artifact preservation.
-- **92 Python unit tests passed** in 0.044 seconds.
+- **116 Python unit tests passed** in 0.044 seconds.
 - Empty-ledger audit returned zero findings and `valid=true`; this is only an empty-input baseline, not an audit of real decisions.
-- Artifact: [molido-github-audit-143](https://github.com/hidooch980/molido-omega-infinity/actions/runs/47274824034/artifacts/15812698235), retained until 2026-12-18.
+- Artifact: [molido-github-audit-153](https://github.com/hidooch980/molido-omega-infinity/actions/runs/47276427409/artifacts/15812942815), retained until 2026-12-18.
 - Five acceptance cases (T-01 through T-05) retain narrow registry/helper evidence; T-06 through T-36 remain NOT_RUN.
 
 These workflows validate repository structure and deterministic reference-model tests. They do not execute the remaining 31 acceptance scenarios or verify production tool-gateway enforcement, authenticated identity, runtime security, AI, scientific, business or production behavior.
@@ -69,7 +81,7 @@ These workflows validate repository structure and deterministic reference-model 
 
 - Draft PR #2: https://github.com/hidooch980/molido-omega-infinity/pull/2
 - Branch: feat/github-native-control-plane-v1
-- Latest verified source commit: 5ecaa9d4f57fcc6c94a980b50b22169682a55373
+- Latest verified source commit: 5b1e2c93c6baac96508032843416a3c5c41b55af
 - PR remains open, Draft, mergeable and unmerged.
 - main remains unchanged by this work.
 
