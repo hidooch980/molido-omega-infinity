@@ -119,6 +119,10 @@ jobs:
           test -s registries/security_control_traceability.csv
           test -s scripts/validate_security_traceability.py
           test -s tests/test_security_traceability.py
+          test -s docs/wave11-acceptance-execution-pack-v1.md
+          test -s registries/acceptance_execution_plan.csv
+          test -s scripts/validate_acceptance_execution_pack.py
+          test -s tests/test_acceptance_execution_pack.py
           test -s registries/security_wave1_matrix.csv
           test -s registries/roles.csv
           echo "Required documents present."
@@ -127,6 +131,8 @@ jobs:
         run: python scripts/validate_security_wave1_matrix.py
       - name: Validate security control-to-acceptance traceability
         run: python scripts/validate_security_traceability.py
+      - name: Validate 31-case acceptance execution pack
+        run: python scripts/validate_acceptance_execution_pack.py
       - name: Audit GitHub Actions workflow security
         run: python scripts/audit_workflow_security.py
       - name: Run detailed registry backlog audit
