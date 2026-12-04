@@ -120,6 +120,7 @@ jobs:
           test -s scripts/validate_security_traceability.py
           test -s tests/test_security_traceability.py
           test -s docs/wave11-acceptance-execution-pack-v1.md
+          test -s docs/wave12-final-repository-audit-v1.md
           test -s registries/acceptance_execution_plan.csv
           test -s scripts/validate_acceptance_execution_pack.py
           test -s tests/test_acceptance_execution_pack.py
