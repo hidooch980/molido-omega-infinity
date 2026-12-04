@@ -256,3 +256,15 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - No acceptance status was changed. T-06..T-36 remain NOT_RUN except the pre-existing narrow T-01..T-05 registry evidence. Pilot remains NOT APPROVED.
 - CI results are pending for the Wave 6 source/workflow commits; no successful run is claimed until GitHub Actions completes.
 - PR #2 remains Draft/unmerged. No production action, hosting, domain or paid service was added.
+
+
+## Security Wave 7 — 2026-12-04
+
+- Added `scripts/evidence_provenance_reference.py`: validates evidence metadata completeness, test-ID binding, commit/digest syntax, UTC timestamp format and distinct reviewer declaration.
+- Added 11 synthetic tests for evidence metadata, malformed digests/commits, timestamps, reviewer separation and scenario binding.
+- Added `scripts/risk_register_reference.py`: severity × likelihood scoring with required human owner and mitigation; ACCEPTED requires an approver declaration and CLOSED requires closure evidence.
+- Added 8 synthetic risk-control tests; automatic risk acceptance is explicitly prohibited.
+- Added `docs/security-wave7-evidence-risk-controls-v1.md`; documentation workflow now requires Wave 6 and Wave 7 source/test/docs artifacts.
+- These are reference validators only: no cryptographic identity, trusted timestamp, artifact byte verification, immutable evidence store, authenticated reviewer or enforceable risk-acceptance process.
+- No acceptance status changed; no human owners or approvers were invented; no agent activation, deployment, merge or external cost.
+- Wave 7 CI is pending; no passing result is claimed until Actions runs complete.
