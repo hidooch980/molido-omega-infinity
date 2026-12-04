@@ -57,6 +57,18 @@ class IndependentAuditTests(unittest.TestCase):
         self.add("APPROVAL_GRANTED",2,actor="approver",actor_type="HUMAN",payload={"request_actor_id":"requester","approver_role":"owner_approver","action_digest":"b"*64})
         self.add("DECISION_CLOSED",3)
         self.assertIn("APPROVAL-005",self.rules())
+    def test_valid_l4_decision_requires_two_verified_distinct_approvers(self):
+        self.write(self.roles,["role_id","status"],[{"role_id":"MOL-001","status":"APPROVED"},{"role_id":"MOL-002","status":"APPROVED"}])
+        self.write(self.authority,["actor_id","role_id","approval_role","authority_scope","authority_status","verified_human","independent_reviewer"],[
+            {"actor_id":"owner","role_id":"MOL-001","approval_role":"owner_approver","authority_scope":"decision:DEC-1","authority_status":"APPROVED","verified_human":"true","independent_reviewer":"false"},
+            {"actor_id":"security","role_id":"MOL-002","approval_role":"security_approver","authority_scope":"decision:DEC-1","authority_status":"APPROVED","verified_human":"true","independent_reviewer":"false"}])
+        digest="a"*64
+        self.add("PROPOSAL_RECORDED",1,payload={"risk_level":"L4","action_digest":digest})
+        self.add("APPROVAL_GRANTED",2,actor="owner",actor_type="HUMAN",payload={"request_actor_id":"requester","approver_role":"owner_approver","action_digest":digest})
+        self.add("APPROVAL_GRANTED",3,actor="security",actor_type="HUMAN",payload={"request_actor_id":"requester","approver_role":"security_approver","action_digest":digest})
+        self.add("DECISION_CLOSED",4)
+        report=self.audit()
+        self.assertTrue(report["valid"], report["findings"])
     def test_self_approval(self):
         self.add("APPROVAL_GRANTED",1,actor="requester",actor_type="HUMAN",payload={"request_actor_id":"requester","approver_role":"owner_approver"})
         self.assertIn("APPROVAL-001",self.rules())
