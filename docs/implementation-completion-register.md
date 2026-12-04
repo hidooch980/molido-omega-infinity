@@ -24,7 +24,7 @@ Snapshot: 2026-12-04. This register distinguishes repository checks from product
 - 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 SPECIFICATION_DRAFT_UNAPPROVED contracts. The 20 drafts are inactive and have no owner or linked acceptance test.
 - 36 acceptance-test definitions: T-01 through T-05 have evidence-backed PASS; T-06 through T-36 remain NOT_RUN. The first five cover registry integrity and synthetic governance-rule validators only, not product runtime acceptance.
 - The 47 council and 27 lab records now reference T-36, the dedicated mandate-overlap review case. The audit enforces that all test_id references resolve to the acceptance register; this does not mean the mandate reviews themselves have been performed.
-- The 75 Python unit tests check repository structure, referential integrity, synthetic rule helpers, reference-only approval/conflict/ledger/audit logic and assignment metrics. They do not execute product-runtime acceptance scenarios. They do not execute the remaining 31 product acceptance scenarios or prove enforcement at a tool gateway.
+- The 76 Python unit tests check repository structure, referential integrity, synthetic rule helpers, reference-only approval/conflict/ledger/audit logic and assignment metrics. They do not execute the remaining 31 product acceptance scenarios or prove enforcement at a tool gateway.
 
 ## Approval policy reference
 
