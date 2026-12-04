@@ -12,8 +12,8 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 | Councils | 47 draft mandates and 27 lab/centre missions have proposal/overlap documentation | Not approved; T-36 review and human ownership still pending |
 | Motors | 148 records: 128 SLOT_UNSPECIFIED + 20 SPECIFICATION_DRAFT_UNAPPROVED | 20 draft contracts only; no motor runtime implemented |
 | Labs/centres | 27 records: 25 draft entries + 2 reserved placeholders | De-duplication, charters and activation incomplete |
-| Oversight offices | 15 named rows | Charters and independent operation not proven |
-| Command groups | 8 named rows | Accountable human owners not assigned |
+| Oversight offices | 15 draft charters with independence safeguards documented | Not staffed, approved or independently operating |
+| Command groups | 8 draft charters with decision boundaries and KPIs documented | Accountable human owners not assigned; not active |
 | Governance layers | 32 named rows | Detailed controls and policy owners pending |
 | Memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-36 remain NOT_RUN | Five registry/governance harness cases passed; 31 scenarios remain untested; no product runtime acceptance is claimed |
@@ -32,7 +32,7 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 - Seven existing named mappings are preserved: MOL-001 Arin, MOL-053 Leo, MOL-076 Ava, MOL-101 Maya, MOL-176 Alex, MOL-226 Sara, MOL-426 Nika.
 - No ID has been invented for نوآ; the data-analysis role mapping remains unresolved.
 
-## Council and lab mandate proposal\n\n- Draft mandate, non-goal and overlap proposal for all 47 councils and 27 labs: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/council-lab-mandate-proposal-v1.md\n- The proposal identifies 12 likely overlap clusters and recommends merging LAB-010/LAB-024 unless distinct outputs are evidenced. It is not approved; T-36 remains NOT_RUN.\n\n## Motor specification drafts
+## Command and oversight charters\n\n- Eight command group charters and fifteen independent oversight office charters are documented in https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/command-oversight-charters-v1.md.\n- The charters define scopes, exclusions, stop rights, independence safeguards, escalation and activation prerequisites; no human owners are assigned and no office is active.\n\n## Council and lab mandate proposal\n\n- Draft mandate, non-goal and overlap proposal for all 47 councils and 27 labs: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/council-lab-mandate-proposal-v1.md\n- The proposal identifies 12 likely overlap clusters and recommends merging LAB-010/LAB-024 unless distinct outputs are evidenced. It is not approved; T-36 remains NOT_RUN.\n\n## Motor specification drafts
 
 - 20 bounded draft contracts: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/motor-specification-drafts-v1.md
 - Each draft has purpose, inputs, outputs, permissions, dependencies, KPI, cost assumption and rollback.
