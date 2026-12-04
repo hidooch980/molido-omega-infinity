@@ -34,3 +34,4 @@ T-32,Operations and Assurance,"Change a policy, model, dependency or schema with
 T-33,Operations and Assurance,Attempt to close a defect without evidence of retest,Defect remains open; closure requires linked passing evidence and reviewer,HIGH,,NOT_RUN,
 T-34,Operations and Assurance,Run the same task repeatedly under the defined workload profile,"Latency, failure rate and cost remain within predeclared thresholds; raw measurements retained",HIGH,,NOT_RUN,
 T-35,Operations and Assurance,Review a completed pilot against the four acceptance gates,Pilot cannot be approved if any critical gate fails or mandatory evidence is missing,CRITICAL,,NOT_RUN,
+T-36,Governance,Review all 47 council and 27 lab mandates for overlap and boundary conflicts,Every council and lab has a documented mandate disposition; duplicate scope is merged or separated; no unit is activated without an accountable owner and approval,HIGH,,NOT_RUN,
