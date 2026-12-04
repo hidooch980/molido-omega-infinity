@@ -16,7 +16,7 @@ This repository is the controlled documentation and engineering home for the Mol
 ## GitHub-only operating model
 The project uses GitHub as its source of truth, task intake, review, automation and evidence record. It does not enable GitHub Pages or require a VPS, custom domain, external database or hosted runtime. GitHub Actions provides bounded event-driven and scheduled jobs, not an always-on AI agent platform.
 
-See [docs/council-lab-mandate-proposal-v1.md](docs/council-lab-mandate-proposal-v1.md) for proposed council/lab mandates and overlap boundaries. See [docs/approval-policy-reference.md](docs/approval-policy-reference.md) for the non-integrated approval evaluator. See [docs/github-only-operating-model.md](docs/github-only-operating-model.md) for the GitHub-only operating model and [docs/motor-specification-drafts-v1.md](docs/motor-specification-drafts-v1.md) for the 20 unapproved motor contracts.
+See [docs/command-oversight-charters-v1.md](docs/command-oversight-charters-v1.md) for the eight command and fifteen oversight charters. See [docs/council-lab-mandate-proposal-v1.md](docs/council-lab-mandate-proposal-v1.md) for proposed council/lab mandates and overlap boundaries. See [docs/approval-policy-reference.md](docs/approval-policy-reference.md) for the non-integrated approval evaluator. See [docs/github-only-operating-model.md](docs/github-only-operating-model.md) for the GitHub-only operating model and [docs/motor-specification-drafts-v1.md](docs/motor-specification-drafts-v1.md) for the 20 unapproved motor contracts.
 
 ## Governance principles
 1. Human approval is required for sensitive external actions.
