@@ -1,12 +1,12 @@
 # Implementation completion register
 
-Snapshot: 2026-12-03. This register distinguishes repository checks from product acceptance. A row is complete only when its exit evidence is linked and independently reviewable.
+Snapshot: 2026-12-04. This register distinguishes repository checks from product acceptance. A row is complete only when its exit evidence is linked and independently reviewable.
 
 ## Completion gates
 
 | Gate | Exit condition | Current state |
 |---|---|---|
-| G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | PASS in CI on PR head bea3569d2a8aadc110f20489cbed9f2d05bf7e57 |
+| G0 — Repository integrity | All nine registries parse; expected counts, headers, row widths and primary IDs validate | PASS in CI on PR head 1f8715d41f0b36226a5e5cd5f716b69cfbea7200 |
 | G1 — Design catalogue integrity | Every role, council, motor, lab and control has a non-placeholder title, mandate, owner, dependencies and measurable outcome where applicable | BLOCKED — see backlog |
 | G2 — Executable specifications | Every critical capability has input/output contracts, permissions, failure behavior, cost boundary and rollback | BLOCKED — 128 motor slots remain unspecified; 20 named motors have unapproved draft contracts |
 | G3 — Runtime implementation | Bounded implementation exists with least-privilege controls and auditable state transitions | NOT IMPLEMENTED |
@@ -23,7 +23,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 - 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 SPECIFICATION_DRAFT_UNAPPROVED contracts. The 20 drafts are inactive and have no owner or linked acceptance test.
 - 36 acceptance-test definitions: T-01 through T-05 have evidence-backed PASS; T-06 through T-36 remain NOT_RUN. The first five cover registry integrity and synthetic governance-rule validators only, not product runtime acceptance.
 - The 47 council and 27 lab records now reference T-36, the dedicated mandate-overlap review case. The audit enforces that all test_id references resolve to the acceptance register; this does not mean the mandate reviews themselves have been performed.
-- The 18 Python unit tests check repository structure and audit reporting. They do not execute the remaining 30 product acceptance scenarios.
+- The 18 Python unit tests check repository structure, referential integrity and synthetic rule helpers. They do not execute the remaining 31 product acceptance scenarios.
 
 ## Prioritized backlog
 
