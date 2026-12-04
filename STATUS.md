@@ -147,3 +147,9 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - `main` remains `e45e7c77bc4d16d4d1d21c522fdceb0d3f3a8663`; no merge or deployment occurred.
 - GitHub reports branch protection disabled for both `main` and `develop` at the time checked. Required reviews/status checks are therefore not enforced by branch protection. This is a critical governance gap before any merge.
 - Acceptance register remains unchanged: T-01–T-05 PASS; T-06–T-36 NOT_RUN. The new synthetic unit tests do not alter product acceptance states.
+
+
+### Ledger resilience test expansion — 2026-12-04
+
+- Expanded `tests/test_resilience_recovery.py` with five additional synthetic cases: duplicate sequence, backwards timestamp, unknown event type, non-UTC timestamp, and event after decision close.
+- The resilience suite now contains 14 synthetic tests. This is unit-test coverage only; T-28 remains NOT_RUN and the recovery capability remains temporary-copy validation, not durable disaster recovery.
