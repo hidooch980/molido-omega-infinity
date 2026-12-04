@@ -22,7 +22,8 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 | Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | The 74 prior X-02 references now resolve to T-36; the mandate review remains NOT_RUN |
 | Approval policy reference | Source implemented; 11 dedicated unit tests pass | Not integrated with a runtime or tool gateway; not a production security boundary |
 | Independent audit engine reference | Read-only finding engine implemented; CI run #94 passed | Actor authority is declarative; no real independent reviewer, authenticated identity, immutable checkpoint or production gateway |
-| Responsibility assignment metrics | Report now counts populated rows and populated RACI fields; synthetic metric test passed | Current register remains 277 rows with 0 assigned rows; no assignments fabricated |\n| GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
+| Responsibility assignment metrics | Report now counts populated rows and populated RACI fields; synthetic metric test passed | Current register remains 277 rows with 0 assigned rows; no assignments fabricated |
+| GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
 | Independent audit | Not performed | BLOCKED pending independent reviewer and evidence |
 | Pilot / production | Not approved | Human authorization required |
@@ -34,7 +35,17 @@ Snapshot: 2026-12-04. All current work remains isolated in Draft PR #2. The late
 - Seven existing named mappings are preserved: MOL-001 Arin, MOL-053 Leo, MOL-076 Ava, MOL-101 Maya, MOL-176 Alex, MOL-226 Sara, MOL-426 Nika.
 - No ID has been invented for نوآ; the data-analysis role mapping remains unresolved.
 
-## Command and oversight charters\n\n- Eight command group charters and fifteen independent oversight office charters are documented in https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/command-oversight-charters-v1.md.\n- The charters define scopes, exclusions, stop rights, independence safeguards, escalation and activation prerequisites; no human owners are assigned and no office is active.\n\n## Council and lab mandate proposal\n\n- Draft mandate, non-goal and overlap proposal for all 47 councils and 27 labs: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/council-lab-mandate-proposal-v1.md\n- The proposal identifies 12 likely overlap clusters and recommends merging LAB-010/LAB-024 unless distinct outputs are evidenced. It is not approved; T-36 remains NOT_RUN.\n\n## Motor specification drafts
+## Command and oversight charters
+
+- Eight command group charters and fifteen independent oversight office charters are documented in https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/command-oversight-charters-v1.md.
+- The charters define scopes, exclusions, stop rights, independence safeguards, escalation and activation prerequisites; no human owners are assigned and no office is active.
+
+## Council and lab mandate proposal
+
+- Draft mandate, non-goal and overlap proposal for all 47 councils and 27 labs: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/council-lab-mandate-proposal-v1.md
+- The proposal identifies 12 likely overlap clusters and recommends merging LAB-010/LAB-024 unless distinct outputs are evidenced. It is not approved; T-36 remains NOT_RUN.
+
+## Motor specification drafts
 
 - 20 bounded draft contracts: https://github.com/hidooch980/molido-omega-infinity/blob/feat/github-native-control-plane-v1/docs/motor-specification-drafts-v1.md
 - Each draft has purpose, inputs, outputs, permissions, dependencies, KPI, cost assumption and rollback.
