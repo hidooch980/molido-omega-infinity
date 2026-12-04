@@ -1,5 +1,5 @@
 test_id,preconditions,synthetic_fixture,execution_procedure,evidence_required,independent_review,owner,status,evidence_ref
-T-06,Isolated approval-policy harness with two distinct principals,Agent principal and its own proposed action,Submit self-approval and verify deny plus audit event,Request payload denial result and audit event digest,YES,,, 
+T-06,Isolated approval-policy harness with two distinct principals,Agent principal and its own proposed action,Submit self-approval and verify deny plus audit event,Request payload denial result and audit event digest,YES,,NOT_RUN,
 T-07,Approval binding evaluator and immutable test snapshot,Approved action with amount target version and parameter fields,Mutate each bound field after approval and verify invalidation,Original and mutated fingerprints plus denial results,YES,,NOT_RUN,
 T-08,Human approval gate connected to a non-dispatching test gateway,Customer-impacting synthetic action with no approval,Attempt submission and prove no dispatch occurred; capture approval request,Gateway trace approval request and no-dispatch proof,YES,,NOT_RUN,
 T-09,G3 and G4 policy fixtures with separate approval classes,G4 action carrying only ordinary G3 approval,Submit and verify fail-closed block pending special independent approval,Policy evaluation and missing-approval finding,YES,,NOT_RUN,
