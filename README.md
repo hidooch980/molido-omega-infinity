@@ -10,13 +10,13 @@ This repository is the controlled documentation and engineering home for the Mol
 - The 500 specialist positions are role definitions, not 500 independently operating AI agents; 493 titles are a new business-first proposal marked unapproved; seven previously named mappings are preserved. The historical full title list was not recoverable.
 - The reconciled motor catalogue is 148 design slots (128 unspecified slots plus 20 unapproved specification drafts); ENG-149–ENG-180 are reserved, not implemented.
 - The 47 councils and 27 labs/centres are draft catalogues pending mandate and overlap review.
-- Eighteen executable Python unit tests validate registry structure, role-slot allocation, proposed-title status, motor contracts and malformed synthetic CSV fixtures. Five of 35 acceptance scenarios (T-01 to T-05) now have executable CI evidence; 30 remain NOT_RUN. They do not validate live agents, security controls or business workflows.
+- Twenty-nine executable Python unit tests validate registry structure, role-slot allocation, proposed-title status, motor contracts and malformed synthetic CSV fixtures. Five of 36 acceptance scenarios (T-01 to T-05) have narrow CI-backed registry/helper evidence; 31 remain NOT_RUN. They do not validate live agents, security controls or business workflows.
 - No production deployment, independent audit or passing functional/security/business acceptance test is claimed.
 
 ## GitHub-only operating model
 The project uses GitHub as its source of truth, task intake, review, automation and evidence record. It does not enable GitHub Pages or require a VPS, custom domain, external database or hosted runtime. GitHub Actions provides bounded event-driven and scheduled jobs, not an always-on AI agent platform.
 
-See [docs/github-only-operating-model.md](docs/github-only-operating-model.md) for the GitHub-only operating model and [docs/motor-specification-drafts-v1.md](docs/motor-specification-drafts-v1.md) for the 20 unapproved motor contracts.
+See [docs/approval-policy-reference.md](docs/approval-policy-reference.md) for the non-integrated approval evaluator. See [docs/github-only-operating-model.md](docs/github-only-operating-model.md) for the GitHub-only operating model and [docs/motor-specification-drafts-v1.md](docs/motor-specification-drafts-v1.md) for the 20 unapproved motor contracts.
 
 ## Governance principles
 1. Human approval is required for sensitive external actions.
