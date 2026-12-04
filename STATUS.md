@@ -268,3 +268,23 @@ Latest verified PR head: `494ff0f64c24e5c3e4ba744097f10d0e3557d351`.
 - These are reference validators only: no cryptographic identity, trusted timestamp, artifact byte verification, immutable evidence store, authenticated reviewer or enforceable risk-acceptance process.
 - No acceptance status changed; no human owners or approvers were invented; no agent activation, deployment, merge or external cost.
 - Wave 7 CI is pending; no passing result is claimed until Actions runs complete.
+
+
+## Security Wave 8 — signed evidence reference — 2026-12-04
+
+- Added `scripts/signed_evidence_reference.py`: canonical JSON serialization, HMAC-SHA256 signing and constant-time verification, exact expected test/issuer binding, commit/digest/timestamp shape checks, and batch-local duplicate evidence-ID/nonce rejection.
+- Added `tests/test_signed_evidence_reference.py` with 18 synthetic tests covering valid signatures, payload tampering, wrong/short keys, scenario/issuer binding, missing/malformed signatures, batch replay/duplicate IDs, canonical key ordering and malformed input types.
+- Added `docs/security-wave8-signed-evidence-v1.md` and made documentation validation require the Wave 8 source, tests and design note.
+- Hardened malformed timestamp and unhashable batch identifiers to fail closed rather than raise an uncaught exception.
+- Latest Wave 8 test-source commit: `130ed1893d747c27f4758271f6e90d9448478722`. GitHub Actions pull-request run lookup returned no runs at the time of this update; CI is PENDING and no passing result is claimed.
+- HMAC is a shared-secret MAC, not a public-key signature or proof of a named human identity. Key provisioning/rotation/revocation, persistent replay prevention, trusted timestamping, artifact-byte digest matching and immutable evidence retention are not implemented.
+- No acceptance status changed. T-01..T-05 remain narrow existing PASS; T-06..T-36 remain NOT_RUN. The new tests are synthetic reference tests, not acceptance evidence.
+- PR #2 remains Draft and unmerged. No secret/key was committed; no merge, deployment, agent activation, external hosting or paid service was performed.
+
+## Consolidated progress snapshot — after Wave 8
+
+- Reference-design waves 1–8: implementation scope completed for the currently planned eight waves; this is **100% of that bounded reference-work package**, not 100% of the overall Molido product or production readiness.
+- Acceptance evidence: 5/36 scenarios have the previously documented narrow CI-backed PASS evidence (13.9%); 31/36 remain NOT_RUN (86.1%).
+- CI for the latest Wave 8 head: PENDING; latest lookup returned no pull-request workflow runs. Do not treat source commits or local reasoning as a CI pass.
+- Pilot/production: NOT APPROVED. Human governance reviews, 798 owner assignments, council/lab mandate review, motor catalogue review, authenticated identity, trusted key management, persistent anti-replay, immutable evidence storage, independent audit and 31 acceptance scenarios remain outstanding.
+- Final merge readiness: BLOCKED pending successful CI on the latest head and human governance/security acceptance. PR #2 remains Draft.
