@@ -67,10 +67,28 @@ def audit_workflow_text(source: str, path: str = "<memory>") -> list[dict[str, s
 
     if not re.search(r"(?m)^concurrency:\s*$", source):
         add("WF-008", "A concurrency group is required to avoid overlapping workflow runs.")
-    if not re.search(r"(?m)^\s{4}timeout-minutes:\s*[1-9][0-9]*\s*$", source):
-        add("WF-009", "Every workflow job must define a positive timeout-minutes value.")
+    jobs_match = re.search(r"(?m)^jobs:\s*$", source)
+    if jobs_match is None:
+        add("WF-009", "A jobs block is required.")
+        job_blocks = []
+    else:
+        job_source = source[jobs_match.end():]
+        headers = list(re.finditer(r"(?m)^  [A-Za-z0-9_-]+:\s*$", job_source))
+        job_blocks = [
+            job_source[item.end():(headers[index + 1].start() if index + 1 < len(headers) else len(job_source))]
+            for index, item in enumerate(headers)
+        ]
+        if not job_blocks:
+            add("WF-009", "At least one workflow job is required.")
+        for index, block in enumerate(job_blocks, start=1):
+            if not re.search(r"(?m)^    timeout-minutes:\s*[1-9][0-9]*\s*$", block):
+                add("WF-009", f"Workflow job #{index} must define a positive timeout-minutes value.")
 
-    for match in re.finditer(r"(?m)^\s*retention-days:\s*(\d+)\s*$", source):
+    uploads_artifact = re.search(r"(?m)^\s*uses:\s*actions/upload-artifact@", source)
+    retention_matches = list(re.finditer(r"(?m)^\s*retention-days:\s*(\d+)\s*$", source))
+    if uploads_artifact and not retention_matches:
+        add("WF-010", "Artifact upload must declare bounded retention-days.")
+    for match in retention_matches:
         days = int(match.group(1))
         if not 1 <= days <= 30:
             add("WF-010", f"Artifact retention must be between 1 and 30 days, got {days}.")
