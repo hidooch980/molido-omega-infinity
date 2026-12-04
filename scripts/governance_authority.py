@@ -217,12 +217,60 @@ def validate_registry(authority_path: Path, conflict_path: Path, roles_path: Pat
     except (OSError, UnicodeError, csv.Error) as exc:
         issues.append(f"roles.csv: cannot read registry: {exc}")
         roles = []
-    _, duplicate_actors = _index_unique(authority, "actor_id")
+    authority_by_actor, duplicate_actors = _index_unique(authority, "actor_id")
     if duplicate_actors:
         issues.append("audit_authority.csv: duplicate actor_id values")
-    _, duplicate_role_ids = _index_unique(roles, "role_id")
+    role_by_id, duplicate_role_ids = _index_unique(roles, "role_id")
     if duplicate_role_ids:
         issues.append("roles.csv: duplicate role_id values")
+    allowed_status = {"PENDING", "APPROVED", "REVOKED"}
+    for index, row in enumerate(authority, start=2):
+        actor = row.get("actor_id", "").strip()
+        role_id = row.get("role_id", "").strip()
+        approval_role = row.get("approval_role", "").strip()
+        scope = row.get("authority_scope", "").strip()
+        if not actor or not role_id or not scope:
+            issues.append(f"audit_authority.csv:{index}: actor_id, role_id and authority_scope are required")
+        if row.get("authority_status") not in allowed_status:
+            issues.append(f"audit_authority.csv:{index}: invalid authority_status")
+        if row.get("verified_human") not in {"true", "false"}:
+            issues.append(f"audit_authority.csv:{index}: verified_human must be true or false")
+        if row.get("independent_reviewer") not in {"true", "false"}:
+            issues.append(f"audit_authority.csv:{index}: independent_reviewer must be true or false")
+        if scope == "*" or (scope and not scope.startswith("decision:")) or scope == "decision:":
+            issues.append(f"audit_authority.csv:{index}: authority_scope must be decision-specific; wildcard is forbidden")
+        if approval_role and approval_role not in APPROVAL_ROLES:
+            issues.append(f"audit_authority.csv:{index}: invalid approval_role")
+        if row.get("authority_status") == "APPROVED":
+            role = role_by_id.get(role_id)
+            if row.get("verified_human") != "true" or role is None or role.get("status") != "APPROVED":
+                issues.append(f"audit_authority.csv:{index}: approved authority requires verified human and approved role")
+            if not approval_role and row.get("independent_reviewer") != "true":
+                issues.append(f"audit_authority.csv:{index}: approved non-reviewer authority requires approval_role")
+    seen_clearances = set()
+    for index, row in enumerate(conflicts, start=2):
+        decision_id = row.get("decision_id", "").strip()
+        approver_id = row.get("approver_id", "").strip()
+        reviewer_id = row.get("reviewer_id", "").strip()
+        key = (decision_id, approver_id)
+        if not decision_id or not approver_id or not reviewer_id:
+            issues.append(f"authority_conflicts.csv:{index}: decision_id, approver_id and reviewer_id are required")
+        if key in seen_clearances:
+            issues.append(f"authority_conflicts.csv:{index}: duplicate decision/approver clearance")
+        seen_clearances.add(key)
+        if reviewer_id and reviewer_id == approver_id:
+            issues.append(f"authority_conflicts.csv:{index}: reviewer must differ from approver")
+        if row.get("status") not in {"PENDING", "CLEARED", "CONFLICT", "REVOKED"}:
+            issues.append(f"authority_conflicts.csv:{index}: invalid clearance status")
+        if not row.get("evidence_ref", "").strip():
+            issues.append(f"authority_conflicts.csv:{index}: evidence_ref is required")
+        try:
+            _aware_time(row.get("reviewed_at_utc", ""))
+        except (TypeError, ValueError):
+            issues.append(f"authority_conflicts.csv:{index}: reviewed_at_utc must be timezone-aware")
+        reviewer = authority_by_actor.get(reviewer_id)
+        if reviewer is None or reviewer.get("authority_status") != "APPROVED" or reviewer.get("verified_human") != "true" or reviewer.get("independent_reviewer") != "true":
+            issues.append(f"authority_conflicts.csv:{index}: reviewer must be an approved verified independent reviewer")
     return {
         "registry_integrity": "PASS" if not issues else "FAIL",
         "authority_records": len(authority),
