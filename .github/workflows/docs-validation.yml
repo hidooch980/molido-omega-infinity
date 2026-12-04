@@ -58,7 +58,7 @@ jobs:
               assert "detailed fixture and execution plan required" not in test["scenario"].lower(), test["test_id"]
               assert "documented in test plan" not in test["expected_result"].lower(), test["test_id"]
               assert test["status"] in allowed_status, f"Invalid status: {test['test_id']}"
-          print("Registry structure and 35 explicit test definitions validated.")
+          print("Registry structure and 36 explicit test definitions validated.")
           PY
       - name: Check required documents
         run: |
