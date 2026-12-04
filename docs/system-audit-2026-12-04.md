@@ -53,7 +53,7 @@ These counts describe repository records, not active people, deployed agents or 
 
 ### Medium — engineering maturity and assurance
 
-1. CI now includes a narrow static GitHub Actions source linter for explicit read-only permissions, action SHA pinning, checkout credential persistence, pull-request secret references, unsafe trigger, concurrency, timeout and artifact-retention rules. The suite has 90 deterministic Python unit tests. It still does not constitute SAST, dependency vulnerability scanning, fuzzing, penetration testing, threat-led abuse testing, SBOM verification or runtime monitoring.
+1. CI now includes a narrow static GitHub Actions source linter for explicit read-only permissions, action SHA pinning, checkout credential persistence, pull-request secret references, unsafe trigger, concurrency, timeout and artifact-retention rules. The suite has 92 deterministic Python unit tests. It still does not constitute SAST, dependency vulnerability scanning, fuzzing, penetration testing, threat-led abuse testing, SBOM verification or runtime monitoring.
 2. Workflows use pinned action commit SHAs and read-only contents permissions, with checkout credentials persistence disabled. This is a useful baseline, but does not replace independent workflow review, runner hardening or branch rules.
 3. Ubuntu runner images are selected by a moving hosted-runner label; build environment reproducibility is not fully pinned.
 4. Audit artifacts have short retention (14 days in the control-plane workflow); this is not durable compliance evidence.
