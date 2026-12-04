@@ -69,8 +69,8 @@ class TraceabilityTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         path = Path(tmp.name) / "short.csv"
-        path.write_text(",".join(FIELDS) + "\\n" +
-            "T-11,cross_tenant_access,scripts/security_boundary_reference.py,tests/test_security_boundary_reference.py,NOT_RUN\\n",
+        path.write_text(",".join(FIELDS) + "\n" +
+            "T-11,cross_tenant_access,scripts/security_boundary_reference.py,tests/test_security_boundary_reference.py,NOT_RUN\n",
             encoding="utf-8")
         result = validate_traceability(path)
         self.assertFalse(result["valid"])
