@@ -18,7 +18,7 @@ Snapshot: 2026-12-03. All current work remains isolated in Draft PR #2. No merge
 | Memory classes | 8 named rows | Storage, retention and access controls not implemented |
 | Acceptance tests | T-01 through T-05 PASS with CI evidence; T-06 through T-36 remain NOT_RUN | Five registry/governance harness cases passed; 31 scenarios remain untested; no product runtime acceptance is claimed |
 | Executable registry unit tests | 18 Python unittest cases, passing in CI | Includes five dedicated acceptance harnesses for T-01 through T-05 |
-| Accountability backlog | 797 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
+| Accountability backlog | 798 blank owner fields across roles, councils, motors, labs, commands, governance and tests | Human owners must be designated; no owner was invented |
 | Test-reference backlog | 0 dangling test references after mapping 47 councils and 27 labs to T-36; mandate review itself remains NOT_RUN | References must be reconciled to T-01 through T-35 or approved new tests |
 | GitHub-native control plane | Pull-request, manual and scheduled deterministic workflows | Bounded CI only; no always-on agents |
 | Contribution templates | Bug, feature and PR templates | Intake and review metadata standardized |
@@ -76,7 +76,7 @@ These workflows validate repository structure and execute registry-focused unit 
 ## Remaining critical work
 
 1. Review and approve or revise the 493 proposed titles; reconcile seven preserved mappings.
-2. Assign human owners for the 797 empty ownership fields.
+2. Assign human owners for the 798 empty ownership fields.
 3. Review 47 council and 27 lab mandates; execute T-36 mandate-overlap review for 47 councils and 27 labs.
 4. Review the 20 motor drafts and specify the remaining 128 slots only where justified.
 5. Implement governance/security controls in an approved bounded runtime.
