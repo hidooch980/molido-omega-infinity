@@ -131,7 +131,7 @@ def audit_decisions(ledger_path, authority_path, roles_path):
                         "Require two distinct, independently verified human approvers: owner and security.")
     order = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
     findings.sort(key=lambda f: (order.get(f["severity"], 9), f["rule_id"], f["decision_id"], f["event_id"]))
-    return {"valid": ledger_check["valid"] and not any(f["severity"] == "CRITICAL" for f in findings),
+    return {"valid": ledger_check["valid"] and not any(f["severity"] in {"CRITICAL", "HIGH"} for f in findings),
         "ledger_valid": ledger_check["valid"], "event_count": ledger_check["event_count"],
         "finding_count": len(findings),
         "severity_counts": {level: sum(f["severity"] == level for f in findings) for level in ("CRITICAL", "HIGH", "MEDIUM", "LOW")},
