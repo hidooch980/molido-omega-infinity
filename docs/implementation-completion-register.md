@@ -10,7 +10,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 | G1 — Design catalogue integrity | Every role, council, motor, lab and control has a non-placeholder title, mandate, owner, dependencies and measurable outcome where applicable | BLOCKED — see backlog |
 | G2 — Executable specifications | Every critical capability has input/output contracts, permissions, failure behavior, cost boundary and rollback | BLOCKED — 128 motor slots remain unspecified; 20 named motors have unapproved draft contracts |
 | G3 — Runtime implementation | Bounded implementation exists with least-privilege controls and auditable state transitions | NOT IMPLEMENTED |
-| G4 — Acceptance and independent assurance | Acceptance cases run against implementation, evidence retained, independent reviewer signs off | PARTIAL — 5 of 35 registry/governance cases have CI evidence; 30 remain NOT_RUN; independent assurance not performed |
+| G4 — Acceptance and independent assurance | Acceptance cases run against implementation, evidence retained, independent reviewer signs off | PARTIAL — 5 of 36 registry/governance cases have CI evidence; 31 remain NOT_RUN; independent assurance not performed |
 | G5 — Pilot / production | Human authorization, operational readiness, recovery and release criteria satisfied | NOT APPROVED |
 
 ## Verified repository baseline
@@ -21,9 +21,9 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 - 47 council records remain in DRAFT_OVERLAP_REVIEW; their mandates and ownership are not finalized.
 - 27 lab/centre records include 25 draft entries and two reserved placeholders.
 - 148 motor records include 128 SLOT_UNSPECIFIED slots and 20 SPECIFICATION_DRAFT_UNAPPROVED contracts. The 20 drafts are inactive and have no owner or linked acceptance test.
-- 35 acceptance-test definitions: T-01 through T-05 have evidence-backed PASS; T-06 through T-35 remain NOT_RUN. The first five cover registry integrity and synthetic governance-rule validators only, not product runtime acceptance.
-- 74 catalogue records refer to X-02 (47 councils and 27 labs), while the acceptance test register uses T-01 through T-35; all 74 references are dangling and must be reconciled.
-- The 13 Python unit tests check repository structure and audit reporting. They do not execute the remaining 30 product acceptance scenarios.
+- 36 acceptance-test definitions: T-01 through T-05 have evidence-backed PASS; T-06 through T-36 remain NOT_RUN. The first five cover registry integrity and synthetic governance-rule validators only, not product runtime acceptance.
+- The 47 council and 27 lab records now reference T-36, the dedicated mandate-overlap review case. The audit enforces that all test_id references resolve to the acceptance register; this does not mean the mandate reviews themselves have been performed.
+- The 18 Python unit tests check repository structure and audit reporting. They do not execute the remaining 30 product acceptance scenarios.
 
 ## Prioritized backlog
 
@@ -31,7 +31,7 @@ Snapshot: 2026-12-03. This register distinguishes repository checks from product
 1. Review and approve or revise the 493 newly proposed role titles. They are not represented as the historical source or as approved decisions.
 2. Reconcile the seven named role IDs against the canonical role-to-ID decision record; preserve the unresolved mapping for any role without an approved ID.
 3. Assign accountable human owners to roles, commands, oversight and test cases. Do not populate owner fields with AI role names as if they were human approvals.
-4. Replace or map unresolved test references such as X-02 to an existing acceptance case, or create a properly specified new case with approval.
+4. Verify T-36 remains linked and execute the council/lab mandate review with accountable human reviewers.
 5. Review the 47 council mandates and 27 lab/centre missions for duplication, scope conflict and missing boundaries.
 
 ### P1 — Motor specifications
